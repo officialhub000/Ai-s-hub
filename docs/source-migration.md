@@ -39,8 +39,36 @@ size and SHA-256 digest, upload it to the corresponding destination release, and
 its `migration_status` from `pending` to `migrated`. Large model and rootfs assets need a separate
 storage plan; they must not be silently dropped.
 
-## Signing
+## Destination APK verification
 
-The APK workflow currently uses a temporary release key because the connected GitHub integration
-cannot manage Actions secrets. No keystore or password is committed. Persistent signing requires
-the repository owner to configure the signing secrets and rerun the build.
+On 2026-12-26, workflow run `51934513211` completed successfully for destination commit
+`c1d335bec8ac0c4569d37616bd01635331ccb4c6`. Its normal arm64, chroot arm64, and x86_64
+release and debug builds, unit tests, and exact-six-file collection check all passed. It uploaded
+workflow artifacts `aishub-all-apk-variants` (ID `17907273918`) and `aishub-gradle-log`
+(ID `17908121573`).
+
+The resulting prerelease is `v2.0.5-beta.12` (release ID `498314852`). Its six published assets are:
+
+- `Ai-s-Hub-v2.0.5-beta.12.apk`
+- `Ai-s-Hub-v2.0.5-beta.12-chroot.apk`
+- `Ai-s-Hub-v2.0.5-beta.12-x86_64.apk`
+- `Ai-s-Hub-v2.0.5-beta.12-debug.apk`
+- `Ai-s-Hub-v2.0.5-beta.12-chroot-debug.apk`
+- `Ai-s-Hub-v2.0.5-beta.12-x86_64-debug.apk`
+
+These are newly built destination APKs, not migrations of the source repository's 1,649 release
+assets. The source-asset inventory remains pending. This check does not establish on-device
+installation, update compatibility, or certificate compatibility with an existing installation.
+
+## Signing and other unresolved settings
+
+The APK workflow used a temporary release key because the connected GitHub integration cannot
+manage Actions secrets. The release note records that warning. No keystore or password is
+committed. Persistent signing requires the repository owner to configure the signing secrets and
+rerun the build; secret administration endpoints returned HTTP 403 during verification.
+
+Companion-app runs still fail at `Prepare release signing`, and the website run still fails at
+`Configure Pages` with HTTP 403. Full source history, pull-request refs, tags, submodule history,
+historical credential sanitization, and release-asset migration remain unfinished. The pirate
+pack owner is changed to `officialhub000` on this branch, but publication/effectiveness outside
+this branch has not been verified.
