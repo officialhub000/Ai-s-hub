@@ -53,7 +53,9 @@ The sanitized mirror has 205 stored refs (the remote inventory's 206 includes HE
 pull-request commits are reachable from source `main`; the other two source branch tips were added as additional
 parents. Local merge commit `873d2ccda181694d1a3405b04df49cb1e00bbc50` therefore makes every source commit
 reachable from the destination branch while retaining the destination tree byte-for-byte. The original and
-sanitized IDs for every ref are in `source-history-sanitization.json`.
+sanitized IDs for every ref are in `source-history-sanitization.json`. The sanitized history merge and initial
+migration tooling were successfully pushed to `arena/21c3c965-ai-s-hub`; destination `main` remains at
+`9e7087b67f1657b0a7495def6dd84d402b8b8b31`.
 
 This is not a claim that GitHub ref names were copied. GitHub pull refs are server-managed, and source branch/tag
 ref pushes require separate owner authorization. No source branch, tag, or pull ref was pushed by the history
@@ -87,15 +89,20 @@ Examples:
 # Read-only metadata/conflict check; does not download or write.
 python3 scripts/migrate_source_assets.py --release ai-models --limit 3 --dry-run
 
-# A verified batch in a network-enabled environment.
+# A verified batch against an existing destination release.
 python3 scripts/migrate_source_assets.py \
   --release ai-models --offset 0 --limit 3 \
   --target-commitish arena/21c3c965-ai-s-hub \
   --report /tmp/source-asset-migration-report.json
 ```
 
+A real run refuses to create a missing destination release unless `--allow-release-create` is explicitly supplied.
+That flag can create a source-named tag on the supplied `target_commitish`, so it must only be used after reviewing
+the intended tag provenance. Dry runs identify this approval requirement without writing anything.
+
 The manual-only workflow `.github/workflows/migrate-source-assets.yml` exposes the same operation as **Migrate
-source release assets → Run workflow**. Keep `dry_run` enabled for the first check. Use small batches for large
+source release assets → Run workflow**. Keep `dry_run` enabled for the first check and leave
+`allow_release_create` off unless tag creation/re-basing is intentionally approved. Use small batches for large
 model/rootfs files; the full 2.15 TB transfer needs a long-running storage and time plan. Set `SOURCE_GH_TOKEN`
 only if the source requires a separate read token; the destination token is never sent to the source.
 

@@ -24,6 +24,11 @@ on:
         required: true
         default: true
         type: boolean
+      allow_release_create:
+        description: Allow creating missing releases/tags (may re-base a source-named tag onto this branch)
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -56,6 +61,7 @@ jobs:
           OFFSET: ${{ inputs.offset }}
           LIMIT: ${{ inputs.limit }}
           DRY_RUN: ${{ inputs.dry_run }}
+          ALLOW_RELEASE_CREATE: ${{ inputs.allow_release_create }}
         run: |
           set -euo pipefail
           args=(
@@ -68,6 +74,9 @@ jobs:
           )
           if [[ "$DRY_RUN" == "true" ]]; then
             args+=(--dry-run)
+          fi
+          if [[ "$ALLOW_RELEASE_CREATE" == "true" ]]; then
+            args+=(--allow-release-create)
           fi
           python3 scripts/migrate_source_assets.py "${args[@]}"
 

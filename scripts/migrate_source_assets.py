@@ -356,6 +356,11 @@ def main() -> int:
     parser.add_argument("--target-commitish", default="arena/21c3c965-ai-s-hub")
     parser.add_argument("--report", default="/tmp/aishub-source-asset-migration-report.json")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--allow-release-create",
+        action="store_true",
+        help="Allow creating missing destination releases/tags; without this, real runs refuse them",
+    )
     parser.add_argument("--refresh", action="store_true", help="Refresh selected release metadata from the source API")
     args = parser.parse_args()
     if not args.all and not args.release:
@@ -371,6 +376,7 @@ def main() -> int:
         "source": SOURCE,
         "destination": DESTINATION,
         "dry_run": args.dry_run,
+        "allow_release_create": args.allow_release_create,
         "selection": {"release": None if args.all else args.release, "all": args.all,
                       "offset": args.offset, "limit": args.limit, "ordering": "smallest_first"},
         "results": [],
@@ -434,12 +440,20 @@ def main() -> int:
                         result.update(
                             action="planned",
                             destination_release="existing" if dest_release else "would_create",
+                            release_create_requires_approval=(
+                                dest_release is None and not args.allow_release_create
+                            ),
                         )
                         report["summary"]["planned"] += 1
                         report["results"].append(result)
                         write_report(report_path, report)
                         continue
 
+                    if dest_release is None and not args.allow_release_create:
+                        raise MigrationError(
+                            f"Destination release for {tag!r} is missing; refusing to create or re-base it "
+                            "without --allow-release-create"
+                        )
                     # Download and verify before creating a missing release, so
                     # a bad source asset does not leave a new empty release.
                     file = download_source_asset(asset, work)
