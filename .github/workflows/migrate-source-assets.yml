@@ -1,0 +1,81 @@
+name: Migrate source release assets
+
+# Manual only. Each dispatch handles a small, resumable batch. The script
+# verifies source bytes and destination metadata before reporting success.
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Exact source release tag (for example ai-models)
+        required: true
+        type: string
+      offset:
+        description: Zero-based asset offset within the selected release(s)
+        required: true
+        default: '0'
+        type: string
+      limit:
+        description: Maximum assets in this batch (keep small for large files)
+        required: true
+        default: '5'
+        type: string
+      dry_run:
+        description: Check metadata and destination conflicts without downloading or writing
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  # Do not run two batches against the same release concurrently.
+  group: source-asset-migration-${{ inputs.release }}
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Check out destination branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Migrate verified asset batch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional separate read token for a private source. The destination
+          # token is never sent to the source repository.
+          SOURCE_GH_TOKEN: ${{ secrets.SOURCE_GH_TOKEN }}
+          RELEASE_TAG: ${{ inputs.release }}
+          OFFSET: ${{ inputs.offset }}
+          LIMIT: ${{ inputs.limit }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=(
+            --release "$RELEASE_TAG"
+            --offset "$OFFSET"
+            --limit "$LIMIT"
+            --target-commitish "$GITHUB_SHA"
+            --refresh
+            --report "$RUNNER_TEMP/source-asset-migration-report.json"
+          )
+          if [[ "$DRY_RUN" == "true" ]]; then
+            args+=(--dry-run)
+          fi
+          python3 scripts/migrate_source_assets.py "${args[@]}"
+
+      - name: Upload migration report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-asset-migration-report
+          path: ${{ runner.temp }}/source-asset-migration-report.json
+          if-no-files-found: error
+          retention-days: 30
