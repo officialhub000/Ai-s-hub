@@ -33,9 +33,17 @@ if (releaseKeystore.exists()) {
     if (!releaseStorePassword || !releaseKeyPassword) {
         throw new GradleException('Release signing requires RELEASE_KEYSTORE_PASSWORD and RELEASE_KEY_PASSWORD')
     }
-    def keyStore = java.security.KeyStore.getInstance(java.security.KeyStore.getDefaultType())
-    keyStore.load(new FileInputStream(releaseKeystore), releaseKeyPassword.toCharArray())
-    releaseSignature = Arrays.hashCode(keyStore.getCertificate(releaseKeyAlias).getEncoded())
+    // JKS is the format used by prepare_release_signing.sh. The store password, not the private-key password,
+    // unlocks the keystore; the key password is only used later by Android's signing config.
+    def keyStore = java.security.KeyStore.getInstance('JKS')
+    new FileInputStream(releaseKeystore).withCloseable { input ->
+        keyStore.load(input, releaseStorePassword.toCharArray())
+    }
+    def certificate = keyStore.getCertificate(releaseKeyAlias)
+    if (certificate == null) {
+        throw new GradleException("Release key alias '$releaseKeyAlias' was not found in $releaseKeystore")
+    }
+    releaseSignature = Arrays.hashCode(certificate.getEncoded())
 }
 
 // AiShub: the loader starts AiShub's Termux:X11 (lorie-app's applicationId, com.aishub.x11), and the companion

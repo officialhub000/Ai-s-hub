@@ -18,11 +18,11 @@ Ai'sHub is open source (GPLv3). You can build the APK yourself, change it, and s
 
 ```bash title="Terminal"
 git clone --branch arena/21c3c965-ai-s-hub https://github.com/officialhub000/Ai-s-hub.git
-cd aishub
+cd Ai-s-hub
 ./scripts/build_all_apks.sh            # debug APK for arm64 phones
 ```
 
-The script builds the bridge and the app, and copies the APK to `output/` as `Ai'sHub-v<version>-debug.apk`.
+The script builds the bridge and the app, and copies the APK to `output/` as `Ai-s-Hub-v<version>-debug.apk`.
 
 | Option | Builds |
 | :--- | :--- |

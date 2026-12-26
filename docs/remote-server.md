@@ -186,7 +186,7 @@ You need Go. Use the version in `agy_ide_bridge/go.mod` (the `go` line) or newer
 
 ```bash
 git clone <this repository>
-cd aishub/agy_ide_bridge
+cd Ai-s-hub/agy_ide_bridge
 
 # 64-bit Intel/AMD server (x86_64), the usual VPS:
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o agy_ide_bridge_linux_amd64 .

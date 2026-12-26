@@ -76,6 +76,7 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
           echo "saved=false" >> "$GITHUB_OUTPUT"
           tmp="$(mktemp)"
@@ -108,18 +109,24 @@ jobs:
 
       - name: Build arm64, chroot, and x86_64 release APKs
         run: |
-          ./scripts/build_all_apks.sh --release
-          ./scripts/build_all_apks.sh --release --chroot
-          ./scripts/build_all_apks.sh --release --x86_64
+          set -o pipefail
+          rm -rf output dist
+          : > gradle-build.log
+          ./scripts/build_all_apks.sh --release 2>&1 | tee -a gradle-build.log
+          ./scripts/build_all_apks.sh --release --chroot 2>&1 | tee -a gradle-build.log
+          ./scripts/build_all_apks.sh --release --x86_64 2>&1 | tee -a gradle-build.log
 
       - name: Build arm64, chroot, and x86_64 debug APKs
         run: |
-          ./scripts/build_all_apks.sh
-          ./scripts/build_all_apks.sh --chroot
-          ./scripts/build_all_apks.sh --x86_64
+          set -o pipefail
+          ./scripts/build_all_apks.sh 2>&1 | tee -a gradle-build.log
+          ./scripts/build_all_apks.sh --chroot 2>&1 | tee -a gradle-build.log
+          ./scripts/build_all_apks.sh --x86_64 2>&1 | tee -a gradle-build.log
 
       - name: Run unit tests
-        run: ./gradlew --no-parallel test
+        run: |
+          set -o pipefail
+          ./gradlew --no-parallel test 2>&1 | tee -a gradle-build.log
 
       - name: Collect APKs
         run: |
@@ -132,6 +139,35 @@ jobs:
         with:
           name: aishub-all-apk-variants
           path: dist/*.apk
+
+      - name: Upload Gradle log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aishub-gradle-log
+          path: gradle-build.log
+          if-no-files-found: ignore
+
+      - name: Surface build errors as annotations
+        if: failure()
+        run: |
+          log=gradle-build.log
+          if [ -f "$log" ]; then
+            grep -nE '(^e: |error:|^FAILURE:|What went wrong|Execution failed|Caused by:|AAPT2|duplicate file|Duplicate class|Unresolved reference|OutOfMemory|Killed|Exception while)' "$log" | tail -n 100 | while IFS= read -r line; do
+              printf '::error title=Gradle::%s\n' "$line"
+            done || true
+            n=$(grep -n 'What went wrong' "$log" | head -1 | cut -d: -f1 || true)
+            if [ -n "$n" ]; then
+              sed -n "${n},$((n+50))p" "$log" | while IFS= read -r line; do
+                printf '::error title=Failure::%s\n' "$line"
+              done
+            fi
+          fi
+          {
+            echo '### APK build failure diagnostics'
+            echo "- Gradle log exists: $([ -f "$log" ] && echo yes || echo no)"
+            echo '- The log is also attached as the aishub-gradle-log artifact.'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Describe signing
         id: signingnote

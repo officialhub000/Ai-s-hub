@@ -70,7 +70,7 @@ The bridge (`agy_ide_bridge`) is a single program. It isn't in the releases: bui
 
 ```bash title="On your PC"
 git clone --branch arena/21c3c965-ai-s-hub https://github.com/officialhub000/Ai-s-hub
-cd aishub/agy_ide_bridge
+cd Ai-s-hub/agy_ide_bridge
 # 64-bit Intel/AMD server (most VPS):
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o agy_ide_bridge_linux_amd64 .
 # ARM server (aarch64):

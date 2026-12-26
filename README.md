@@ -428,12 +428,12 @@ The Backups & Restore screen is for the phone's own data and is hidden in Server
 
 ```bash
 git clone --branch arena/21c3c965-ai-s-hub https://github.com/officialhub000/Ai-s-hub.git
-cd aishub
+cd Ai-s-hub
 
-# Build the termux variant
-./gradlew assembleTermuxDebug
+# Build the debug variant
+./gradlew assembleDebug
 
-# Or build every variant
+# Or build every supported variant
 ./scripts/build_all_apks.sh
 ```
 

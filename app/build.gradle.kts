@@ -139,8 +139,6 @@ val hasReleaseKeystore = releaseKeystore.exists()
 if (hasReleaseKeystore && (releaseKeystorePassword.isNullOrBlank() || releaseKeyPassword.isNullOrBlank())) {
     throw GradleException("Release signing requires RELEASE_KEYSTORE_PASSWORD and RELEASE_KEY_PASSWORD")
 }
-val releaseCertSha256 = System.getenv("RELEASE_CERT_SHA256").orEmpty()
-
 android {
     namespace = "com.aishub"
     compileSdk = 37
@@ -157,7 +155,6 @@ android {
         ndk { abiFilters += if (isX86) listOf("x86_64") else listOf("arm64-v8a", "armeabi-v7a") }
         // "arm64" or "x86_64": picks the glibc loader and the bundled glibc at run time
         buildConfigField("String", "TARGET_ABI", "\"$targetAbi\"")
-        buildConfigField("String", "RELEASE_CERT_SHA256", "\"$releaseCertSha256\"")
         // "", "-chroot" or "-x86_64": the release file the in-app updater downloads (Ai-s-Hub-v<version><suffix>.apk)
         buildConfigField("String", "APK_SUFFIX", "\"$apkSuffix\"")
         // a beta build (version.json's beta is newer than its stable release): its updater follows the betas too

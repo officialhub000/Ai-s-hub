@@ -512,11 +512,11 @@
           <div class="terminal-body" id="buildCodeSnippet">
 <span class="terminal-comment"># 1. Clone the repository</span>
 <span class="terminal-prompt">$</span> <span class="terminal-cmd">git clone --branch arena/21c3c965-ai-s-hub https://github.com/officialhub000/Ai-s-hub.git</span>
-<span class="terminal-prompt">$</span> <span class="terminal-cmd">cd aishub</span>
+<span class="terminal-prompt">$</span> <span class="terminal-cmd">cd Ai-s-hub</span>
 
-<span class="terminal-comment"># 2. Build recommended Termux flavor APKs</span>
-<span class="terminal-prompt">$</span> <span class="terminal-cmd">./gradlew assembleTermuxDebug</span>
-<span class="terminal-prompt">$</span> <span class="terminal-cmd">./gradlew assembleTermuxRelease</span>
+<span class="terminal-comment"># 2. Build debug and release APKs (release needs a signing key)</span>
+<span class="terminal-prompt">$</span> <span class="terminal-cmd">./gradlew assembleDebug</span>
+<span class="terminal-prompt">$</span> <span class="terminal-cmd">./gradlew assembleRelease</span>
 
 <span class="terminal-comment"># 3. Or build all APKs via script</span>
 <span class="terminal-prompt">$</span> <span class="terminal-cmd">./scripts/build_all_apks.sh</span></div>

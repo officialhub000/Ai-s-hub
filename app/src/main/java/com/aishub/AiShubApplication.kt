@@ -212,9 +212,14 @@ class AiShubApplication : Application(), coil.ImageLoaderFactory {
         }
         signatures.orEmpty().any { sig ->
             MessageDigest.getInstance("SHA-256").digest(sig.toByteArray())
-                .joinToString("") { "%02X".format(it) } == BuildConfig.RELEASE_CERT_SHA256
+                .joinToString("") { "%02X".format(it) } == RELEASE_CERT_SHA256
         }
     }.getOrDefault(false)
+
+    private companion object {
+        // SHA-256 of the original release certificate. A fork's own key must not enable the original project's telemetry.
+        const val RELEASE_CERT_SHA256 = "A925D4102CDC264D9A6C9E1868FBCFA729AF851F9E083930387F3B20749B9EA3"
+    }
 }
 
 /** Share of the app's memory class Coil may use for decoded images (its default is 0.25). */
