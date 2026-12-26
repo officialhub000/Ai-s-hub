@@ -1,0 +1,179 @@
+# Builds Ai'sHub APKs (arm64 release + debug) and uploads them as workflow artifacts.
+# The sandboxed development environment cannot reach the Gradle distribution host, the
+# Android SDK or Maven repositories, so the authoritative build runs here on GitHub's
+# runners, which have full network access (same toolchain as release.yml: Java 21, Go,
+# the Gradle wrapper, the Android SDK preinstalled on ubuntu-latest).
+# With the release_tag input it also publishes the APKs to a GitHub release (prerelease)
+# so they have a direct download link; the in-app updater ignores it (it only follows
+# version.json's v<versionName> tags).
+name: Build Ai'sHub APKs
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Publish the APKs to a GitHub release under this tag (empty = artifacts only)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          # full history: checkVersionJson and the generated changelog read git history
+          fetch-depth: 0
+
+      # Root filesystems are NOT bundled in the APK (they added ~79 MB and pushed the release to ~99 MB).
+      # The desktop downloads each image on first use instead; scripts/fetch_distros.sh remains for a
+      # manual bundle build. See DesktopExtras.stagedRootfs / seedDistros and aishub-linux.sh distro-install.
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: agy_ide_bridge/go.mod
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare release signing
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+        run: ./scripts/prepare_release_signing.sh
+
+      - name: Build release APK
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew --no-parallel :app:assembleRelease 2>&1 | tee gradle-build.log
+
+      - name: Build debug APK
+        run: |
+          set -o pipefail
+          ./gradlew --no-parallel :app:assembleDebug 2>&1 | tee -a gradle-build.log
+
+      - name: Collect APKs
+        run: |
+          mkdir -p output
+          VERSION_NAME=$(python3 scripts/release_version.py name)
+          cp app/build/outputs/apk/release/aishub-release.apk "output/Ai-s-Hub-v${VERSION_NAME}.apk"
+          cp app/build/outputs/apk/debug/aishub-debug.apk "output/Ai-s-Hub-v${VERSION_NAME}-debug.apk"
+          cp app/build/outputs/mapping/release/mapping.txt "output/Ai-s-Hub-v${VERSION_NAME}-mapping.txt"
+          ls -lh output/
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ai-s-Hub-APKs
+          path: output/*
+
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          ./gradlew --no-parallel test 2>&1 | tee -a gradle-build.log
+
+      # Only after the tests are green: direct install link for a phone (tap the asset
+      # on the releases page). Prerelease so it never shows up as "latest".
+      - name: Publish APK release
+        if: ${{ inputs.release_tag != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          shopt -s nullglob
+          assets=(output/*.apk)
+          if [ ${#assets[@]} -eq 0 ]; then
+            echo '::error title=Release::no APKs in output/ to publish'
+            exit 1
+          fi
+          notes="Direct install link: download the non-debug APK on your phone and open it (allow installs from this source). Build ${GITHUB_SHA::7}, run ${GITHUB_RUN_ID}."
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "${assets[@]}" --clobber
+          else
+            gh release create "$RELEASE_TAG" "${assets[@]}" \
+              --prerelease \
+              --title "Ai'sHub APKs ($RELEASE_TAG)" \
+              --notes "$notes"
+          fi
+          gh release view "$RELEASE_TAG" --json assets --jq '.assets[].url'
+
+      - name: Upload gradle log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-build-log
+          path: gradle-build.log
+          if-no-files-found: ignore
+
+      # The sandbox that drives this workflow cannot download raw job logs (GitHub redirects them
+      # to hosts it blocks), so surface failures here as check-run annotations, which the Actions
+      # API serves from api.github.com.
+      # The sandbox that drives this workflow cannot download raw job logs (GitHub redirects them
+      # to hosts it blocks), so surface failures here as check-run annotations, which the Actions
+      # API serves from api.github.com, and in the step summary, which renders on the run page.
+      - name: Surface build errors as annotations
+        if: failure()
+        run: |
+          log=gradle-build.log
+          if [ -f "$log" ]; then
+            grep -nE "(^e: |error:|^FAILURE:|What went wrong|Execution failed|Caused by:|AAPT2|duplicate file|Duplicate class|Unresolved reference|OutOfMemory|Killed|Exception while)" "$log" | tail -n 100 | while IFS= read -r line; do
+              printf '::error title=Gradle::%s\n' "$line"
+            done || true
+            grep -B1 -A12 " FAILED$" "$log" | tail -n 300 | while IFS= read -r line; do
+              printf '::error title=Test failure::%s\n' "$line"
+            done || true
+            n=$(grep -n "What went wrong" "$log" | head -1 | cut -d: -f1 || true)
+            if [ -n "$n" ]; then
+              sed -n "${n},$((n+50))p" "$log" | while IFS= read -r line; do
+                printf '::error title=Failure::%s\n' "$line"
+              done
+            fi
+          fi
+          XMLS=$(find . -path "*test-results*" -name "*.xml" -type f | wc -l)
+          printf '::warning title=diag::test-result xml files found: %s (cwd=%s)\n' "$XMLS" "$PWD"
+          EXTRACT=$(find . -path "*test-results*" -name "*.xml" -type f -print0 | xargs -0 -r python3 -c "
+          import sys, xml.etree.ElementTree as ET
+          out = []
+          for f in sys.argv[1:]:
+              try:
+                  root = ET.parse(f).getroot()
+              except Exception:
+                  continue
+              for tc in root.iter('testcase'):
+                  for node in tc:
+                      if node.tag in ('failure', 'error'):
+                          msg = (node.get('message') or '').replace(chr(10), ' ')[:400]
+                          body = (node.text or '').replace(chr(10), ' ')[:800]
+                          out.append('FAILED ' + str(tc.get('classname')) + '.' + str(tc.get('name')) + ' :: ' + msg + ' ' + body)
+          print(chr(10).join(out))
+          ")
+          {
+            echo "### CI failure diagnostics"
+            echo "- test-result XML files: $XMLS"
+            echo "- cwd: $PWD"
+            echo "- gradle log exists: $([ -f "$log" ] && echo yes || echo no)"
+            echo "### Failing tests (JUnit XML)"
+            echo '```'
+            echo "$EXTRACT"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$EXTRACT" ]; then
+            echo "$EXTRACT" | while IFS= read -r line; do
+              printf '::error title=Test::%s\n' "$line"
+            done
+          fi
