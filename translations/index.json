@@ -4,7 +4,7 @@
   "repository": "officialhub000/Ai-s-hub",
   "english": {
     "texts": 8546,
-    "sha256": "46afbd94b085365e798faecf7a1e6e403fa5d2fcbac94e7c3b0fe3e5b3fbe868"
+    "sha256": "e5952d1f436c160d00e54c93478b268f5fa73c938243bcf2f863efbec9b147f6"
   },
   "languages": [
     {
@@ -25,11 +25,11 @@
       "based_on": "",
       "app_version": "2.0.6-beta.2",
       "translated": 8160,
-      "outdated": 16,
+      "outdated": 17,
       "total": 8546,
       "path": "languages/ar/ar.json",
-      "commit": "1f21d23c6ffa623d47d01cc17d018737995fe557",
-      "updated": "2026-12-01",
+      "commit": "ecb8b40219e9fe1837ac8cdf49993e15803603c7",
+      "updated": "2026-12-26",
       "size": 1506453,
       "sha256": "fac70f740dfbe685fd468481ccc7f871707dd8606815757e2ab6630aa9093326"
     },
@@ -51,11 +51,11 @@
       "based_on": "",
       "app_version": "2.0.6-beta.2",
       "translated": 8180,
-      "outdated": 17,
+      "outdated": 18,
       "total": 8546,
       "path": "languages/zh-Hans/zh-hans.json",
-      "commit": "1f21d23c6ffa623d47d01cc17d018737995fe557",
-      "updated": "2026-12-01",
+      "commit": "ecb8b40219e9fe1837ac8cdf49993e15803603c7",
+      "updated": "2026-12-26",
       "size": 1278253,
       "sha256": "27936d11095e78c4a9d7711faa5ca4c3eb1b9af584df3372f45a8486df0258f2"
     },
@@ -76,11 +76,11 @@
       "based_on": "",
       "app_version": "2.0.5-beta.5",
       "translated": 4828,
-      "outdated": 7,
+      "outdated": 8,
       "total": 8546,
       "path": "languages/en/en-pirate-test.json",
-      "commit": "1f21d23c6ffa623d47d01cc17d018737995fe557",
-      "updated": "2026-12-01",
+      "commit": "ecb8b40219e9fe1837ac8cdf49993e15803603c7",
+      "updated": "2026-12-26",
       "size": 778057,
       "sha256": "5d717816a7f1eca04686d8d14913a73dc2d82669698c1cac7ad6371d95f59e4c"
     },
@@ -102,11 +102,11 @@
       "based_on": "",
       "app_version": "2.0.5-beta.5",
       "translated": 7241,
-      "outdated": 12,
+      "outdated": 13,
       "total": 8546,
       "path": "languages/ru/ru.json",
-      "commit": "1f21d23c6ffa623d47d01cc17d018737995fe557",
-      "updated": "2026-12-01",
+      "commit": "ecb8b40219e9fe1837ac8cdf49993e15803603c7",
+      "updated": "2026-12-26",
       "size": 1274388,
       "sha256": "59b8ba8aa654fd0c4f3eedde11aedae9ee9c5239b55a1e1ff38b3cf0b3fe364d"
     },
@@ -128,11 +128,11 @@
       "based_on": "",
       "app_version": "2.0.5-beta.5",
       "translated": 7415,
-      "outdated": 17,
+      "outdated": 18,
       "total": 8546,
       "path": "languages/tr/turkish.json",
-      "commit": "1f21d23c6ffa623d47d01cc17d018737995fe557",
-      "updated": "2026-12-01",
+      "commit": "ecb8b40219e9fe1837ac8cdf49993e15803603c7",
+      "updated": "2026-12-26",
       "size": 1125332,
       "sha256": "b064469366cfea7cadfd35d257a6c3a37a4612a0c88a84343e03a716d4b50c8c"
     },
@@ -159,8 +159,8 @@
       "outdated": 0,
       "total": 8546,
       "path": "languages/vi/vi.json",
-      "commit": "1f21d23c6ffa623d47d01cc17d018737995fe557",
-      "updated": "2026-12-01",
+      "commit": "ecb8b40219e9fe1837ac8cdf49993e15803603c7",
+      "updated": "2026-12-26",
       "size": 757595,
       "sha256": "3037f8cd54b61b4144d2171fbd23a9d4896227dc569a28b0b34f845dc4520e11"
     }
