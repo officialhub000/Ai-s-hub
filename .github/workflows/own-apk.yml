@@ -107,31 +107,71 @@ jobs:
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Build arm64, chroot, and x86_64 release APKs
+      - name: Prepare APK output and log
         run: |
-          set -o pipefail
           rm -rf output dist
           : > gradle-build.log
-          ./scripts/build_all_apks.sh --release 2>&1 | tee -a gradle-build.log
-          ./scripts/build_all_apks.sh --release --chroot 2>&1 | tee -a gradle-build.log
-          ./scripts/build_all_apks.sh --release --x86_64 2>&1 | tee -a gradle-build.log
 
-      - name: Build arm64, chroot, and x86_64 debug APKs
+      - name: Build normal arm64 release APK
         run: |
           set -o pipefail
+          echo "::notice title=APK::Building normal arm64 release"
+          ./scripts/build_all_apks.sh --release 2>&1 | tee -a gradle-build.log
+          echo "::notice title=APK::Built normal arm64 release"
+
+      - name: Build chroot arm64 release APK
+        run: |
+          set -o pipefail
+          echo "::notice title=APK::Building chroot arm64 release"
+          ./scripts/build_all_apks.sh --release --chroot 2>&1 | tee -a gradle-build.log
+          echo "::notice title=APK::Built chroot arm64 release"
+
+      - name: Build x86_64 release APK
+        run: |
+          set -o pipefail
+          echo "::notice title=APK::Building x86_64 release"
+          ./scripts/build_all_apks.sh --release --x86_64 2>&1 | tee -a gradle-build.log
+          echo "::notice title=APK::Built x86_64 release"
+
+      - name: Build normal arm64 debug APK
+        run: |
+          set -o pipefail
+          echo "::notice title=APK::Building normal arm64 debug"
           ./scripts/build_all_apks.sh 2>&1 | tee -a gradle-build.log
+          echo "::notice title=APK::Built normal arm64 debug"
+
+      - name: Build chroot arm64 debug APK
+        run: |
+          set -o pipefail
+          echo "::notice title=APK::Building chroot arm64 debug"
           ./scripts/build_all_apks.sh --chroot 2>&1 | tee -a gradle-build.log
+          echo "::notice title=APK::Built chroot arm64 debug"
+
+      - name: Build x86_64 debug APK
+        run: |
+          set -o pipefail
+          echo "::notice title=APK::Building x86_64 debug"
           ./scripts/build_all_apks.sh --x86_64 2>&1 | tee -a gradle-build.log
+          echo "::notice title=APK::Built x86_64 debug"
 
       - name: Run unit tests
         run: |
           set -o pipefail
+          echo "::notice title=APK::Running unit tests"
           ./gradlew --no-parallel test 2>&1 | tee -a gradle-build.log
+          echo "::notice title=APK::Unit tests passed"
 
       - name: Collect APKs
         run: |
           mkdir -p dist
           find output -maxdepth 1 -type f -name '*.apk' -exec cp -t dist {} +
+          count=$(find dist -maxdepth 1 -type f -name '*.apk' | wc -l)
+          if [ "$count" -ne 6 ]; then
+            echo "::error title=APK::Expected 6 APKs, found $count"
+            ls -lh dist
+            exit 1
+          fi
+          echo "::notice title=APK::Collected $count APKs"
           ls -lh dist
 
       - name: Upload build artifacts
