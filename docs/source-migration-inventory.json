@@ -5,7 +5,7 @@
   "source_repository": "official-hub-000/Ai-s-Hub",
   "destination_repository": "officialhub000/Ai-s-hub",
   "source_main_commit": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
-  "scope": "metadata inventory; no release asset bytes downloaded",
+  "scope": "metadata inventory with destination verification status; no release asset bytes stored",
   "summary": {
     "refs": 206,
     "branches": 3,
@@ -17,14 +17,28 @@
     "small_batch_eligible_assets": 153,
     "small_batch_eligible_bytes": 2130918401,
     "small_asset_limit_bytes": 25000000,
-    "assets_migrated": 0,
-    "assets_pending": 1649
+    "assets_migrated": 272,
+    "assets_pending": 1370,
+    "assets_conflicted": 7,
+    "assets_not_verified": 1377,
+    "verified_asset_bytes": 10385675936,
+    "pending_asset_bytes": 2139339725615,
+    "conflicted_asset_bytes": 53148576,
+    "small_batch_assets_verified": 146,
+    "small_batch_assets_pending": 0,
+    "small_batch_assets_conflicted": 7,
+    "medium_assets_verified": 126,
+    "medium_assets_pending": 323,
+    "large_assets_pending": 1047,
+    "migration_status_updated_at": "2026-12-27T11:46:33.736203+00:00"
   },
   "migration_notes": [
     "The main-branch source snapshot and vendored termux-am are in the destination branch.",
-    "Full source history, pull-request refs, tags, submodule history, and release bytes are not imported by this file.",
-    "The small batch is an eligibility list only. Direct binary downloads are blocked by the sandbox asset host.",
-    "No partial destination release should be treated as a complete migration; update migration_status after verified uploads.",
+    "Full source history, pull-request refs, submodule history, and release bytes are not imported by this file.",
+    "Verified status means the destination asset name, size, and SHA-256 digest match the live source metadata.",
+    "Migration is partial: 272 verified, 1370 pending, and 7 conflicted assets; it is not complete.",
+    "All non-conflicting assets no larger than 25 MB are verified. Remaining pending assets are medium or large files.",
+    "The vscode-extension destination assets have different same-named content and were not overwritten.",
     "Source download URLs are intentionally omitted so this inventory does not create old-owner download links."
   ],
   "refs": [
@@ -1136,7 +1150,7 @@
           "size": 545103,
           "content_type": "application/json",
           "digest": "sha256:9b029230b9b19629f4f15318b116157c2629a90c051ad79855d6c5e6386255f2",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -11603,7 +11617,7 @@
           "size": 19718400,
           "content_type": "application/octet-stream",
           "digest": "sha256:e8103cdb1b03585bf6f55de4a07977a8a528109abf706f1a88080dbc909fd282",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -13025,7 +13039,7 @@
           "size": 65812794,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:c994acf17b9c9740629cf0739ea2a458dfb8411239a96dcbb7ffb4c707f9f294",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13034,7 +13048,7 @@
           "size": 20656814,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:056f1fb373f0a2dc9fa6e763e4d84a35db353e3753e97d4278569b3f8740a4b6",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13052,7 +13066,7 @@
           "size": 65812938,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:80b1687886ad4b6a872d37f9a15db0f87fdc79da1416f75e3ee79859765162ca",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13061,7 +13075,7 @@
           "size": 20655710,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:df1ee7ba44206e7285623e69f4545385dfd3699c68ec6796e96742231860548a",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13079,7 +13093,7 @@
           "size": 65206492,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:8e6896ae3df4e9ba101ade9cf16c69ebf3de1bd7371c752f4a871904ba107ef0",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13088,7 +13102,7 @@
           "size": 20467752,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:64137bfbab29cc71a2d38856e9209576016c2b92d123afebf1d3b835cc5ddb56",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13106,7 +13120,7 @@
           "size": 65222876,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:144828a215404086baa493c3b1b7553a058ecf52db483d55c55cffdc3f45a065",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13115,7 +13129,7 @@
           "size": 20484136,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:1ff605256091503353a12fd9fc0eefd09a7559c822c4cc72cb8287aaab6b32a4",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13133,7 +13147,7 @@
           "size": 65573330,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:e167e1d8cfc282ff8cebe9af3557ef4d1f8f934698598a0f893d5aea87b13a63",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13142,7 +13156,7 @@
           "size": 20620094,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:1f36914c6d90057ec74a5124808440f123e58a16e6a0d7e28158a42f698222c3",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13160,7 +13174,7 @@
           "size": 65898754,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:66c621f1986c9da365c36387f1e44cf9105fb57d53a922eb5380d19a0a71e37c",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13169,7 +13183,7 @@
           "size": 20690850,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:c76f79b27b5e330dc521bc8f4b70bfb67f3169a23dce7ba1d70c8a0c8df7625d",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13187,7 +13201,7 @@
           "size": 65286696,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:bc706dd8817e0ef67aeae11661b0579b798b79fb19dbc203477f3a9d23280a7f",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13196,7 +13210,7 @@
           "size": 20499824,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:a5c9093e93cf98ecf9c1ed51afbae86d394a23ff2b2908aa79c45e6dbd8117fb",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13214,7 +13228,7 @@
           "size": 65808222,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:6c8435aad7a2a8fab06a0849d53efeba1015653400298a8b3eb2f4b390f3cb8e",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13223,7 +13237,7 @@
           "size": 20652506,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:05ebe30b89c1c4984d6748f642c529058d7a868c453c31177a806d08e3468213",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13241,7 +13255,7 @@
           "size": 144011522,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:8668f348d54e1efaaa871ce668c5d940a32865bab8253c38ecb0cbbd45b909ed",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13250,7 +13264,7 @@
           "size": 98908446,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:69750dbae0a61eb2dc9b211c5565224d0e9066e0cddadf1a65899a52f481a6ca",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         }
       ]
@@ -13268,7 +13282,7 @@
           "size": 65269708,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:e749a8e6f0d1424e0c6c3dbf2f1f6ee99ff878505d4f6672fe7186e8741c5efb",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13277,7 +13291,7 @@
           "size": 20499280,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:198c0d72488886e6c3247f6cf606c1a8c62f7bf73ee7b0f495f2ff447af7e2f0",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13295,7 +13309,7 @@
           "size": 64999882,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:567d450a6aabba2acde399227e612f7b68dcd5b3c21e0f9c56168711db2ceccf",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13304,7 +13318,7 @@
           "size": 20380983,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:fa45eee083dab540f1972780104b61a33bef9a94abd0d0a4b4b7280914831a91",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13322,7 +13336,7 @@
           "size": 65573646,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:5dcb451714a401a584efedabe5967dece56598e0082ea6501cdebd271160f2d9",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13331,7 +13345,7 @@
           "size": 20620358,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:e5214fab21c3bfad9ca3a83a3e843d71ace929e2120d92a9c4e31f213a8902d5",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13349,7 +13363,7 @@
           "size": 65606774,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:96a228dbf069b89230c2e54eee9f404ba6b800ec47b04476789bb0e48ca40e48",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13358,7 +13372,7 @@
           "size": 20620662,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:3e63f24649db60f2e01efadf84cdd992d6b5874c8e6c52f2e3c0c7da44f9b91d",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13376,7 +13390,7 @@
           "size": 65812226,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:f5327ac93e3ff44781f598c86df7a2c5a398d561f39f561dec1c361aac19cdef",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13385,7 +13399,7 @@
           "size": 20656322,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:7afbb1ad121a6646f780eea8d1a619fe024227d4e880a965551c4ad284cf3615",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13403,7 +13417,7 @@
           "size": 65590394,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:0ba42dae8761485e5b37d50dbfa50f7679821888b5060b269f50023504f9c9b0",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13412,7 +13426,7 @@
           "size": 20620662,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:6fc6862680ff24ad5af17d5e7c1d93e73e9b6e9e901d22332926100fadac618c",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13430,7 +13444,7 @@
           "size": 64999942,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:0e78f1a0b2e79062d965625058620c365e775f5c69945acc0f92bc358f30f2db",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13439,7 +13453,7 @@
           "size": 20381039,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:45d7c5f5338780d6d8f5ac1132e677409cfa75a1f7e8718edfa16ea4b9dc0403",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13457,7 +13471,7 @@
           "size": 65810490,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:3f02e5ef03eefe3961a709d12ce5c5444c8b831d26bebf46f43de8f5c72d3307",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13466,7 +13480,7 @@
           "size": 20654886,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:62aa3d37f0d2e2b15603500c567a9249fc6a1268a47c43c171a199c1d57aa9c5",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13484,7 +13498,7 @@
           "size": 65809014,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:9cac0d314882306d652051fc3ee9e419266d76638aa9822fda4f22346063818e",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13493,7 +13507,7 @@
           "size": 20653750,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:aad161cf9e22ee0af1281fa52c155defb8dc4c444a5c810db25bc8dbfb1f52b2",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13511,7 +13525,7 @@
           "size": 65812326,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:bba76ab306151f363bb37215fbe95392b29230f70ec7a51811cc2ea0444364ad",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13520,7 +13534,7 @@
           "size": 20655206,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:f86a4b4277ebeb6d6b0024d8c798266602dada1b986d3f60badb1343950f5a52",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13538,7 +13552,7 @@
           "size": 65830834,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:b9ce5206f650f2c39f88868b909c2384df72026f89488928029aeb04b361d170",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13547,7 +13561,7 @@
           "size": 20657502,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:a2aa5cbd888c314e319effe03f31c60098819291a62d4e7d4bf6f9ceecbcacab",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13565,7 +13579,7 @@
           "size": 65814670,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:39f72b7832003708216e1cb3b548998c6be9b6e6e001e8a6d085dc3f1a48e7d6",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13574,7 +13588,7 @@
           "size": 20657178,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:8a23ef0384c9c4eb4fefd0acd3f441418bc99939eb8fba1cb980cad1e4e5eb00",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13592,7 +13606,7 @@
           "size": 65810082,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:8d3ec1624b3fabfd54c519dc4b166e9442df0f836dfaf6911581465e9b48bd8e",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13601,7 +13615,7 @@
           "size": 20654962,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:cb63bcc32e7be2ad0a226cb54c7e8dbefea92f0a3ce68a9786d4a60459f7da87",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13619,7 +13633,7 @@
           "size": 65831342,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:eda5b9a4386c0ec473bd6fa21e827b4ed64428dd5f70889aeb2a5639c9462694",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13628,7 +13642,7 @@
           "size": 20657698,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:0759a1becd9060a49c8d2d0191f5d5bac2e6c248a57f5325e7fd40dc57c79e8d",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13646,7 +13660,7 @@
           "size": 65554254,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:922081952ab0825c08d790877896cc3e87848c2f1caab1241d0cf7abfdf4e989",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13655,7 +13669,7 @@
           "size": 20601518,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:c6cfaf81840dd77c150a5c634972b2544eae1b4af6f9032744b9a7d693905b77",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13673,7 +13687,7 @@
           "size": 65461120,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:2f91142101c660409b575f62fd1872b191e0788065364e7f3fd7d921e97e5b09",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13682,7 +13696,7 @@
           "size": 20558160,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:a1eb52de8ce500d3dc34810912ed7df5d67e9343fd4db0c6fe07d4fb4b583b69",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13700,7 +13714,7 @@
           "size": 143896586,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:a0f55be282ff5d08359873f8797b0c9beab7b8fd58092028f99bab7bf78988b7",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13709,7 +13723,7 @@
           "size": 98893450,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:3dca7c2de41b25bd060f923795d5055ea6922b68f97ecde21535c17525e79086",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         }
       ]
@@ -13727,7 +13741,7 @@
           "size": 65810206,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:11ddd1b663534d8ea1ce0d993557908b07297e2c6726f47d6bdc82e10f99e463",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13736,7 +13750,7 @@
           "size": 20654754,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:eabfefd51b2093213863aa9042d43ff0ec27aa1708e7e7aaa8afe66279ec4a95",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13754,7 +13768,7 @@
           "size": 65172644,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:3c513cc49c5994600908f5b9c92df2d26499b243263751e13a4c7f5546a79a46",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13763,7 +13777,7 @@
           "size": 20450456,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:70f234152cda2195d659f368e3a1193bd213f655097ca1514a00951c15ae3e87",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13781,7 +13795,7 @@
           "size": 65903342,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:3b8cce012b8917ee7b71eddfc8375fd8c7bab18be0003ea06148fbd4ad0a59c1",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13790,7 +13804,7 @@
           "size": 20693538,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:b92036c5fffee25cd6f00709015fae7affe5dc691645eec15ccb47c66e29a956",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13808,7 +13822,7 @@
           "size": 65573274,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:98caf8af7a0d6cf3db30bc42cf57546ac5e911b881798dbf3eb69850e79dd885",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13817,7 +13831,7 @@
           "size": 20603666,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:c4c6832c864752cb7f1db46ae77381d6f9203ae571040c31255ecc23c8d62926",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13835,7 +13849,7 @@
           "size": 65529144,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:d263bbe38ac8236f4621bcda5c0dc3f42035528bcc0181c5ac061b14db500ea1",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13844,7 +13858,7 @@
           "size": 20593048,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:0ed4a03319cd55ad3577e1c6f2eb54526788b0f728a3a77a4e5274915104533f",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13862,7 +13876,7 @@
           "size": 65274676,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:fa89411dde531dcee225ad519ae884a4186ee24de93131500cf6184521326180",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13871,7 +13885,7 @@
           "size": 20487728,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:69b592431d8b1f449bb8434edf1b2872b7e729a9caaa02f0bda74d2dcffbf89c",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13889,7 +13903,7 @@
           "size": 65511964,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:a38ad2462f9a76ae0410a5c521e10e25da2f8fcebbb8f53ada01db06c1846fce",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13898,7 +13912,7 @@
           "size": 20575972,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:53ad693c278458a7a002e3180d981d10df42afcb43824cec3f41be84fe201083",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13916,7 +13930,7 @@
           "size": 64999930,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:a9ed405bc323829808a6324084fdce61a5ed83f5b635acb073102d8be4661ac1",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13925,7 +13939,7 @@
           "size": 20381023,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:19115cb65597219cbb6818715b84a08888cb540796b873712c810630c7da1bb3",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13943,7 +13957,7 @@
           "size": 65810066,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:3b54947aebb5b2dbdfc1fbc1bcbfdc7716975e634e2581fa3e3cff8342eedddf",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13952,7 +13966,7 @@
           "size": 20655294,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:6b0b8be78f8ea55a4f9312582a73f1746663903be5cec260644eb1d290a703a6",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13970,7 +13984,7 @@
           "size": 64999714,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:60ed28845c9ec506e529e430909bcfb71b8bbb8ae4e86a5447e41833f287fcb5",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -13979,7 +13993,7 @@
           "size": 20380839,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:7ddf5a054133ad199d03ac088f1a2dc4aaf2bf9fe7823163333da32776d70117",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -13997,7 +14011,7 @@
           "size": 71139532,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:6e3d91ff5a7e4f095b20b5158dcabaab7a50895d78eb7c2595a1a7dd4fc44544",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14006,7 +14020,7 @@
           "size": 26536120,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:3fe448035fe4530d49439081e866c59b28c29c755842a3c499d4bb769bf6a2e3",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         }
       ]
@@ -14024,7 +14038,7 @@
           "size": 64916490,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:cdc00488993e6be274657184a5a828943f425628d112d7723bace7bf1e28afd3",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14033,7 +14047,7 @@
           "size": 20297611,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:ee044cbfa93069cdee86e55bd4db8349263196edeee6f0405c335a7b0e1c9b60",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14051,7 +14065,7 @@
           "size": 64999930,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:cb8d52e7a6b1dc7e37858ad02711cce885166160ea8f35259d7b005e8bb59e5b",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14060,7 +14074,7 @@
           "size": 20381023,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:e840af22808b9dca84c80ff7023086bca5cd1283e1d8b02a868992484765b8e4",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14078,7 +14092,7 @@
           "size": 65573542,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:638723d9c96384603e2ef4197613fe5430f4d123a6a61e66b0ff5397f7044866",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14087,7 +14101,7 @@
           "size": 20620270,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:3662bb3c65501de6a4616ec78cab615a9399f62034359059a4bc33d0fc174b2a",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14105,7 +14119,7 @@
           "size": 65573326,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:cdd449eca41db6156b24826f183041c842a8ae295db9b21c61edbb5e95220bae",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14114,7 +14128,7 @@
           "size": 20620090,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:08aca97945c2e3eb4e53e6e0a2d74415c4273c0ad776208024bd0ed657f4773f",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14132,7 +14146,7 @@
           "size": 65573330,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:66913c709dc214c18c01635253ba1f1963f256529941d8d94e3f78133db459f8",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14141,7 +14155,7 @@
           "size": 20603710,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:a84b109fe7aefe7092b9455ceef51afd996b6aa0b2d54d2eeeaff4a9768d32f4",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14159,7 +14173,7 @@
           "size": 65048978,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:1cd4a220a056b9f5f857423f028b0253bbc8448013cb944bd5335cca94899cf8",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14168,7 +14182,7 @@
           "size": 20397323,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:e4bb7b99307a586317158245a029143393926a92ac52837e041653e32bc3744b",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14186,7 +14200,7 @@
           "size": 65048978,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:8753512584acdbbb5a77a13f4740afc83df2dc921f69eaaf83e43e08e7385628",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14195,7 +14209,7 @@
           "size": 20397323,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:6ab2abf59fc97146d4267cc24da644c4bcddb585b103777f7b51f360e1bf960b",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14213,7 +14227,7 @@
           "size": 65831322,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:95b958fbb3ac92454689b96e0f4db5e332f5d7244efff363f5a734cc0c287609",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14222,7 +14236,7 @@
           "size": 20655402,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:b05cc22511b1489c5209026ccef35c9c1ec7302f1c2b4466194202b829a8efba",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14240,7 +14254,7 @@
           "size": 65256932,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:dd93968e5a14e58127a6e7dc2b8e75f5a14097c2819193418cb575a970d9595c",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14249,7 +14263,7 @@
           "size": 20485168,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:f3ad36576a6b452f137285e70c66e755981243234957cf4b3498f7aa195d1468",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14267,7 +14281,7 @@
           "size": 64999930,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:dc2f492054abf5251a273ebe2197d7239c9891aad3be358738f5dc0fc9f58939",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14276,7 +14290,7 @@
           "size": 20381023,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:8011dde3981349401f787d7276be90102d4041c5b96fbf5524ed468e4b064ec7",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14294,7 +14308,7 @@
           "size": 65556606,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:03febe769c6fbe1c2f843885219628ab046457fca284797b5e8f1f0ea3c64ee0",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14303,7 +14317,7 @@
           "size": 20603458,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:0d41bd8b5574fc4f22bc98151280367bba5d31e61176a647eecc52c4df855f35",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14321,7 +14335,7 @@
           "size": 65625182,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:12b0d1d20e549ca4c4c3e1019a5198c200e819e9f48c06271547e9dea15e67b9",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14330,7 +14344,7 @@
           "size": 20622282,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:0981643b41ed264bd87a4659aeb5d5962fadfa60ebb111d689fe232b5b62e044",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14348,7 +14362,7 @@
           "size": 65286536,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:08a3d2d12134b3706a23d1b219ed73467822ba0d5ae71d8857d8859f4421b94c",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14357,7 +14371,7 @@
           "size": 20499656,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:9b0794856bf0d8b719ab5a99d39baa64d231fe58e4485c79366e70a9a519c3b4",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14375,7 +14389,7 @@
           "size": 65529136,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:8f3dbe2b24a1712dfc30ca228f2a5daeeee123d121ef51120c173ed0d14d74bb",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14384,7 +14398,7 @@
           "size": 20593040,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:7cdb21578e9f931f6422769f8e7f578b350dff9a61cccae726adc76d5a4a0943",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14402,7 +14416,7 @@
           "size": 64999722,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:cf5f32a34aa271c7be204549c7a9cf2028086cb2c78a24ead5768870ea4a717c",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14411,7 +14425,7 @@
           "size": 20380839,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:dec4cafaddd03027c2dbd28b16b2edc9f36f3116c954ffb0920688a3979b2782",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14429,7 +14443,7 @@
           "size": 65606794,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:cac5ba810f3f87971b7d93cc45b816d6db72802fd0127e3adf6dd46008f25fa8",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14438,7 +14452,7 @@
           "size": 20620682,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:a1e8570ffe53b007f519bb14c0ddcb9cbbbfc2df7fbcfedc607aa5ef60ed5185",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14456,7 +14470,7 @@
           "size": 65173200,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:889e70a940f58dafb2c0ef3736f719cf2251be9cade40dd847d474f82c19441e",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14465,7 +14479,7 @@
           "size": 20450912,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:c80becc3301ceae64be9ae9560342090a4b9557a28e82e9af11f518bb5f589d8",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14483,7 +14497,7 @@
           "size": 65752190,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:b7bf0839d555ded850d544ae01832b3dadf30076059b2449b275fac60952168a",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14492,7 +14506,7 @@
           "size": 20649114,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:d1bc6cc03f956c608519e1a926296640529153799a8ee57ca5ef0dcfc078e363",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14510,7 +14524,7 @@
           "size": 65626602,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:a77682c17eece7702ae809db9a1deb2ce3fb7f4b2b301a1689ed409a0bae6cba",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14519,7 +14533,7 @@
           "size": 20639874,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:b8d7773bf155c54b6b2898ba358facfe7c7f628dd55bd8880601266a0c68ae35",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14537,7 +14551,7 @@
           "size": 65810630,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:095c77229e1af27b13cc13eb687fc89b066f94e23dd0076bbfd260052d37d33b",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14546,7 +14560,7 @@
           "size": 20654810,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:2c39e993388237e9df52cdfb330994463bbebfbd367bee25ddc661b297867d99",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -14555,7 +14569,7 @@
           "size": 65807554,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:5317b8cda824170da2538d9134870cb47da8745916299f964db54a358f3ba468",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14564,7 +14578,7 @@
           "size": 20653850,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:87bfc843f131ceaef3a99c17b6d88707f39e39e2922cd39277ff046379648293",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14582,7 +14596,7 @@
           "size": 65813734,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:2babb6f73f505df8b7602ecde1f90659899e21f913524967cb20e41a6c249d02",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14591,7 +14605,7 @@
           "size": 20656390,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:a7c1f11f27e9ca92668d65b9015aa16f31271140f0831d76fd985627f30a5ed5",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14609,7 +14623,7 @@
           "size": 65901654,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:7d5f452b82a73f24931996ed3d8e1ac1c2e55fb0981867d05e9ab22a298be0b8",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14618,7 +14632,7 @@
           "size": 20691826,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:1a3896e6adaba694f68718f38485a9c1395cba5ca5cf7f8c251c82ce7a21825e",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14636,7 +14650,7 @@
           "size": 65835914,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:cb61432885fe2189e925d1826a5297d4b60c68f8c7d346fb69f8c072b15b36fa",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14645,7 +14659,7 @@
           "size": 20659286,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:7d3cd315e426625f29a472cb231aea774b88fd62fcf06365fd6c6f1a58edbfd9",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14663,7 +14677,7 @@
           "size": 65831462,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:787bfb8203ec2251b32b8f8a56168b242ae095a9bf87f38c4e26a4f1088064e6",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14672,7 +14686,7 @@
           "size": 20655642,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:2392bad87f7bbf92198bdc7e690fdfc6c343837d8353d0ef79c8ff03f45cd019",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14690,7 +14704,7 @@
           "size": 65810578,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:cef2e3ba4645f80ad67dcbd77ec58c87036b247dd6e3c9fd6c103261363fde74",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14699,7 +14713,7 @@
           "size": 20655222,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:2395206d92822f914f71f11fe9a974269fdb9033357f408c2c38f1b7e1a7edcc",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14717,7 +14731,7 @@
           "size": 65830118,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:478d150cb657a731e50aef05b4ff4b77827968f1acc62dd1c471453dc6e6098c",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14726,7 +14740,7 @@
           "size": 20655634,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:e2821fff7d4f695754264ca5b9c926205cb30ae1ec49d8d3696fc7b5d9f9fa90",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14744,7 +14758,7 @@
           "size": 65810754,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:cd117075c51354131d3402dd1d6691cc385584b29df019fac7b1813d9757f09f",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14753,7 +14767,7 @@
           "size": 20656434,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:75b22386c0401c6a73967ef71b94e63145bc9d8f213730b15a80bd411fa33781",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14771,7 +14785,7 @@
           "size": 65123012,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:0f7ae73bb76874a9327d6862047d3888486ecd0e980cfee2f79230aa2602c565",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14780,7 +14794,7 @@
           "size": 20450056,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:9819b52b6d04aa7b9778f3bbf69d7b64d5723f29831632a78c422a5c9f885ac7",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14798,7 +14812,7 @@
           "size": 65156012,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:03cb27ff7d6e620b50b1a827b9410000387271f9a1dd39c5dbb3943c56b73f1e",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14807,7 +14821,7 @@
           "size": 20450260,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:a3c57e477ea314d2e273e0e6a8f49297e41568277961147bb779967b620d46c3",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14825,7 +14839,7 @@
           "size": 65608166,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:4bf52ec3cd78878fbc190da40a2e6919932149ec52415b83a766b16401cc1324",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14834,7 +14848,7 @@
           "size": 20621754,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:d41f2e09c980b9dcebba04c84c27bff77011cc730df811d0cd8449a0bda532b6",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14852,7 +14866,7 @@
           "size": 65809178,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:69be0e105c8ced4be56ebced2f734c11f907b3389eeedb8bebd26b8444b37164",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14861,7 +14875,7 @@
           "size": 20653498,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:b15f4cd1476ee20daf688c28c7d0bf6c03e8b74594a777a7695cfb38a1796981",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14879,7 +14893,7 @@
           "size": 65016290,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:2e248c4b6b937fe5e9432b099bf21079f066b31e91d26e2051976d963fb40735",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14888,7 +14902,7 @@
           "size": 20397395,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:a230ad46b43b9f0bcb4b01ef768af34cf79f86e9e42a2cf34064ae83256f8b44",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14906,7 +14920,7 @@
           "size": 64999926,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:e020be7801b1dc0bf40f575eafad97c08e949000181cc173f8e2529a3d833af7",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14915,7 +14929,7 @@
           "size": 20381019,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:e09b50163ae29abc8a24f2f4825c6f7ee0a26a60f93cd3876b5d1b035ca573dd",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14933,7 +14947,7 @@
           "size": 64999926,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:cc7bfb0c747305d7de2ea7f42d37a35b5549d31e96be98f71cd0e2fb318889d3",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14942,7 +14956,7 @@
           "size": 20381019,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:d1b0b175789f863e99617157fa742d9add481c71e86cf527412faa18295e8cec",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14960,7 +14974,7 @@
           "size": 65813954,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:21a841a773d8b5c0940805930aea622d6929227e60f09537b26f5c5d56e5ba29",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14969,7 +14983,7 @@
           "size": 20655262,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:0993484431eaaf4be7f8b0df68e34e8b26afacd22b4573468a89ceca5792a627",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -14987,7 +15001,7 @@
           "size": 65156028,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:c374205a9faa284134ba4361e79115783177e0759eac0cb3bb43c7044fa1fcfd",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -14996,7 +15010,7 @@
           "size": 20450272,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:3938d59412bdaa3fc04747d2ebc5a85018131c1a4a58d72d6d230aeda0ad9c66",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15014,7 +15028,7 @@
           "size": 65256432,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:7d4852c3cfa2f67008ac44729395d09671dbc12233f1574ff842b688656e423f",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15023,7 +15037,7 @@
           "size": 20484768,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:af695c48edf31ce1186c2f4e47d174a0c2e248bc3224bda8c12a88961020c7da",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15041,7 +15055,7 @@
           "size": 65545732,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:444cf4354884da8ce85d7c3d402950eaa31dd7df3de1d8e3f08954431dc4d391",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15050,7 +15064,7 @@
           "size": 20593236,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:d829377deea36940c98ebddd89728c2aa9516cd9882e8ce6d6e9f973a3687b86",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15068,7 +15082,7 @@
           "size": 65019379,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:f4c23c6f35efb9d99c913369351ff3bfbc4b578a235e7aa2e133701bc4a3c8f2",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15077,7 +15091,7 @@
           "size": 20412435,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:7cd991dfdb8bd7a845bd6d0edb9a5a280734205e862edd32eb12b164c92c9ba8",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15095,7 +15109,7 @@
           "size": 65035767,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:70851fb47ea58f361bc38e1fbb3ab6bef50338047f3bb63864b59556d840e225",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15104,7 +15118,7 @@
           "size": 20412439,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:227fc398f3e8ac4d681da8dd5763995d1b98d95ac01dd8150519de8e95ec2611",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15122,7 +15136,7 @@
           "size": 65036083,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:a67b05c9c05f130e13ab2f9e854542d5be6f464df94fe16b64c5a38783486a6b",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15131,7 +15145,7 @@
           "size": 20412739,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:eb6fdf8af49b75a78df969816ab54b847b666b6a15c1514f0a80d1f536b1e968",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15149,7 +15163,7 @@
           "size": 65608174,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:f2786ae41edb69b49ced73f37d82eca7e7da9ff83f0463e6f363477dcf5cee4b",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15158,7 +15172,7 @@
           "size": 20621754,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:3af47199a5f1f26fa5bcd79376f018b21431e81a8cc2138390f206759655a8f0",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15176,7 +15190,7 @@
           "size": 65809626,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:574ae1692185a822f430ec2ff4668e84da231a62ca31769cc6da7d234701c529",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15185,7 +15199,7 @@
           "size": 20655074,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:564baabaa38c4e5865d8c06d22b758458c427cf19c2ccce6b1d54ce85d4fee80",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15203,7 +15217,7 @@
           "size": 65606786,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:48af4f4c83e68545fb533c6107e3ea6c2ceed3541cf8b82e02ab861eeffbed2c",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15212,7 +15226,7 @@
           "size": 20620682,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:34c5445732bc5d43d067aa7c2caa19dbeda2eab863192d810f115b3c8a117681",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15230,7 +15244,7 @@
           "size": 65882086,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:bcd299233a983554a636a8920a524a1292bc98f07410f4be0cb1c927718940fd",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15239,7 +15253,7 @@
           "size": 20673274,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:d32958b5015c8a05b2fa90ed90c99e4510d6b209cafe3371c4dff8cc6836ff35",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15257,7 +15271,7 @@
           "size": 65156012,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:e0c6b852669ce6ecae755639347748ec7f23132b77cc0b94f426ff721b9e780e",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15266,7 +15280,7 @@
           "size": 20450260,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:48e0d760b5e04603836f4714100e1340368b6637096e4f4430283a2dddb58fca",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15284,7 +15298,7 @@
           "size": 65626594,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:fdcfbe191c4985e8984d42c7cad5f98bd74688ea6dba66a6ae8d5fb9c52259c7",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15293,7 +15307,7 @@
           "size": 20639874,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:9600b89d383160678aac61f797271d88899865a084050af8f5f0d9302c0e0bea",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15311,7 +15325,7 @@
           "size": 65643002,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:d4c5633775705092041b6c240d3ec3e9a3466b6198e578b8a423b6ab9daf65fe",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15320,7 +15334,7 @@
           "size": 20623514,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:088956d007b43f61e822dea0f1813ecb1e9a90e4d2b2d92cfef360537f74ba27",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15338,7 +15352,7 @@
           "size": 65752190,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:6560a46cc919b2f837da926421d5055deaa517b8b43da56546f6766c8d33c707",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15347,7 +15361,7 @@
           "size": 20649114,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:b11c4e89b2f8e6b2bad929993d1465b85378084f9e47213619b0151da5f53fe5",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15365,7 +15379,7 @@
           "size": 65626294,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:f1a231d5f794087084abe3786f17964404ca16c21a050d7ae292910d84e87649",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15374,7 +15388,7 @@
           "size": 20623246,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:f8c9189f2a18a100afb28491978bc319d970835470e280cbfec8a7c508859890",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15392,7 +15406,7 @@
           "size": 65608478,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:4499306a236d1dc09d4b9c5313db5f21e2851eb340ffdd56081f2edc9713e6df",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15401,7 +15415,7 @@
           "size": 20622010,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:a086bd88aa35bc03a265fc71ff8699df245a669c15a862b24310b0be019d8ac1",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15419,7 +15433,7 @@
           "size": 65495568,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:b3d184826aed1de57541d97148ba924f07ac180f43ff5ede73130e532d8d5461",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15428,7 +15442,7 @@
           "size": 20575972,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:fa5b2f9c2d9e2976d0fa1a9e09a5789290dcbed5d0030406db974d95518c6fb2",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15446,7 +15460,7 @@
           "size": 65016274,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:aa17d1bd8a828a3fbdc9913c6923ca77bb2209a63336f846badb651ac6827c96",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15455,7 +15469,7 @@
           "size": 20397375,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:676568c48dbbe9b5d082569667dbd1bc4243a2338545026aa8310b44bab295d0",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15473,7 +15487,7 @@
           "size": 144011494,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:1398d884ea42ec5ee812686d37f910dc1509606c134155b3705ea6eaf5fc0138",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15482,7 +15496,7 @@
           "size": 98941190,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:1bd7bc54807275104d5aae8c2a0489c398f6960b6e09429b7ded7b7d2bc24399",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         }
       ]
@@ -15500,7 +15514,7 @@
           "size": 65811110,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:957b22075d901a206045b1ff342a89195b5dc1069875c53feb75a3cc05b40ee6",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15509,7 +15523,7 @@
           "size": 20654558,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:048a8a530d3911bfdef46e73354065f755f41b18da2530afa7a38f955a263eae",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15527,7 +15541,7 @@
           "size": 65813526,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:e4d8854439031ba8e8b62da3aaed567a2a389c7e51997588abaab7b32f8aa2a0",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15536,7 +15550,7 @@
           "size": 20654546,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:01ff603e3441d5313d675e61ceac26e244a46439754762b095413918f9e022d1",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15554,7 +15568,7 @@
           "size": 71130255,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:76e451e2a9a8b5ad3777badcd718f93baa583ff1c3b26135abed781057214e7b",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15563,7 +15577,7 @@
           "size": 26527760,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:4d387739e45a79c23009029567ce2acdbab10112bc29d68cda861c96d78b248a",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         }
       ]
@@ -15581,7 +15595,7 @@
           "size": 144010882,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:39d6e3a5ff1439620eabc140c5fc5735802d2472069eb389f33ca27c8aadf60c",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15590,7 +15604,7 @@
           "size": 98940694,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:8c8eeda62826e3d4030cfb09cacb40f73d0e55f7705dbca7c26afe7b5cf9d132",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         }
       ]
@@ -15608,7 +15622,7 @@
           "size": 144011518,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:c7a3b2105f0b06a8a74a00a6966de7ccd1d2c0a1704eb159339fd4057e9b494d",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15617,7 +15631,7 @@
           "size": 98908450,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:434c2358cf0494add870a5719de591d82adecd66be3e84c6aba74f3c1f34acd6",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         }
       ]
@@ -15635,7 +15649,7 @@
           "size": 65832042,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:0614f28a01c8ca7752d0363e2370d84b421cf9bd37730843437a0dfae4286563",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15644,7 +15658,7 @@
           "size": 20658146,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:d1decb459f54b3666a8e96381242b8b6debb71e0736fc9ab707587aa0933e6dd",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15662,7 +15676,7 @@
           "size": 144011522,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:04dbd12fd1f6099f1973054f1197728c42153a7a1fdd15e3d7d455319ba73817",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15671,7 +15685,7 @@
           "size": 98908446,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:e472599c382e84dba038efe6e18b9853d11426cb7356309e2f92832907db83e9",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         }
       ]
@@ -15689,7 +15703,7 @@
           "size": 65573538,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:fca2d49a92297d2d07b720fc00ebf8c2449cbdd55c176f80334581f5d208b28e",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15698,7 +15712,7 @@
           "size": 20620266,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:740463245c38d57f771db142e0372727239314e3cfd3050487ebb8e35ef147ba",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15716,7 +15730,7 @@
           "size": 65173116,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:8e8331e3cb8b8271e4ca72060ee104716c57222f887021f14a21c56c8e99fc2e",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15725,7 +15739,7 @@
           "size": 20450852,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:8bf0331e1c61d2302c99267e4bf8eaa2458e7b013620bd97b2a6c4c4bfeb31ce",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -15743,7 +15757,7 @@
           "size": 288,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:c34f8f71018da8d66279af489e232524762da4fdd575d9cfdbe0ab339b5a60da",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -15752,7 +15766,7 @@
           "size": 95,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:6367117e4fb4fdf8f96d6769e593f183e4557b41fa1345c8dab20a10f9526b7a",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -15761,7 +15775,7 @@
           "size": 35162046,
           "content_type": "application/x-gtar",
           "digest": "sha256:e30e01548fa7e62e6600c3a2711cf87918c3c6b99f568571a6dcf5daa05b2590",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15770,7 +15784,7 @@
           "size": 37586579,
           "content_type": "application/x-gtar",
           "digest": "sha256:9dd8148e32e4df5baf7ffad5c8351d4a6addff694fa1ec8c163c7871146124b6",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15779,7 +15793,7 @@
           "size": 7451108,
           "content_type": "application/x-xz",
           "digest": "sha256:add4467de73ab942397a5ca67c5d1eb1bb8d989033fb731b627e7a795b1ca21b",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -15788,7 +15802,7 @@
           "size": 192,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:582c7e70d51dd9215efa08d78c5c99eb0dc22cf25e45e9bb405eee612d0805f8",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -15797,7 +15811,7 @@
           "size": 26865576,
           "content_type": "application/x-debian-package",
           "digest": "sha256:a67df7a2c9bd8479f1351d2802078fc1e3789bae57411e8fa0c6438dd0be3fcc",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15806,7 +15820,7 @@
           "size": 23688348,
           "content_type": "application/x-debian-package",
           "digest": "sha256:795ed40abd1a1a29e78d13e1dfcf382ff820d2cd6d0d8114fd808530caeafd49",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -15815,7 +15829,7 @@
           "size": 276,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:5c99b5001a4d4ff9e3c518cd976775bbb194b2ecb01533aaead38809cbf5fb37",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -15851,7 +15865,7 @@
           "size": 184,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:c94cf418a768ce681084d066e73e37126c6010feb18c78ef0bd518ea33f76ccd",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -15860,7 +15874,7 @@
           "size": 39666160,
           "content_type": "application/x-debian-package",
           "digest": "sha256:a4b285cba4a140702cfb6eb23c9a5cfb7c2abacfde3d1c6f820dc3afc6c88f1c",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15869,7 +15883,7 @@
           "size": 34520752,
           "content_type": "application/x-debian-package",
           "digest": "sha256:57925b9af43063ba8dc3a6845af56338244488144dfb41cd61d1bbd7b05dbace",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15878,7 +15892,7 @@
           "size": 282,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:8b6c604c6962ad6dec3987c5306d84889bb659cbe5bf87f657f202a02340aba7",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -15914,7 +15928,7 @@
           "size": 188,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:e58580271f4394ac59ee45b3979803a0a05a9e9d0dc97d1739adbbf66b92fd16",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -15923,7 +15937,7 @@
           "size": 30344760,
           "content_type": "application/x-debian-package",
           "digest": "sha256:6c9855eb1f8f453ca21d34347b6ba4ad3f9e51a68a462a7727f59750240ec77d",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15932,7 +15946,7 @@
           "size": 26348176,
           "content_type": "application/x-debian-package",
           "digest": "sha256:b049019b104b8f991070c6deee8a4774e920ef0c982b5238fba5e52d1c39a7f5",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -15941,7 +15955,7 @@
           "size": 285,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:3004954bc356bdedd432c2d52a2f436840b24fc42eb9159ae7914ec8fdd9211c",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -15977,7 +15991,7 @@
           "size": 190,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:cc5baac226ee9539697f456a1bee77ee89830aefa7f25642fa9a7966e8f9c334",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16004,7 +16018,7 @@
           "size": 288,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:1645255632e840f77b53bb8317a1284bbfcef547cfa3e8fa68d2d098c6ed81c2",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16013,7 +16027,7 @@
           "size": 95,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:4ab8a5b7402cdb181467ff6e1d375e87ee82e63f013a6f10f99e03f0426d9827",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16040,7 +16054,7 @@
           "size": 12386416,
           "content_type": "application/x-xz",
           "digest": "sha256:d90d1989353bbbb56212dad78209e3d3f84365cc672eee0d2a5cd9f54b4bb95d",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16049,7 +16063,7 @@
           "size": 192,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:324bf9104fef7e694bd3327c7fabe7748c42098d9b6d339c7c416e7bb4cfb55b",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16076,7 +16090,7 @@
           "size": 276,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:3f81012b2116717090d3a9cc315d6de225b828911ac60373b9e18362a9a5a357",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16112,7 +16126,7 @@
           "size": 184,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:255b35cbcc508c4b70f897b00fa386b475587af5bf198946743bae59900f56c1",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16139,7 +16153,7 @@
           "size": 279,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:451d57ffc06032e18cfc2f3d8bd88d04579fa136eb45e26971358bfea77cad31",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16175,7 +16189,7 @@
           "size": 186,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:a184142e8425a2a97cf4317f89984d9d079e3223e6c7d1d78c7956cbe7932799",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16184,7 +16198,7 @@
           "size": 40470516,
           "content_type": "application/x-debian-package",
           "digest": "sha256:1cc32c7bd47464119a41755da1beda527f9f42071a79c95ae0efd8f028f0150f",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -16193,7 +16207,7 @@
           "size": 35527020,
           "content_type": "application/x-debian-package",
           "digest": "sha256:877b792af748723bbf4dffd5cafb970e0980aff174dcabda9d92e8f7d6aafd5b",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -16202,7 +16216,7 @@
           "size": 282,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:62d587ef890f09afce4527848a8692c11bc8ab15cddea54506db65f148cb8d92",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16238,7 +16252,7 @@
           "size": 188,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:ecf9606324e04520d30ec61712ace2cfb667d5404f5d1eeec1de7dd76bfb6d56",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16265,7 +16279,7 @@
           "size": 291,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:b48a76b181720051a31924c9dfe102e93f6a824da0a6af862055d738b9a50c43",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16301,7 +16315,7 @@
           "size": 194,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:858bfa8dc58c3775001b5f04ab3a4a4696a49dcfbfe966822270a763ae45c99c",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16328,7 +16342,7 @@
           "size": 276,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:774d3dc580a4572296a5f92c497d2e3a326425ebcb1cf84250684f9463f0796c",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16337,7 +16351,7 @@
           "size": 91,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:aa1c01a4cd98a48216880c71afc666fb4adf0204826fd9832c11773d0d8012b0",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16364,7 +16378,7 @@
           "size": 14153288,
           "content_type": "application/x-xz",
           "digest": "sha256:6f66297edc15d74a2baac9906467b2c3602b4321d9c705768b40b7a5a2e9b650",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16373,7 +16387,7 @@
           "size": 184,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:eda9b3ea8efde484446c75a43a97f0f30652f61854b69574f5294810ed283ab1",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16400,7 +16414,7 @@
           "size": 282,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:9b173c8b06d0517956f0359bef2ffdce39b223e3ad5d7d4bb6cbeee17ac03bcc",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16436,7 +16450,7 @@
           "size": 188,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:fcc529c377f01aea6a4debdd32405907167af9b09ae8a7056c9cdb4a8870d5f3",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16463,7 +16477,7 @@
           "size": 285,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:19779bf2d825bf8041b33a0c82743ba80571fbe2aabfbcd29f27cc9e6a376b40",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16472,7 +16486,7 @@
           "size": 35388701,
           "content_type": "application/x-gtar",
           "digest": "sha256:891c4231342e977f2b1c32ac93761f8ac83ce6fe44d5edb73e06d6a198d2ae07",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -16481,7 +16495,7 @@
           "size": 37951256,
           "content_type": "application/x-gtar",
           "digest": "sha256:beec55963149259e623610c6a2fa8df921719fb0fe1d3c3b37814d8a7f146af6",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -16499,7 +16513,7 @@
           "size": 190,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:5f7b66191b333b32a6a6a7c131b9fe7ec6cce45c051da1ead736286446df3376",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16508,7 +16522,7 @@
           "size": 25933832,
           "content_type": "application/x-debian-package",
           "digest": "sha256:bf97d07afdbad0183182d943fdce3d74260702e4f333b1a22929bd883555f7e0",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -16517,7 +16531,7 @@
           "size": 22515100,
           "content_type": "application/x-debian-package",
           "digest": "sha256:ea633fd73eb259b66c3db5b852614ee2e811713ed6e78439f7f5bad7a1557d33",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16526,7 +16540,7 @@
           "size": 285,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:e06104cc64296d93a63321ddeb1bf8fb7e0238166e3b1734eae70d642ccf9fcc",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16562,7 +16576,7 @@
           "size": 190,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:79d3bef67fed873939579faba2df4c530c606bde537d3a432cf2dfb072f94fcc",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16580,7 +16594,7 @@
           "size": 36782316,
           "content_type": "application/x-debian-package",
           "digest": "sha256:95f1d85e9cf868932a03385afd013222dc3f8e5d29dd871ae18ecac7a4401d82",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -16589,7 +16603,7 @@
           "size": 282,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:05ac0065ca50f750e232e20a7f1bb33aff68fe5ad47c110d1411898005c3bb34",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16598,7 +16612,7 @@
           "size": 27323821,
           "content_type": "application/x-gtar",
           "digest": "sha256:8b7303a94708ea1ec005db41b1f4bba27fe135a06b78d5c6f28f8047bfa17621",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -16607,7 +16621,7 @@
           "size": 29501890,
           "content_type": "application/x-gtar",
           "digest": "sha256:3dbbafcbf0a31399709534a8513011e5fc6a40072ae33710752e4f43fbca0a44",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -16625,7 +16639,7 @@
           "size": 188,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:64b8b2cb0623d61e798fd044ec4cfc42a8572a59b5d064355083aa4245832f38",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16634,7 +16648,7 @@
           "size": 20226908,
           "content_type": "application/x-debian-package",
           "digest": "sha256:b94a1469d35c3406664c9ac8772087567557c4c3568fc7c530f89a9f2aa01069",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16643,7 +16657,7 @@
           "size": 17605680,
           "content_type": "application/x-debian-package",
           "digest": "sha256:5022c5e9fb744d1e198698bd06e8503dadc89fc8a35fb60dc86b9145bd8f0089",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16652,7 +16666,7 @@
           "size": 288,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:8246f23613e966d7506fe278fbebd86317705dee90027f0780fa2a543c0019eb",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16688,7 +16702,7 @@
           "size": 192,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:38ca5f0d0abd33f4e833be3b645a0b70471e69190c6eaf600146a5d2411d265c",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16697,7 +16711,7 @@
           "size": 34018892,
           "content_type": "application/x-debian-package",
           "digest": "sha256:5eeaca8a665d9045e6a70699f7c32d43d81f40eeed4000131bae54a4cacd732a",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -16706,7 +16720,7 @@
           "size": 29890760,
           "content_type": "application/x-debian-package",
           "digest": "sha256:5fe548ad12bda27fed15ca6ce66f69ff365f7e724fec3f0a3127a9e3965b31b9",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": false
         },
         {
@@ -16715,7 +16729,7 @@
           "size": 285,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:d1736a88b364e404303f81fc78bb231060842267207bb9f34678a25ba399a063",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16751,7 +16765,7 @@
           "size": 190,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:abe063ed9805724e18fae5b2061f105548de8613e88b29a046ff13e4a25f0891",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16778,7 +16792,7 @@
           "size": 279,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:be6672deaf9a6d6074929075e7183867a430fc75627d00d080cfd7a43e7f1934",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16814,7 +16828,7 @@
           "size": 186,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:714e17c021e217c0acdfc14f9d3072d3e3eacb10fe2048b39c0f11cd9e34a2e1",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16850,7 +16864,7 @@
           "size": 9736582,
           "content_type": "application/zip",
           "digest": "sha256:c5e97bbeba24d2970c8c4a7ad502ac8c4292b9ef3db5eac64287913ce954f34a",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -16895,7 +16909,7 @@
           "size": 3810921,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:dbe326d5721b60000cb6c87c511b6b1593f7ed97a37b682b0c00155e6effc53a",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16904,7 +16918,7 @@
           "size": 96,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:1543dfeb2539f8b3262cfc056a6b6cf787a222c2a2ccd3f4c1714d2477b0263e",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -16922,7 +16936,7 @@
           "size": 5190,
           "content_type": "application/x-debian-package",
           "digest": "sha256:496201c7238e0dc23f957535e02439b90bc902917b797244111ab86b73ec010d",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16931,7 +16945,7 @@
           "size": 5588,
           "content_type": "application/x-xz",
           "digest": "sha256:7a03ec1a2ec2468fefd5d1cde4899a32e0d3e72a7a4fe0e76321cd4fc00f9e23",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16940,7 +16954,7 @@
           "size": 13393759,
           "content_type": "application/vnd.android.package-archive",
           "digest": "sha256:94ad86d71cdb11a6d61d5177f9aa08254520aa9e29625e65ab1494287fae3a2a",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         },
         {
@@ -16949,7 +16963,7 @@
           "size": 309,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:0f5fe90071641eb3a51ffc29b922e176b05f6ec3a02066653ea600b837cc4e2b",
-          "migration_status": "pending",
+          "migration_status": "verified",
           "small_batch_eligible": true
         }
       ]
@@ -16967,7 +16981,7 @@
           "size": 78812,
           "content_type": "application/zip",
           "digest": "sha256:981c87bce77c2ef396d8daa58bfe54dcfb93fb8d4ee54aa11c6cc771b1e6a71b",
-          "migration_status": "pending",
+          "migration_status": "conflict",
           "small_batch_eligible": true
         },
         {
@@ -16976,7 +16990,7 @@
           "size": 10436543,
           "content_type": "application/octet-stream",
           "digest": "sha256:b79928458e72a8709f6dc50ca6438aeea7eb500c39f916925f242c3c7eba824e",
-          "migration_status": "pending",
+          "migration_status": "conflict",
           "small_batch_eligible": true
         },
         {
@@ -16985,7 +16999,7 @@
           "size": 10727706,
           "content_type": "application/octet-stream",
           "digest": "sha256:67a686278eef3f4342e6c74dfda141926e4ed93f2f5803d250fa607e09e668fd",
-          "migration_status": "pending",
+          "migration_status": "conflict",
           "small_batch_eligible": true
         },
         {
@@ -16994,7 +17008,7 @@
           "size": 10362006,
           "content_type": "application/octet-stream",
           "digest": "sha256:5954a2669a50105a8d4fda9bcf27a9c72f8b38f1b105393976d4b3a160f0f9b2",
-          "migration_status": "pending",
+          "migration_status": "conflict",
           "small_batch_eligible": true
         },
         {
@@ -17003,7 +17017,7 @@
           "size": 10764997,
           "content_type": "application/octet-stream",
           "digest": "sha256:e0f719f12204b4993b4ab8cdc0c7ef104cf727c81177e5afe5a4638f55d7af10",
-          "migration_status": "pending",
+          "migration_status": "conflict",
           "small_batch_eligible": true
         },
         {
@@ -17012,7 +17026,7 @@
           "size": 10777850,
           "content_type": "application/octet-stream",
           "digest": "sha256:db093ebc5e385aadaf04c4abdd647245fd2b1b70b8649dc9a4792808c66de431",
-          "migration_status": "pending",
+          "migration_status": "conflict",
           "small_batch_eligible": true
         },
         {
@@ -17021,7 +17035,7 @@
           "size": 662,
           "content_type": "text/plain; charset=utf-8",
           "digest": "sha256:cb736fb63771525d843cd95a2efb8648a7f90db75b2b4ca8d3b2e4f0350d90ba",
-          "migration_status": "pending",
+          "migration_status": "conflict",
           "small_batch_eligible": true
         }
       ]

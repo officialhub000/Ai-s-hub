@@ -35,6 +35,7 @@ from urllib.parse import quote
 SOURCE = "official-hub-000/Ai-s-Hub"
 DESTINATION = "officialhub000/Ai-s-hub"
 API = "https://api.github.com"
+UPLOAD_API = "https://uploads.github.com"
 DIGEST_RE = re.compile(r"^sha256:([0-9a-fA-F]{64})$")
 
 
@@ -218,7 +219,7 @@ def create_destination_release(release: dict, target_commitish: str) -> dict:
 def upload_asset(release_id: int, asset: dict, file: Path, token: str) -> dict:
     name = safe_asset_name(asset)
     url = (
-        f"{API}/repos/{DESTINATION}/releases/{release_id}/assets"
+        f"{UPLOAD_API}/repos/{DESTINATION}/releases/{release_id}/assets"
         f"?name={quote(name, safe='')}"
     )
     response = file.parent / "upload-response.json"
