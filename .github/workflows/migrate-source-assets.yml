@@ -107,6 +107,10 @@ jobs:
               ],
           }
           print(json.dumps(diagnostics, indent=2, ensure_ascii=False))
+          for result in report.get("results", []):
+              if result.get("action") == "error":
+                  message = str(result.get("error") or "Unknown migration error").replace("\\n", " ")
+                  print(f"::error title=Asset migration::{message}")
           PY
 
       - name: Upload migration report
