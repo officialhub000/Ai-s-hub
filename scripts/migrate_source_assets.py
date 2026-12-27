@@ -116,7 +116,7 @@ def curl_request(url: str, *, output: Path, token: str | None = None,
     command = [
         "curl", "-q", "--fail", "--location", "--silent", "--show-error",
         "--connect-timeout", "30", "--output", str(output),
-        "--write-out", "%{http_code}",
+        "--write-out", "%{http_code}\\n%header{x-ratelimit-remaining}\\n%header{x-ratelimit-reset}\\n%header{retry-after}",
         "--header", f"Accept: {accept}", "--header", "X-GitHub-Api-Version: 2022-11-28",
     ]
     # Do not automatically retry a POST: a retry could duplicate an upload.
@@ -134,10 +134,19 @@ def curl_request(url: str, *, output: Path, token: str | None = None,
     result = subprocess.run(command, capture_output=True)
     if result.returncode:
         # curl errors can include a URL, but never include the authorization
-        # header or response body. Only the numeric HTTP status is safe to
-        # report; signed redirect URLs and response details stay out of logs.
-        status = result.stdout.decode("ascii", "replace").strip()
-        status_detail = f", HTTP status {status}" if status else ""
+        # header, signed redirect URL, or response body. Report only the numeric
+        # status and public rate-limit/retry headers.
+        lines = result.stdout.decode("ascii", "replace").splitlines()
+        status = lines[0].strip() if lines else ""
+        details = [f"HTTP status {status}"] if status else []
+        for label, value in zip(
+            ("rate-limit-remaining", "rate-limit-reset", "retry-after"), lines[1:4]
+        ):
+            if value.strip():
+                details.append(f"{label} {value.strip()}")
+        status_detail = ", ".join(details)
+        if status_detail:
+            status_detail = ", " + status_detail
         raise MigrationError(
             f"HTTP transfer failed for {url.split('?')[0]} "
             f"(curl exit {result.returncode}{status_detail})"
