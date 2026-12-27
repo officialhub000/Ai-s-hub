@@ -1,0 +1,1510 @@
+{
+  "format": "aishub-source-history-sanitization",
+  "format_version": 1,
+  "generated_at": "2026-12-26T14:52:15.345288+00:00",
+  "source_repository": "official-hub-000/Ai-s-Hub",
+  "destination_repository": "officialhub000/Ai-s-hub",
+  "local_history_merge_commit": "873d2ccda181694d1a3405b04df49cb1e00bbc50",
+  "current_destination_tree_unchanged_by_merge": true,
+  "removed_paths": [
+    "app/release.jks",
+    "companions/termux-api/app/testkey_untrusted.jks",
+    "companions/termux-x11/lorie-app/testkey_untrusted.jks"
+  ],
+  "removed_unique_blob_ids": [
+    "6bf477d358acea8cc9625f8c75ad7736ec7bb664",
+    "174cc95acd605bf557f9e63983f55fadc5ae44bd"
+  ],
+  "sanitized_audit": {
+    "clean": true,
+    "object_counts": {
+      "all_objects": 23260,
+      "blobs": 9793,
+      "commits": 1095,
+      "trees": 12372
+    },
+    "confirmed_sensitive_path_count": 0,
+    "complete_private_key_block_count": 0,
+    "keystore_magic_candidate_count": 0,
+    "env_sensitive_file_count": 0,
+    "token_like_candidate_count": 16,
+    "token_like_match_count": 22,
+    "token_like_match_counts": {
+      "openai_api_key": 7,
+      "github_token": 6,
+      "aws_access_key": 3,
+      "slack_token": 2,
+      "google_api_key": 1,
+      "anthropic_api_key": 2,
+      "jwt": 1
+    },
+    "token_like_note": "Token-like strings are candidates, not confirmed secrets. Review test fixtures and documentation before import; values are intentionally omitted."
+  },
+  "ref_mapping": [
+    {
+      "ref": "refs/heads/arena/2d943c37-ai-s-hub",
+      "original_sha": "c1700397fbb7d2179ead6301fce9b5e8c4d8eca3",
+      "sanitized_sha": "899f8734e13d2ec65b8722e19c00351c517de2e0",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/heads/arena/7009b13b-ai-s-hub",
+      "original_sha": "1d752d982c5795cce2abc84b0f2ae4500d3154b3",
+      "sanitized_sha": "6a0dbc2b8e9919500c5d6da916885e89478060cb",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/heads/main",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "HEAD",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/1/head",
+      "original_sha": "725d2dfa0458545928a539a966fcff38f46026e9",
+      "sanitized_sha": "d63fa3221621377d54d6edf30dbc5e2e939a7ec9",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/10/head",
+      "original_sha": "1506cb39259b632d01eb2c11252d6fde0c66bde8",
+      "sanitized_sha": "31321a0c21e3f4adf01a22910602f8bc67dd3aa2",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/11/head",
+      "original_sha": "88bdd2010b14d17c1ab38b0e5940f64e6464ffc8",
+      "sanitized_sha": "43073f73a5306e12f4a4abcc981f1595273fd996",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/12/head",
+      "original_sha": "3e6a9bde4906bfbfcecb59a2e0be3d0d7aa83865",
+      "sanitized_sha": "8b65ff584193cfe6f838abb24b819908688453d4",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/13/head",
+      "original_sha": "dd78f1fb52b77fea0d72355f6f016de9b9e2bc92",
+      "sanitized_sha": "063fe8caf1aa4d736ddd9b0c022697f7eb60a6d2",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/14/head",
+      "original_sha": "a22d66b381af1b5f2bd4617dbab5a7fead189884",
+      "sanitized_sha": "a584d733337edc48817722bfafbdddef9b3302fc",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/15/head",
+      "original_sha": "f38ff60b98a0a1ea51b82d22fb07929b31055720",
+      "sanitized_sha": "e12897bbcee539bb5868178afd3cde5e8a8ec90b",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/16/head",
+      "original_sha": "bd97f2b1e6702d1fb60a2c2e9eab37e7a6c0d837",
+      "sanitized_sha": "8728a1fcfb2c27c1e5b957d71124891fd95ec496",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/17/head",
+      "original_sha": "464328ada50d47cf5b6d8d3c49572294187418fe",
+      "sanitized_sha": "9f63eb8c6362f1f8646c29d18c59dec80f68225d",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/18/head",
+      "original_sha": "b2be6ec6b29c616b6d354321d2c2d001b7a46818",
+      "sanitized_sha": "ba741c84516ea57d1e084ce3d9aab8a22432fb38",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/19/head",
+      "original_sha": "e64acd905fcc8b8d345dbc163f1bd3c04045e60f",
+      "sanitized_sha": "b0df4fb32da567941a25634498bc8b11226dfc15",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/2/head",
+      "original_sha": "958da60f1c5da3628c3a37442cc0552a0b602a94",
+      "sanitized_sha": "fc2eab8ea139af4f6d195764d6b170ed4176a565",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/20/head",
+      "original_sha": "adb6078501bb3b1d248ec30b4f7ff3e7d6c387ca",
+      "sanitized_sha": "c940dca4aff5757e0128f935b44b91cffbedce58",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/21/head",
+      "original_sha": "b360a49155851bb51045a66f9faad36d89bb5c3c",
+      "sanitized_sha": "bdbcee71f21aee61fb6635268af6d11fd845337a",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/22/head",
+      "original_sha": "ef148588bd137b10e664dd52164f432078ef6ab7",
+      "sanitized_sha": "3d2564e297097369150a63f6cee73cede61e5940",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/23/head",
+      "original_sha": "85cc87a9eb294742808879736620fcd7ef9cefae",
+      "sanitized_sha": "a6b150df8bbe94bf75ae189ea346a219e0402a16",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/24/head",
+      "original_sha": "f6477a1f6a209dadd09d527402bdc5023bb316f7",
+      "sanitized_sha": "21da51069fcc8fe8d580308b5fdc16e29a572764",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/25/head",
+      "original_sha": "7c5c91b2f97c5b36fcbd9834c10c1900adbf6216",
+      "sanitized_sha": "46b5c79d065ff6ba0e2e8dd2d1e92ba0d4751275",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/26/head",
+      "original_sha": "f9fcfccd26594cd939dd002270e04be6eecde0ed",
+      "sanitized_sha": "c5f1d01dc2505747ca204a329fbb48180a34591c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/27/head",
+      "original_sha": "5060e1ec67503e10df4775cd82329401164b8ff4",
+      "sanitized_sha": "3464949866336c315a2223262444c3431c31c561",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/28/head",
+      "original_sha": "e70e3b7c188ff77181a1e7301ff3e05959b76b4a",
+      "sanitized_sha": "a1c5e57bf37159f0ab6e6a3b54bff9ee97a8f259",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/29/head",
+      "original_sha": "650bfd56ba6884a50db3e7d61aec07813a48e156",
+      "sanitized_sha": "ae583af8e88a7371598055b29c56a146dd83266d",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/3/head",
+      "original_sha": "1f5a577b970652a62f81973aac2c94263418b933",
+      "sanitized_sha": "0120c54770e8769a9ebf7fbcedea947a643d29af",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/30/head",
+      "original_sha": "86edc16175b1991cfe50b7699c0bfeb11fffa633",
+      "sanitized_sha": "8e0aed18a894fdb6903e21ff3dfce152fcc7acf1",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/31/head",
+      "original_sha": "f415f4f2919327ea759b3eeae3fc10bbb719e51c",
+      "sanitized_sha": "6bedbab205f76cdd7e43bd7562563e963764b9af",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/32/head",
+      "original_sha": "32a34fda179e6a4e2050ec1c6b3c5410e75aa1f6",
+      "sanitized_sha": "fbf251c2654be2d9d55a9df9a1fcaed9979eaccf",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/33/head",
+      "original_sha": "1f21d23c6ffa623d47d01cc17d018737995fe557",
+      "sanitized_sha": "aa0674383204c47a08df6d6ffabdec35baaa6dcf",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/34/head",
+      "original_sha": "60cd847e6c65bf8574f5247ed11ed1c4f2002888",
+      "sanitized_sha": "e2e689a677a0facab23fe1e1c2b6a19f99503323",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/35/head",
+      "original_sha": "929c699deed8133d745bb3bfab16e7599c7f66b0",
+      "sanitized_sha": "0590b9a39fe4fdadd3b1057b80c832965af01504",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/36/head",
+      "original_sha": "a335e944b3f8f1d4aa63d3384a5672b13343feab",
+      "sanitized_sha": "70eb0fd29f3bc642a22c0cb18c8af546659db000",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/37/head",
+      "original_sha": "214de413de20215bc56f5f5e26a3bcc350211837",
+      "sanitized_sha": "497bb3c2ea960a49bf8bfdf985110fe1c7236738",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/38/head",
+      "original_sha": "9c41028a3cc9a6c0a99cd9ddc5479f1dc907b564",
+      "sanitized_sha": "57a165b49e60cc17f2dc0879b4a33ac1d22f2cb4",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/39/head",
+      "original_sha": "66071c6f1a027395dce83767eec580b0f220c225",
+      "sanitized_sha": "16a0c2025d38aa67e3d1564865606c4ecfe65c75",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/4/head",
+      "original_sha": "f527fad30259cbc223afe229ce5a97a5c914fb39",
+      "sanitized_sha": "d9c7989f5da11aec946400ad3dd36419a0b4d541",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/40/head",
+      "original_sha": "563e7403347c852d6b13999f2aafcf2a9194d252",
+      "sanitized_sha": "bf990f678cd3a6aa7d7e6cd3187a6e7091e4950b",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/41/head",
+      "original_sha": "4bcf6be4e8664915cf13e3691deb5996a52cc3a5",
+      "sanitized_sha": "d4cfbb462b750bb89eca14434d0c34f0a09a3f88",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/42/head",
+      "original_sha": "d885654f37e4cb08df2cf3407254f686cb5821ad",
+      "sanitized_sha": "822b1778d06645622b4ad73efc12b6dc9a5eadc0",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/43/head",
+      "original_sha": "97ad535109723b94b3b743c18ed2eb0ae3e4287c",
+      "sanitized_sha": "6c97568aaf46d7c172b5b5c9ab6d48431a8fa7bf",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/44/head",
+      "original_sha": "926088409950cb24f1f6d6d82a5556dd774f9d59",
+      "sanitized_sha": "2af1a4cfa7578796bffba9d8331c7caae0e5213f",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/45/head",
+      "original_sha": "d2053a4421ca28b90cb2a8d654032776f52d3574",
+      "sanitized_sha": "4cd17cb0841828248760f64dc3fddd4f9ae5e326",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/46/head",
+      "original_sha": "b2764841f935da50e5813ceea658d77a9bf390a6",
+      "sanitized_sha": "552f9e6c8a600ce47723669feb5dee9902f01a3d",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/47/head",
+      "original_sha": "45d6d8132d15ea880834a53435992f1b67abfe5e",
+      "sanitized_sha": "630f8af1b8c87a18cc590dad9cac407ad82bcd06",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/48/head",
+      "original_sha": "fc867726e9e5761fa34465f3e47bc6b572dd6c7c",
+      "sanitized_sha": "cd60c40a05722eeecf1837bbf13d18f4088cf84c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/49/head",
+      "original_sha": "a2d06cd005269c359abfa131fa3fb4f1f4064599",
+      "sanitized_sha": "2de03a2003d8e1f04e6cfef5289251fc746b5418",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/5/head",
+      "original_sha": "556fa896cdaa8ce241cd5d0935ea32e7c391605d",
+      "sanitized_sha": "298f5c2100693dfd78471c9b3130692bf1ad2210",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/50/head",
+      "original_sha": "7b217f9c1fb43edd823c563f30165b4cdeb82855",
+      "sanitized_sha": "018d264526c14d43a15f6d3453db8695efe28a8e",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/51/head",
+      "original_sha": "5562cc25e89e80e3cccbaa9bd6557c0a953cb575",
+      "sanitized_sha": "1afd5d6f7980ded8cfc27ff165f9ed84e8e070d9",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/52/head",
+      "original_sha": "1edd346e3d60d58473ef84378a5a9b4f16109cc4",
+      "sanitized_sha": "2b63a396b783fc6642fa73389bdc48bae247a64d",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/53/head",
+      "original_sha": "3f3bd18f7282f748e60adb00b405694371e54ee7",
+      "sanitized_sha": "06c6475cf96a3393e4edf19d13bb5f95f970a6e6",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/54/head",
+      "original_sha": "c84436fc37abff7eeca12ad07e7cea6e78b5c81b",
+      "sanitized_sha": "aa0e2d9db7866a2a69dfb072b493278385759dcb",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/55/head",
+      "original_sha": "350c0572add654301ec2753fd694473b7fc91f7e",
+      "sanitized_sha": "d9c3a8ac715443a58933cd5bfeb5f926b94f6c66",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/56/head",
+      "original_sha": "1ba8d206f4cb459684e6767e4e0c12b81005de4c",
+      "sanitized_sha": "d04644d8a10aff5430cbe9b3a50c004dca6c65cb",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/57/head",
+      "original_sha": "e66df532fa558f5fd1574142e802f95980ee05cc",
+      "sanitized_sha": "b575d28a0b33356d9b614f0ab4c30b983b896e37",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/58/head",
+      "original_sha": "a542500fc0b3be1280b3b32585a86e699114d0d5",
+      "sanitized_sha": "a801229786ca61685338d415f1740baf29d963e3",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/59/head",
+      "original_sha": "9ed32347fd8668acbd6392e61726c96c30204187",
+      "sanitized_sha": "785222d4cf0e1d4513f064f411aeb1b3b676a752",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/6/head",
+      "original_sha": "07c1210378d756d57ebadff1a177f642f15f1ba2",
+      "sanitized_sha": "13c8d1340f8f5d07f69918ce7a165351cd92b8d9",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/60/head",
+      "original_sha": "fe3b55144d8a4ca470df2459694c37b5b8c494a3",
+      "sanitized_sha": "a92b3a8fc0a176af9f9c28241b3306bef943e585",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/61/head",
+      "original_sha": "a95f987aab09e59a643163eeeeb700c7e437ed8e",
+      "sanitized_sha": "371d6c5c35ac4b9b55589b901757cb68434651ae",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/62/head",
+      "original_sha": "f408d2b7903edb1a8369d570f3431aaf428bbcab",
+      "sanitized_sha": "558388e7c63f581d851e458f1e414029bc011fd5",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/63/head",
+      "original_sha": "a0bc61e8bdb018acdab3496d8380eca07d372fd3",
+      "sanitized_sha": "159ab2db849c0457e906b24afb235650f6a50437",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/64/head",
+      "original_sha": "c9af5421cf2b6c9432af33153be35162effb8ac3",
+      "sanitized_sha": "6664f132c6357f518e7830738bd8c83dfa39926d",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/65/head",
+      "original_sha": "3c497c6e087c721b2b4a5621c70e7d1908a7c5ae",
+      "sanitized_sha": "3b8462c152230fdd74200284afe4bc6b5a892230",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/66/head",
+      "original_sha": "ecf4f70de348284a80096799f8c961d9a4f962d2",
+      "sanitized_sha": "6c286019311a620e85b79b51b313665a1fe71d09",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/67/head",
+      "original_sha": "08e6b4d3f8bf08409371927821086fd567b56b79",
+      "sanitized_sha": "ee04016a479a09e5dbb79dccc9bda9ceb6653dc5",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/68/head",
+      "original_sha": "d6d5bc153ed0ad0fb179c2c00cf664f513450214",
+      "sanitized_sha": "2eb1ef60f719f560eaa583c09d701fa7fbb4e53c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/69/head",
+      "original_sha": "5b3b79411af32e7b157b282d1888ea11a82f3bb8",
+      "sanitized_sha": "c2c5e6acbcaa2934219f41fffa0e65b785b8dada",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/7/head",
+      "original_sha": "992ae6bd63c43a4c00a4bf90237a1c7d6849b8a1",
+      "sanitized_sha": "aa0e45d8cd078db69bd1ac5af970ee57e08576ee",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/70/head",
+      "original_sha": "0072565c860707d10c2e669e24f62c62160e4c88",
+      "sanitized_sha": "cfd763fcef9bee7074ebdaff00ff9bb91dc5c1ba",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/71/head",
+      "original_sha": "d6ef4e5728766403b65c95d9b60d981819a2091c",
+      "sanitized_sha": "3bb3c00e7194685175d537d9431277f388284ab1",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/72/head",
+      "original_sha": "9ceea5f98644b84283606b447aa1e9c9af501d4f",
+      "sanitized_sha": "862a65a13baa32f671aacea337b9082c94d5585a",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/73/head",
+      "original_sha": "906a73613d29a4ad0b684003b52b06300841e1e7",
+      "sanitized_sha": "ea24512a0a9a8677e04fd2ef5cfdf3e441d0902f",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/74/head",
+      "original_sha": "00274a48bf73a5f9cf54ca9750c87c56d7dad759",
+      "sanitized_sha": "8dfda58431cf3f984d8c2d2dcd0eb0e26dd605f9",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/75/head",
+      "original_sha": "fc48460e3f218f75deb8dc42e96f3fdd61f0040c",
+      "sanitized_sha": "caed79c0ecdb547eae49c140137448c1fa52149d",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/76/head",
+      "original_sha": "6f34f4d07ba17f5e5cc6aa49c2e5de6751de8b09",
+      "sanitized_sha": "a9288a29586cc6af66f972c400a22af26dafa89e",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/77/head",
+      "original_sha": "6504c9372602122ca3397221cdec01d69927152e",
+      "sanitized_sha": "db90d43d4962ff892a8b2e5abc8a8d007e6cb950",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/8/head",
+      "original_sha": "8d040f240e00f1aeed1d2082c70b7c23c04e26ff",
+      "sanitized_sha": "b042e4d80962daa56234a778dc81d7240231ea22",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/pull/9/head",
+      "original_sha": "9c63517acc8a713d8b864c08c6ceeb347f4e9322",
+      "sanitized_sha": "b46f5de64861a84a5d65b6835da14cf131931b73",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models",
+      "original_sha": "54a7677bd5293707eef01109437e0e233b9b6ade",
+      "sanitized_sha": "9e573ff012efc15940427c8df98f31da8f066ca0",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-abliterated",
+      "original_sha": "438c11092705593281ddd5243e572c5103e74c19",
+      "sanitized_sha": "71cd63e0bfac5cce433dac70f542c0a6031df631",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-deepseek",
+      "original_sha": "7820df5a43b2c6ffceb4c69c8c2e5ddb893fb42e",
+      "sanitized_sha": "331c1d29268b95b0282e22ad0e3abaf2f9a6187e",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-dolphin",
+      "original_sha": "438c11092705593281ddd5243e572c5103e74c19",
+      "sanitized_sha": "71cd63e0bfac5cce433dac70f542c0a6031df631",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-ernie",
+      "original_sha": "913e1d0bb41438eb46669c3e4af0498628516dfc",
+      "sanitized_sha": "ab6e3c484ffbd4240fdf21399bc071b631da3638",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-exaone",
+      "original_sha": "913e1d0bb41438eb46669c3e4af0498628516dfc",
+      "sanitized_sha": "ab6e3c484ffbd4240fdf21399bc071b631da3638",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-falcon",
+      "original_sha": "913e1d0bb41438eb46669c3e4af0498628516dfc",
+      "sanitized_sha": "ab6e3c484ffbd4240fdf21399bc071b631da3638",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-gemma",
+      "original_sha": "572fcffeb5d2296aa7202b3f212a9cd1aa2ded7f",
+      "sanitized_sha": "9915d17351765103ea32b59b042f1d6bd0411e83",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-glm",
+      "original_sha": "913e1d0bb41438eb46669c3e4af0498628516dfc",
+      "sanitized_sha": "ab6e3c484ffbd4240fdf21399bc071b631da3638",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-granite",
+      "original_sha": "7820df5a43b2c6ffceb4c69c8c2e5ddb893fb42e",
+      "sanitized_sha": "331c1d29268b95b0282e22ad0e3abaf2f9a6187e",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-liquid",
+      "original_sha": "7820df5a43b2c6ffceb4c69c8c2e5ddb893fb42e",
+      "sanitized_sha": "331c1d29268b95b0282e22ad0e3abaf2f9a6187e",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-llama",
+      "original_sha": "7820df5a43b2c6ffceb4c69c8c2e5ddb893fb42e",
+      "sanitized_sha": "331c1d29268b95b0282e22ad0e3abaf2f9a6187e",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-mistral",
+      "original_sha": "7820df5a43b2c6ffceb4c69c8c2e5ddb893fb42e",
+      "sanitized_sha": "331c1d29268b95b0282e22ad0e3abaf2f9a6187e",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-nvidia",
+      "original_sha": "212c187268a76df8d38b9983c277c0db7fa72d5d",
+      "sanitized_sha": "b73e759bc75e3a25a79bd147effa8f2b58467a8b",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-openai",
+      "original_sha": "7820df5a43b2c6ffceb4c69c8c2e5ddb893fb42e",
+      "sanitized_sha": "331c1d29268b95b0282e22ad0e3abaf2f9a6187e",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-other",
+      "original_sha": "212c187268a76df8d38b9983c277c0db7fa72d5d",
+      "sanitized_sha": "b73e759bc75e3a25a79bd147effa8f2b58467a8b",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-phi",
+      "original_sha": "7820df5a43b2c6ffceb4c69c8c2e5ddb893fb42e",
+      "sanitized_sha": "331c1d29268b95b0282e22ad0e3abaf2f9a6187e",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-qwen",
+      "original_sha": "7820df5a43b2c6ffceb4c69c8c2e5ddb893fb42e",
+      "sanitized_sha": "331c1d29268b95b0282e22ad0e3abaf2f9a6187e",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/ai-models-smollm",
+      "original_sha": "7820df5a43b2c6ffceb4c69c8c2e5ddb893fb42e",
+      "sanitized_sha": "331c1d29268b95b0282e22ad0e3abaf2f9a6187e",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-agent-uncensored",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-aihorde",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-animated",
+      "original_sha": "a85036918a9b919058ef8da1a077d5de483cd18d",
+      "sanitized_sha": "a1f61e5cf05f9c33dd8b543a06a1600c0aada596",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-animated2",
+      "original_sha": "913e1d0bb41438eb46669c3e4af0498628516dfc",
+      "sanitized_sha": "ab6e3c484ffbd4240fdf21399bc071b631da3638",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-animated3",
+      "original_sha": "1a7d8f01c78b2a7040a4ad4cf3dd08196589514b",
+      "sanitized_sha": "84693427fe67ad02192d7344ea5efc40cf968c22",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-arena-provider",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-autoswitch",
+      "original_sha": "ea61b4ed0988fd1e9eb106fd9631a42e73eaa772",
+      "sanitized_sha": "0e493dfd32153360d78629e9a755ecbe2b26d0c1",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-chat-fixes",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-chat-media",
+      "original_sha": "438c11092705593281ddd5243e572c5103e74c19",
+      "sanitized_sha": "71cd63e0bfac5cce433dac70f542c0a6031df631",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-chatfix",
+      "original_sha": "6cdb6bccd5437fed7e1f51a22336b3fd56307dd0",
+      "sanitized_sha": "309e0bb16942d8b91380b16cc219da277746910a",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-chatgpt",
+      "original_sha": "d249091475c0b87e5b59581ffb105f08be327cbf",
+      "sanitized_sha": "349d2111cf5feea34b2ccfe934ae1ff5b2d085d1",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-cinnamon",
+      "original_sha": "e8cf70674b90e7a73bf77448e1eaf4529c323b5a",
+      "sanitized_sha": "3557cb3fb5b21df89804b1ce300f94b94c76c3a3",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-cinnamon2",
+      "original_sha": "2e83234357fedb3312c98578bcbf4dc7ffc55a66",
+      "sanitized_sha": "af29848e4aa801baab82d062d09fdea4a4e02fe5",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-clean-models",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-clearcache",
+      "original_sha": "69aa8643e0cc8d013643d18327d11b1e6390e4a9",
+      "sanitized_sha": "740fe20864d6fc883fcc7a802ca9e64d4091f82d",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-comic",
+      "original_sha": "8de27f8b27b64710a2f55d9060f7bed07a605942",
+      "sanitized_sha": "84361255c041501661f5db8d2921943d3aad3146",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-compact-fast",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-compact-fix",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-compact-instant",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-compact-loop",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-compact-progress",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-compact-wallclock",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-compaction-patience",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-crafts",
+      "original_sha": "0630bbe12422e820e4cf5e80912881bfbbcb7003",
+      "sanitized_sha": "0e95fdd2dbea8f0dfff8ae38b1785fe4b58c6f9b",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-desktop",
+      "original_sha": "1f0b12c52fab43a76f64165a1659925befa343f5",
+      "sanitized_sha": "edcfbe99d3307e4c0ecf5034a1206f72f54a0c94",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-distros",
+      "original_sha": "0a2fbe2630c04aa4a2c4dbceaad3f75ce9b431bb",
+      "sanitized_sha": "dcf4a0a6b7efe95f0435a747ea49b3f2556226a1",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-fast-noanswer",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-fastoffline",
+      "original_sha": "c5989f3c958017beaead61733a5ca7278b112166",
+      "sanitized_sha": "72329e748067907c1e3e0e807bdffd49074ad4b7",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-fixes-round",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-free10",
+      "original_sha": "3d7ac5d280b7d879c7aac88d2ed829237d4833ee",
+      "sanitized_sha": "965f21f399713451287da1c1c5ff1f8aeb3f03ae",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-freeagents",
+      "original_sha": "2ef3e40d2afc49e334cac5813910f199d7a23e47",
+      "sanitized_sha": "558eb63f7e52c1d9fef69f547ebb5325d4654901",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-freeai",
+      "original_sha": "72500bf58d4187a92e5f4e7a546bd21466f7bd7c",
+      "sanitized_sha": "57ec03149df2b602b2bf16b574132e57952eec30",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-freegames",
+      "original_sha": "6c287e29e6b645912be511062ad75040fe40ad84",
+      "sanitized_sha": "5899bdfacb9e0362c23033ac3c06f821029a0a9d",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-gemmy",
+      "original_sha": "0ac418cb283bfa466b8500ac95367d44efa7a574",
+      "sanitized_sha": "939a932923f3419c24c518836352040700856ee8",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-interrupt-quiet",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-intro-sound",
+      "original_sha": "52f7124dd93fa24fe6976262fc080b3d28117c98",
+      "sanitized_sha": "51592f77c0e10a3ed2f0a5f27e8dbaff8adc52ed",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-intro-ui",
+      "original_sha": "c015eea3bb19f110548d9b26cf2476b67a86bcab",
+      "sanitized_sha": "eb0f8e6d319382eacf54f9d025eddfebb5570f41",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-intro-video",
+      "original_sha": "4e9d9e3e21e2724d61db69c70b63ac10bf16682f",
+      "sanitized_sha": "b4079616f5255fe1007a8beac3325f0c58856a31",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-ios",
+      "original_sha": "c23d3d52b62037c368d6d8531fcf08f0fcf28f05",
+      "sanitized_sha": "f9df624c3585a0a187e971f6ede4c7c337c1db42",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-kderescue",
+      "original_sha": "cbc11ffe6ec98185f5cb1f814103f1f086bc4809",
+      "sanitized_sha": "a2a36030ab6492217c424728bd914c3589adc337",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-keepalive",
+      "original_sha": "d9250eda35ad3537c03417e9d871bbae900266f3",
+      "sanitized_sha": "f736c253b4c617242bae25423d1af5a42ecc0d98",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-keyfirst",
+      "original_sha": "148894f916b5b7a3239b3164032dc4f3255df81c",
+      "sanitized_sha": "d7430cd56de69a76199ec3fab27293a6f48784d1",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-layout-fix",
+      "original_sha": "3ab67dc2224970db4237a311e276e51ca271c397",
+      "sanitized_sha": "b2de65d9c113962d859e22ef4a3cacc31a449c56",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-layout2",
+      "original_sha": "2a0e85dc2d51acc756a904922813b60e6463eccb",
+      "sanitized_sha": "09c82db6bb38a53b1c60d1e787c373cbe2e7b8de",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-limit-help",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-limitfix",
+      "original_sha": "72500bf58d4187a92e5f4e7a546bd21466f7bd7c",
+      "sanitized_sha": "57ec03149df2b602b2bf16b574132e57952eec30",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-mascot",
+      "original_sha": "e8892308daeaa7b5bab0da25389c059506c0add8",
+      "sanitized_sha": "edb26c58f9b8b3189f10304a53e458ae1750dd85",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-modding",
+      "original_sha": "53ed7e132e4fde2ffad952d97c22d3a1b1af5482",
+      "sanitized_sha": "db11ef9e03cc42772dcd2bef015fb2b25d21a9c3",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-modelive",
+      "original_sha": "b18158222c1669ab79a9de57ad3dd154cc3f7942",
+      "sanitized_sha": "3a3cc333fd3eb55f1aad15c332530e860fc8e6dc",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-morefree",
+      "original_sha": "536cdc7a64a557fac5c9afc6a0a172d8c5771d70",
+      "sanitized_sha": "b0004ea6734db53462f7eb8597771135a6b30019",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-name",
+      "original_sha": "b57d5215968af3f3d7a3171158b3d17d3849e474",
+      "sanitized_sha": "0a547871a26fac99ab50fa87f285856ae94d5ae0",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-new-face",
+      "original_sha": "a400541bbf6acdeff363558d52cfcebc5dbb099e",
+      "sanitized_sha": "7b1ba67957c09a599caf7b685a098ac0a46b9636",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-noanswer",
+      "original_sha": "7297dc5966ef70d88001395f6f8e8df31f7b5cbb",
+      "sanitized_sha": "f434def14b02ed733d40519edaf00719e4e2021d",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-nopill",
+      "original_sha": "a85036918a9b919058ef8da1a077d5de483cd18d",
+      "sanitized_sha": "a1f61e5cf05f9c33dd8b543a06a1600c0aada596",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-not-responding",
+      "original_sha": "438c11092705593281ddd5243e572c5103e74c19",
+      "sanitized_sha": "71cd63e0bfac5cce433dac70f542c0a6031df631",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-offline",
+      "original_sha": "edbb90be5fa1ec6445afc0d24a4732d2b2bcffb1",
+      "sanitized_sha": "139601eec6d5093ec9fb6e75588e2262b8790437",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-offline-diag",
+      "original_sha": "438c11092705593281ddd5243e572c5103e74c19",
+      "sanitized_sha": "71cd63e0bfac5cce433dac70f542c0a6031df631",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-offline-fix",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-offline-guard",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-offline-loading",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-offline-port",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-offline-retry",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-offline-selfheal",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-offline-watch",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-offline1",
+      "original_sha": "ea2aefccae2b9120e0b841466f6d36d81e24d877",
+      "sanitized_sha": "58749e749a79b32702488faeeecb524c37890732",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-offline2",
+      "original_sha": "7820df5a43b2c6ffceb4c69c8c2e5ddb893fb42e",
+      "sanitized_sha": "331c1d29268b95b0282e22ad0e3abaf2f9a6187e",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-omniroute",
+      "original_sha": "468fa1d34392d806aacc1df703347db43bd97470",
+      "sanitized_sha": "569a96bc0223aef2e533e35081472ef10c7b1ffb",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-omniroute-fix",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-origami",
+      "original_sha": "a6bd31d14b5a0e5d89aaed14d6b8b00ccce22c85",
+      "sanitized_sha": "85324f300ba4b34cea767c1f9374da2e87d74618",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-prebuddy",
+      "original_sha": "0ac418cb283bfa466b8500ac95367d44efa7a574",
+      "sanitized_sha": "939a932923f3419c24c518836352040700856ee8",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-prev",
+      "original_sha": "3ab7eb1900668edcc41b3a15478709a6a4e3dd1e",
+      "sanitized_sha": "6d7c928f65b7f37c5f1512926be4a4c11c13b90b",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-rea-shell",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-rebrand",
+      "original_sha": "ffa6c0110ee37d77c0f58e8e09b48eeb42411883",
+      "sanitized_sha": "d56a5db7c8216fe3f55c4c62dfff1bee9a6d0c2a",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-restricted",
+      "original_sha": "6ff018d0de7018ff5819396e1f5007f34b6599c3",
+      "sanitized_sha": "e2190b688dce3a7ebb699575b4f04838533ff7cd",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-restricted2",
+      "original_sha": "84b36095b958e84e0b0c7943afceb64f5752bab9",
+      "sanitized_sha": "f67040d7a432bc5aec523b3468eff6b6d6cc7065",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-robot",
+      "original_sha": "8f8df43c5c95ffbb48b241dd65c5f850f3d25070",
+      "sanitized_sha": "5feb54b5bdec8a0e65a70f8110801fd9a55cd000",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-robot2",
+      "original_sha": "9a7721d5efaa8fe1f2f9b515ab70c11f3f211310",
+      "sanitized_sha": "31a42ecf8e85ac434d21f1bf0d54efd9ae958fc2",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-robot3",
+      "original_sha": "298bea46c4de2372c65eb0b4d26fdfa14718919b",
+      "sanitized_sha": "66a843f2dfe3bb96aa855ad12b70978c381c8514",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-searchbar",
+      "original_sha": "3da9d3877a65474bd63390be91907315797d9a16",
+      "sanitized_sha": "52a4ea8c56e16c65776afee560415edcf49c55f8",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-selfheal",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-sendretry",
+      "original_sha": "a67850270a69ac902227bc9ea02b7cc7ca0a129d",
+      "sanitized_sha": "28cdadf183d91cabfaac080de9973e031780b460",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-settings-suite",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-setupfix",
+      "original_sha": "6bdbfc5d8c8db0f51d3a631774182d5094be56d6",
+      "sanitized_sha": "0e1c8c298fac58a27960ecf669556b404d76f118",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-sizes",
+      "original_sha": "52996ee14d2513f23cfa430878cfe67802b12255",
+      "sanitized_sha": "bfdcd53df98405adf3e21a85542207cf902b4725",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-skills",
+      "original_sha": "886926588a81db070c422b7feed5c043525cd525",
+      "sanitized_sha": "e330743fbdcfc42414523d72934c3c11046be4f9",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-small-icons",
+      "original_sha": "438c11092705593281ddd5243e572c5103e74c19",
+      "sanitized_sha": "71cd63e0bfac5cce433dac70f542c0a6031df631",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-smooth",
+      "original_sha": "b809d84c50e19fcc3dbeb07df135aa4013f156d8",
+      "sanitized_sha": "ad5383a7a821029752b2cfef0d2eb14dca9e18e7",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-storbreak",
+      "original_sha": "ffb8a5d93154f0ea83737d8d38b5c2b1090955b7",
+      "sanitized_sha": "498a5b334b434892eff84fcefd96e568568c06f7",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-store2",
+      "original_sha": "d1600fa77fae65b0c47062968c1b3709c2eda8ba",
+      "sanitized_sha": "4beabc5b485903053059c8b2bfdb6c8cda9a24c4",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-tabs",
+      "original_sha": "b5d122f296430ca2d1a68f222225b9194fd24b4a",
+      "sanitized_sha": "582860df4b1ca6a2ed3bbf263ae3700f9b3a59c1",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-task8-video-audio",
+      "original_sha": "438c11092705593281ddd5243e572c5103e74c19",
+      "sanitized_sha": "71cd63e0bfac5cce433dac70f542c0a6031df631",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-terminal-oom",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-tool-guide",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-ui-fix",
+      "original_sha": "2919a68f3ed68dd3a3d961c379e612f25602467b",
+      "sanitized_sha": "8a85afc4598905b0a892074a01a37ea925d773a8",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-uncensored",
+      "original_sha": "438c11092705593281ddd5243e572c5103e74c19",
+      "sanitized_sha": "71cd63e0bfac5cce433dac70f542c0a6031df631",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-uncensored-fix",
+      "original_sha": "438c11092705593281ddd5243e572c5103e74c19",
+      "sanitized_sha": "71cd63e0bfac5cce433dac70f542c0a6031df631",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-uncensored-more",
+      "original_sha": "7c70b1997fc91b500ecba6a2403f24cc70b9ec37",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-uncensored-restart",
+      "original_sha": "438c11092705593281ddd5243e572c5103e74c19",
+      "sanitized_sha": "71cd63e0bfac5cce433dac70f542c0a6031df631",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-x11delete",
+      "original_sha": "0382adb3a2bf846a3d416606170a7b2c203c2f16",
+      "sanitized_sha": "b10f5b566c0453b13c0658eef79f40051fbe71a8",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/apk-x11fix",
+      "original_sha": "6909aa58edc20e8ef4a373767ab132178b86282a",
+      "sanitized_sha": "583070421c9810c982706302eb76a8a53a39b71f",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/crafts",
+      "original_sha": "0630bbe12422e820e4cf5e80912881bfbbcb7003",
+      "sanitized_sha": "0e95fdd2dbea8f0dfff8ae38b1785fe4b58c6f9b",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/render-v1",
+      "original_sha": "7d816a0071a827bf2694baed84550957f9011dbf",
+      "sanitized_sha": "395d6c223111aaa7b36e2f9a33517c742e394bb3",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/rootfs-v2",
+      "original_sha": "7d816a0071a827bf2694baed84550957f9011dbf",
+      "sanitized_sha": "395d6c223111aaa7b36e2f9a33517c742e394bb3",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/termux-api",
+      "original_sha": "7d816a0071a827bf2694baed84550957f9011dbf",
+      "sanitized_sha": "395d6c223111aaa7b36e2f9a33517c742e394bb3",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/termux-x11",
+      "original_sha": "7d816a0071a827bf2694baed84550957f9011dbf",
+      "sanitized_sha": "395d6c223111aaa7b36e2f9a33517c742e394bb3",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    },
+    {
+      "ref": "refs/tags/vscode-extension",
+      "original_sha": "ffa6c0110ee37d77c0f58e8e09b48eeb42411883",
+      "sanitized_sha": "d56a5db7c8216fe3f55c4c62dfff1bee9a6d0c2a",
+      "commit_reachable_from_local_history_merge": true,
+      "remote_ref_push_status": "pending_separate_owner_authorization"
+    }
+  ],
+  "notes": [
+    "The local merge makes every source commit reachable from the destination branch without changing its tree.",
+    "GitHub pull refs are server-managed and were not pushed as destination pull refs.",
+    "Source branch and tag ref names still require a separate owner-approved ref push; this file records their mapping.",
+    "No credential values or release-asset bytes are included in this file."
+  ],
+  "reviewed_token_like_paths": [
+    "agy_ide_bridge/pkg/memory/memory_test.go",
+    "scripts/offline_probe.py",
+    "vscode-extension/dev/test-memory-share.ts",
+    "vscode-extension/dev/test-memory.ts",
+    "vscode-extension/dev/test-packages.ts"
+  ],
+  "review_notes": [
+    "Token-like candidates are redaction tests, constructed Go test data, or a provider key explicitly documented as publicly published in scripts/offline_probe.py.",
+    "A separate camelCase/high-entropy literal scan found only ordinary identifiers; no additional confirmed credentials were identified."
+  ],
+  "destination_branch_verification": {
+    "remote_branch": "arena/21c3c965-ai-s-hub",
+    "history_merge_and_initial_tooling_push": "completed",
+    "destination_main_sha": "9e7087b67f1657b0a7495def6dd84d402b8b8b31",
+    "source_branch_tag_and_pull_ref_pushes": "pending_separate_owner_authorization"
+  }
+}

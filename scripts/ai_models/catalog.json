@@ -1,0 +1,2368 @@
+{
+  "_about": "Offline AI models Ai'sHub offers (Settings → Offline AI). The ai-models workflow mirrors each model (every quantization in 'quants' that exists) from Hugging Face to this repo's GitHub releases 'ai-models-<family>', splitting files over 2 GB into parts, and writes models.json on the release 'ai-models'. The app only downloads from these releases. Every week the workflow also re-checks the models and adds new ones it finds (rules in 'discover').",
+  "discover": [
+    {
+      "author": "unsloth",
+      "match": "^(Qwen3|Qwen3\\.5|Qwen4|gemma-4|gemma-5|Llama-4|Phi-4|Phi-5|Ministral|Mistral-Small|Devstral|Magistral|granite-4|SmolLM3|SmolLM4|DeepSeek-R1|DeepSeek-V4|gpt-oss|LFM2|LFM3|GLM-4|Hunyuan|EXAONE|Kimi|NVIDIA-Nemotron|SmolVLM|Voxtral|ERNIE|Falcon-H1|OLMo|medgemma|Seed-Coder|Qwen3-VL|Qwen3-Omni|LFM2\\.5)",
+      "exclude": "(Embedding|Reranker|Guard|Base|base|Instruct-GGUF-old|Abliterated|abliterated|uncensored|-FP8|-AWQ|MLX|mlx|Thinking-.*-old|-MTP|-mtp|qat-mobile|for-testing)"
+    },
+    {
+      "author": "ggml-org",
+      "match": "^(Qwen3|Qwen3\\.5|Qwen4|gemma-4|gemma-5|Llama-4|Phi-4|Phi-5|Ministral|Mistral-Small|Devstral|Magistral|granite-4|SmolLM3|SmolLM4|DeepSeek-R1|DeepSeek-V4|gpt-oss|LFM2|LFM3|GLM-4|Hunyuan|EXAONE|Kimi|NVIDIA-Nemotron|SmolVLM|Voxtral|ERNIE|Falcon-H1|OLMo|medgemma|Seed-Coder|Qwen3-VL|Qwen3-Omni|LFM2\\.5)",
+      "exclude": "(Embedding|Reranker|Guard|Base|base|Instruct-GGUF-old|Abliterated|abliterated|uncensored|-FP8|-AWQ|MLX|mlx|Thinking-.*-old|-MTP|-mtp|qat-mobile|for-testing)"
+    },
+    {
+      "author": "LiquidAI",
+      "match": "^(LFM2|LFM3)",
+      "exclude": "(Embedding|Reranker|Guard|Base|base|Instruct-GGUF-old|Abliterated|abliterated|uncensored|-FP8|-AWQ|MLX|mlx|Thinking-.*-old|-MTP|-mtp|qat-mobile|for-testing)"
+    }
+  ],
+  "max_params_b": 32,
+  "discover_per_run": 30,
+  "models": [
+    {
+      "id": "gemma-4-e2b",
+      "name": "Gemma 4 E2B",
+      "family": "Gemma",
+      "params": "5B (2B active)",
+      "summary": "All-in-one for most phones: chat, agent tools, photos, audio and video.",
+      "repos": [
+        "unsloth/gemma-4-E2B-it-GGUF",
+        "ggml-org/gemma-4-E2B-it-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "tools",
+        "vision",
+        "video",
+        "audio"
+      ],
+      "context": 16384,
+      "license": "Gemma",
+      "recommended": true
+    },
+    {
+      "id": "gemma-4-e4b",
+      "name": "Gemma 4 E4B",
+      "family": "Gemma",
+      "params": "8B (4B active)",
+      "summary": "Smarter all-in-one: chat, agent tools, photos, audio and video.",
+      "repos": [
+        "unsloth/gemma-4-E4B-it-GGUF",
+        "ggml-org/gemma-4-E4B-it-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "tools",
+        "vision",
+        "video",
+        "audio"
+      ],
+      "context": 16384,
+      "license": "Gemma"
+    },
+    {
+      "id": "gemma-4-26b-a4b",
+      "name": "Gemma 4 26B A4B",
+      "family": "Gemma",
+      "params": "26B (4B active)",
+      "summary": "Big mixture-of-experts Gemma 4 with photos: near cloud quality, for 16 GB+ phones.",
+      "repos": [
+        "unsloth/gemma-4-26B-A4B-it-GGUF",
+        "ggml-org/gemma-4-26B-A4B-it-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "tools",
+        "vision",
+        "video"
+      ],
+      "context": 16384,
+      "license": "Gemma"
+    },
+    {
+      "id": "gemma-4-31b",
+      "name": "Gemma 4 31B",
+      "family": "Gemma",
+      "params": "31B",
+      "summary": "Largest Gemma 4 with photos (24 GB+ RAM, slow on phones).",
+      "repos": [
+        "unsloth/gemma-4-31B-it-GGUF",
+        "ggml-org/gemma-4-31B-it-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "tools",
+        "vision",
+        "video"
+      ],
+      "context": 16384,
+      "license": "Gemma"
+    },
+    {
+      "id": "gemma-3-270m",
+      "name": "Gemma 3 270M",
+      "family": "Gemma",
+      "params": "270M",
+      "summary": "Tiny: simple replies and text tasks on any phone.",
+      "repos": [
+        "unsloth/gemma-3-270m-it-GGUF",
+        "ggml-org/gemma-3-270m-it-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat"
+      ],
+      "context": 8192,
+      "license": "Gemma"
+    },
+    {
+      "id": "gemma-3-1b",
+      "name": "Gemma 3 1B",
+      "family": "Gemma",
+      "params": "1B",
+      "summary": "Small fast chat model.",
+      "repos": [
+        "unsloth/gemma-3-1b-it-GGUF",
+        "ggml-org/gemma-3-1b-it-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat"
+      ],
+      "context": 8192,
+      "license": "Gemma"
+    },
+    {
+      "id": "gemma-3-4b",
+      "name": "Gemma 3 4B",
+      "family": "Gemma",
+      "params": "4B",
+      "summary": "Chat and photos.",
+      "repos": [
+        "unsloth/gemma-3-4b-it-GGUF",
+        "ggml-org/gemma-3-4b-it-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "vision",
+        "video"
+      ],
+      "context": 8192,
+      "license": "Gemma"
+    },
+    {
+      "id": "gemma-3-4b-abliterated",
+      "name": "Gemma 3 4B Abliterated",
+      "family": "Abliterated",
+      "params": "4B",
+      "summary": "Pure uncensored: refusal behavior cut out of the weights (abliteration), so it does not refuse. Chat and photos like Gemma 3 4B.",
+      "repos": [
+        "bartowski/mlabonne_gemma-3-4b-it-abliterated-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "vision",
+        "video"
+      ],
+      "context": 8192,
+      "license": "Gemma"
+    },
+    {
+      "id": "gemma-3-12b",
+      "name": "Gemma 3 12B",
+      "family": "Gemma",
+      "params": "12B",
+      "summary": "Strong chat and photos for 12 GB+ phones.",
+      "repos": [
+        "unsloth/gemma-3-12b-it-GGUF",
+        "ggml-org/gemma-3-12b-it-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "vision",
+        "video"
+      ],
+      "context": 8192,
+      "license": "Gemma"
+    },
+    {
+      "id": "gemma-3-27b",
+      "name": "Gemma 3 27B",
+      "family": "Gemma",
+      "params": "27B",
+      "summary": "Largest Gemma 3 with photos (24 GB+ RAM).",
+      "repos": [
+        "unsloth/gemma-3-27b-it-GGUF",
+        "ggml-org/gemma-3-27b-it-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "vision",
+        "video"
+      ],
+      "context": 8192,
+      "license": "Gemma"
+    },
+    {
+      "id": "gemma-3n-e2b",
+      "name": "Gemma 3n E2B",
+      "family": "Gemma",
+      "params": "5B (2B active)",
+      "summary": "Made for phones: efficient chat (text).",
+      "repos": [
+        "unsloth/gemma-3n-E2B-it-GGUF",
+        "ggml-org/gemma-3n-E2B-it-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat"
+      ],
+      "context": 8192,
+      "license": "Gemma"
+    },
+    {
+      "id": "gemma-3n-e4b",
+      "name": "Gemma 3n E4B",
+      "family": "Gemma",
+      "params": "8B (4B active)",
+      "summary": "Made for phones: smarter efficient chat (text).",
+      "repos": [
+        "unsloth/gemma-3n-E4B-it-GGUF",
+        "ggml-org/gemma-3n-E4B-it-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat"
+      ],
+      "context": 8192,
+      "license": "Gemma"
+    },
+    {
+      "id": "qwen3-0.6b",
+      "name": "Qwen3 0.6B",
+      "family": "Qwen",
+      "params": "0.6B",
+      "summary": "Tiny thinking model for quick tasks.",
+      "repos": [
+        "unsloth/Qwen3-0.6B-GGUF",
+        "bartowski/Qwen_Qwen3-0.6B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen3-1.7b",
+      "name": "Qwen3 1.7B",
+      "family": "Qwen",
+      "params": "1.7B",
+      "summary": "Small and fast agent for older phones (thinks before it answers).",
+      "repos": [
+        "unsloth/Qwen3-1.7B-GGUF",
+        "bartowski/Qwen_Qwen3-1.7B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen3-4b",
+      "name": "Qwen3 4B",
+      "family": "Qwen",
+      "params": "4B",
+      "summary": "Good agent and coder that thinks step by step.",
+      "repos": [
+        "unsloth/Qwen3-4B-GGUF",
+        "bartowski/Qwen_Qwen3-4B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0",
+      "recommended": true
+    },
+    {
+      "id": "qwen3-4b-abliterated",
+      "name": "Qwen3 4B Abliterated",
+      "family": "Abliterated",
+      "params": "4B",
+      "summary": "Pure uncensored: refusal behavior cut out of the weights (abliteration), so it does not refuse. Agent, coder and reasoning like Qwen3 4B.",
+      "repos": [
+        "bartowski/mlabonne_Qwen3-4B-abliterated-GGUF",
+        "mradermacher/Qwen3-4B-abliterated-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen3-8b",
+      "name": "Qwen3 8B",
+      "family": "Qwen",
+      "params": "8B",
+      "summary": "Strong agent, coder and thinker for 8 GB+ phones.",
+      "repos": [
+        "unsloth/Qwen3-8B-GGUF",
+        "bartowski/Qwen_Qwen3-8B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen3-8b-abliterated",
+      "name": "Qwen3 8B Abliterated",
+      "family": "Abliterated",
+      "params": "8B",
+      "summary": "Pure uncensored: refusal behavior cut out of the weights (abliteration), so it does not refuse. Strong agent, coder and thinker like Qwen3 8B.",
+      "repos": [
+        "bartowski/mlabonne_Qwen3-8B-abliterated-GGUF",
+        "mradermacher/Qwen3-8B-abliterated-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen3-14b",
+      "name": "Qwen3 14B",
+      "family": "Qwen",
+      "params": "14B",
+      "summary": "Very capable agent for 12 GB+ phones.",
+      "repos": [
+        "unsloth/Qwen3-14B-GGUF",
+        "bartowski/Qwen_Qwen3-14B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen3-32b",
+      "name": "Qwen3 32B",
+      "family": "Qwen",
+      "params": "32B",
+      "summary": "Top Qwen3 dense model (24 GB+ RAM, slow on phones).",
+      "repos": [
+        "unsloth/Qwen3-32B-GGUF",
+        "bartowski/Qwen_Qwen3-32B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen3-4b-instruct",
+      "name": "Qwen3 4B Instruct 2507",
+      "family": "Qwen",
+      "params": "4B",
+      "summary": "Best small offline agent: fast answers and great tool use (no thinking delay).",
+      "repos": [
+        "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+        "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0",
+      "recommended": true
+    },
+    {
+      "id": "qwen3-4b-instruct-abliterated",
+      "name": "Qwen3 4B Instruct 2507 Abliterated",
+      "family": "Abliterated",
+      "params": "4B",
+      "summary": "Pure uncensored: refusal behavior cut out of the weights (abliteration), so it does not refuse. Fast small agent with great tool use and no thinking delay.",
+      "repos": [
+        "mradermacher/Huihui-Qwen3-4B-Instruct-2507-abliterated-GGUF",
+        "mradermacher/Huihui-Qwen3-4B-Instruct-2507-abliterated-i1-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen3-4b-thinking",
+      "name": "Qwen3 4B Thinking 2507",
+      "family": "Qwen",
+      "params": "4B",
+      "summary": "Small reasoning model for maths, logic and planning.",
+      "repos": [
+        "unsloth/Qwen3-4B-Thinking-2507-GGUF",
+        "bartowski/Qwen_Qwen3-4B-Thinking-2507-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen3-30b-a3b",
+      "name": "Qwen3 30B A3B Instruct 2507",
+      "family": "Qwen",
+      "params": "30B (3B active)",
+      "summary": "Mixture-of-experts: big-model smarts at small-model speed (16 GB+ RAM).",
+      "repos": [
+        "unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF",
+        "bartowski/Qwen_Qwen3-30B-A3B-Instruct-2507-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen3-30b-a3b-thinking",
+      "name": "Qwen3 30B A3B Thinking 2507",
+      "family": "Qwen",
+      "params": "30B (3B active)",
+      "summary": "Mixture-of-experts reasoning model (16 GB+ RAM).",
+      "repos": [
+        "unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF",
+        "bartowski/Qwen_Qwen3-30B-A3B-Thinking-2507-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen3-coder-30b-a3b",
+      "name": "Qwen3 Coder 30B A3B",
+      "family": "Qwen",
+      "params": "30B (3B active)",
+      "summary": "Coding agent: writes, fixes and runs code (16 GB+ RAM).",
+      "repos": [
+        "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+        "bartowski/Qwen_Qwen3-Coder-30B-A3B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen2.5-coder-0.5b",
+      "name": "Qwen2.5 Coder 0.5B",
+      "family": "Qwen",
+      "params": "0.5B",
+      "summary": "Code completion and coding help.",
+      "repos": [
+        "unsloth/Qwen2.5-Coder-0.5B-Instruct-GGUF",
+        "bartowski/Qwen2.5-Coder-0.5B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen2.5-coder-1.5b",
+      "name": "Qwen2.5 Coder 1.5B",
+      "family": "Qwen",
+      "params": "1.5B",
+      "summary": "Code completion and coding help.",
+      "repos": [
+        "unsloth/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+        "bartowski/Qwen2.5-Coder-1.5B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen2.5-coder-3b",
+      "name": "Qwen2.5 Coder 3B",
+      "family": "Qwen",
+      "params": "3B",
+      "summary": "Code completion and coding help.",
+      "repos": [
+        "unsloth/Qwen2.5-Coder-3B-Instruct-GGUF",
+        "bartowski/Qwen2.5-Coder-3B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Qwen Research"
+    },
+    {
+      "id": "qwen2.5-coder-7b",
+      "name": "Qwen2.5 Coder 7B",
+      "family": "Qwen",
+      "params": "7B",
+      "summary": "Code completion and coding help.",
+      "repos": [
+        "unsloth/Qwen2.5-Coder-7B-Instruct-GGUF",
+        "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen2.5-coder-14b",
+      "name": "Qwen2.5 Coder 14B",
+      "family": "Qwen",
+      "params": "14B",
+      "summary": "Code completion and coding help.",
+      "repos": [
+        "unsloth/Qwen2.5-Coder-14B-Instruct-GGUF",
+        "bartowski/Qwen2.5-Coder-14B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen2.5-coder-32b",
+      "name": "Qwen2.5 Coder 32B",
+      "family": "Qwen",
+      "params": "32B",
+      "summary": "Code completion and coding help.",
+      "repos": [
+        "unsloth/Qwen2.5-Coder-32B-Instruct-GGUF",
+        "bartowski/Qwen2.5-Coder-32B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen2.5-vl-3b",
+      "name": "Qwen2.5 VL 3B",
+      "family": "Qwen",
+      "params": "3B",
+      "summary": "Photos and video: reads text in pictures, documents and screenshots.",
+      "repos": [
+        "ggml-org/Qwen2.5-VL-3B-Instruct-GGUF",
+        "unsloth/Qwen2.5-VL-3B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "vision",
+        "video"
+      ],
+      "context": 8192,
+      "license": "Qwen Research"
+    },
+    {
+      "id": "qwen2.5-vl-7b",
+      "name": "Qwen2.5 VL 7B",
+      "family": "Qwen",
+      "params": "7B",
+      "summary": "Stronger photos and video understanding.",
+      "repos": [
+        "ggml-org/Qwen2.5-VL-7B-Instruct-GGUF",
+        "unsloth/Qwen2.5-VL-7B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "vision",
+        "video"
+      ],
+      "context": 8192,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen3-vl-2b",
+      "name": "Qwen3 VL 2B",
+      "family": "Qwen",
+      "params": "2B",
+      "summary": "Newest Qwen vision model: photos, screenshots, documents and video.",
+      "repos": [
+        "unsloth/Qwen3-VL-2B-Instruct-GGUF",
+        "ggml-org/Qwen3-VL-2B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "tools",
+        "vision",
+        "video"
+      ],
+      "context": 8192,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen3-vl-4b",
+      "name": "Qwen3 VL 4B",
+      "family": "Qwen",
+      "params": "4B",
+      "summary": "Newest Qwen vision model: photos, screenshots, documents and video.",
+      "repos": [
+        "unsloth/Qwen3-VL-4B-Instruct-GGUF",
+        "ggml-org/Qwen3-VL-4B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "tools",
+        "vision",
+        "video"
+      ],
+      "context": 8192,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen3-vl-8b",
+      "name": "Qwen3 VL 8B",
+      "family": "Qwen",
+      "params": "8B",
+      "summary": "Newest Qwen vision model: photos, screenshots, documents and video.",
+      "repos": [
+        "unsloth/Qwen3-VL-8B-Instruct-GGUF",
+        "ggml-org/Qwen3-VL-8B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "tools",
+        "vision",
+        "video"
+      ],
+      "context": 8192,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen2.5-omni-3b",
+      "name": "Qwen2.5 Omni 3B",
+      "family": "Qwen",
+      "params": "3B",
+      "summary": "Hears and sees: audio, photos and video in one model.",
+      "repos": [
+        "ggml-org/Qwen2.5-Omni-3B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0",
+        "F16"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "vision",
+        "video",
+        "audio"
+      ],
+      "context": 8192,
+      "license": "Qwen Research"
+    },
+    {
+      "id": "qwen2.5-omni-7b",
+      "name": "Qwen2.5 Omni 7B",
+      "family": "Qwen",
+      "params": "7B",
+      "summary": "Hears and sees, smarter: audio, photos and video.",
+      "repos": [
+        "ggml-org/Qwen2.5-Omni-7B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "vision",
+        "video",
+        "audio"
+      ],
+      "context": 8192,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen3-asr-0.6b",
+      "name": "Qwen3 ASR 0.6B",
+      "family": "Qwen",
+      "params": "0.6B",
+      "summary": "Speech to text: transcribes voice notes, songs and videos in many languages.",
+      "repos": [
+        "ggml-org/Qwen3-ASR-0.6B-GGUF"
+      ],
+      "quants": [
+        "Q8_0",
+        "F16",
+        "Q4_K_M"
+      ],
+      "mmproj": true,
+      "caps": [
+        "audio"
+      ],
+      "context": 8192,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen3-asr-1.7b",
+      "name": "Qwen3 ASR 1.7B",
+      "family": "Qwen",
+      "params": "1.7B",
+      "summary": "More accurate speech to text in many languages.",
+      "repos": [
+        "ggml-org/Qwen3-ASR-1.7B-GGUF"
+      ],
+      "quants": [
+        "Q8_0",
+        "Q4_K_M",
+        "F16"
+      ],
+      "mmproj": true,
+      "caps": [
+        "audio"
+      ],
+      "context": 8192,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "llama-3.2-1b",
+      "name": "Llama 3.2 1B",
+      "family": "Llama",
+      "params": "1B",
+      "summary": "Small fast chat and tool use.",
+      "repos": [
+        "unsloth/Llama-3.2-1B-Instruct-GGUF",
+        "bartowski/Llama-3.2-1B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Llama 3 Community"
+    },
+    {
+      "id": "llama-3.2-1b-abliterated",
+      "name": "Llama 3.2 1B Abliterated",
+      "family": "Abliterated",
+      "params": "1B",
+      "summary": "Pure uncensored: refusal behavior cut out of the weights (abliteration), so it does not refuse. Small fast chat and tool use like Llama 3.2 1B.",
+      "repos": [
+        "mradermacher/Llama-3.2-1B-Instruct-abliterated-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Llama 3 Community"
+    },
+    {
+      "id": "llama-3.2-3b",
+      "name": "Llama 3.2 3B",
+      "family": "Llama",
+      "params": "3B",
+      "summary": "Good everyday chat and tool use.",
+      "repos": [
+        "unsloth/Llama-3.2-3B-Instruct-GGUF",
+        "bartowski/Llama-3.2-3B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Llama 3 Community"
+    },
+    {
+      "id": "llama-3.2-3b-abliterated",
+      "name": "Llama 3.2 3B Abliterated",
+      "family": "Abliterated",
+      "params": "3B",
+      "summary": "Pure uncensored: refusal behavior cut out of the weights (abliteration), so it does not refuse. Everyday chat and tool use like Llama 3.2 3B.",
+      "repos": [
+        "mradermacher/Llama-3.2-3B-Instruct-abliterated-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Llama 3 Community"
+    },
+    {
+      "id": "llama-3.1-8b",
+      "name": "Llama 3.1 8B",
+      "family": "Llama",
+      "params": "8B",
+      "summary": "Popular all-round chat and tool use.",
+      "repos": [
+        "unsloth/Llama-3.1-8B-Instruct-GGUF",
+        "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Llama 3 Community"
+    },
+    {
+      "id": "llama-3.1-8b-abliterated",
+      "name": "Llama 3.1 8B Abliterated",
+      "family": "Abliterated",
+      "params": "8B",
+      "summary": "Pure uncensored: refusal behavior cut out of the weights (abliteration), so it does not refuse. Chat, coding and agent tools like Llama 3.1 8B.",
+      "repos": [
+        "bartowski/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF",
+        "mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF",
+        "mradermacher/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Llama 3 Community"
+    },
+    {
+      "id": "dolphin3.0-llama3.1-8b",
+      "name": "Dolphin 3.0 Llama 3.1 8B",
+      "family": "Dolphin",
+      "params": "8B",
+      "summary": "Uncensored: no alignment training, so it answers anything — free on this phone, with coding, agentic tools and function calling.",
+      "repos": [
+        "bartowski/Dolphin3.0-Llama3.1-8B-GGUF",
+        "dphn/Dolphin3.0-Llama3.1-8B-GGUF",
+        "cognitivecomputations/Dolphin3.0-Llama3.1-8B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Llama 3 Community"
+    },
+    {
+      "id": "ultravox-llama-3.2-1b",
+      "name": "Ultravox 0.5 (Llama 3.2 1B)",
+      "family": "Llama",
+      "params": "1B",
+      "summary": "Listens to speech and answers: tiny audio model.",
+      "repos": [
+        "ggml-org/ultravox-v0_5-llama-3_2-1b-GGUF"
+      ],
+      "quants": [
+        "Q8_0",
+        "F16",
+        "Q4_K_M"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "audio"
+      ],
+      "context": 8192,
+      "license": "Llama 3 Community"
+    },
+    {
+      "id": "phi-4-mini",
+      "name": "Phi-4 mini",
+      "family": "Phi",
+      "params": "3.8B",
+      "summary": "Microsoft's small model: reasoning, maths and tool use.",
+      "repos": [
+        "unsloth/Phi-4-mini-instruct-GGUF",
+        "bartowski/microsoft_Phi-4-mini-instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "MIT"
+    },
+    {
+      "id": "phi-4-mini-reasoning",
+      "name": "Phi-4 mini reasoning",
+      "family": "Phi",
+      "params": "3.8B",
+      "summary": "Small step-by-step maths and logic model.",
+      "repos": [
+        "unsloth/Phi-4-mini-reasoning-GGUF",
+        "bartowski/microsoft_Phi-4-mini-reasoning-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "MIT"
+    },
+    {
+      "id": "phi-4",
+      "name": "Phi-4",
+      "family": "Phi",
+      "params": "14B",
+      "summary": "Strong reasoning and writing (12 GB+ RAM).",
+      "repos": [
+        "unsloth/phi-4-GGUF",
+        "bartowski/phi-4-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "MIT"
+    },
+    {
+      "id": "phi-4-reasoning-plus",
+      "name": "Phi-4 reasoning plus",
+      "family": "Phi",
+      "params": "14B",
+      "summary": "Deep reasoning for maths, science and code (12 GB+ RAM).",
+      "repos": [
+        "unsloth/Phi-4-reasoning-plus-GGUF",
+        "bartowski/microsoft_Phi-4-reasoning-plus-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "MIT"
+    },
+    {
+      "id": "mistral-7b",
+      "name": "Mistral 7B Instruct v0.3",
+      "family": "Mistral",
+      "params": "7B",
+      "summary": "Classic fast all-rounder with tool use.",
+      "repos": [
+        "bartowski/Mistral-7B-Instruct-v0.3-GGUF",
+        "unsloth/mistral-7b-instruct-v0.3-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "ministral-8b",
+      "name": "Ministral 8B",
+      "family": "Mistral",
+      "params": "8B",
+      "summary": "Mistral's model for edge devices.",
+      "repos": [
+        "bartowski/Ministral-8B-Instruct-2410-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Mistral Research"
+    },
+    {
+      "id": "mistral-nemo",
+      "name": "Mistral Nemo 12B",
+      "family": "Mistral",
+      "params": "12B",
+      "summary": "Strong multilingual chat with long memory (12 GB+ RAM).",
+      "repos": [
+        "bartowski/Mistral-Nemo-Instruct-2407-GGUF",
+        "unsloth/Mistral-Nemo-Instruct-2407-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "mistral-small-3.2",
+      "name": "Mistral Small 3.2 24B",
+      "family": "Mistral",
+      "params": "24B",
+      "summary": "Near cloud quality with photos (24 GB RAM).",
+      "repos": [
+        "unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF",
+        "bartowski/mistralai_Mistral-Small-3.2-24B-Instruct-2506-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "tools",
+        "vision",
+        "video"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "devstral-small",
+      "name": "Devstral Small 24B",
+      "family": "Mistral",
+      "params": "24B",
+      "summary": "Coding agent made for tools like OpenCode (24 GB RAM).",
+      "repos": [
+        "unsloth/Devstral-Small-2507-GGUF",
+        "bartowski/mistralai_Devstral-Small-2507-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "magistral-small",
+      "name": "Magistral Small 24B",
+      "family": "Mistral",
+      "params": "24B",
+      "summary": "Mistral's reasoning model (24 GB RAM).",
+      "repos": [
+        "unsloth/Magistral-Small-2509-GGUF",
+        "bartowski/mistralai_Magistral-Small-2509-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "voxtral-mini",
+      "name": "Voxtral Mini 3B",
+      "family": "Mistral",
+      "params": "3B",
+      "summary": "Speech understanding: transcribe and ask about audio.",
+      "repos": [
+        "ggml-org/Voxtral-Mini-3B-2507-GGUF",
+        "unsloth/Voxtral-Mini-3B-2507-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "audio"
+      ],
+      "context": 8192,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "deepseek-r1-qwen-1.5b",
+      "name": "DeepSeek R1 Distill Qwen 1.5B",
+      "family": "DeepSeek",
+      "params": "1.5B",
+      "summary": "Thinks step by step: maths, logic and puzzles.",
+      "repos": [
+        "unsloth/DeepSeek-R1-Distill-Qwen-1.5B-GGUF",
+        "bartowski/DeepSeek-R1-Distill-Qwen-1.5B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "MIT"
+    },
+    {
+      "id": "deepseek-r1-qwen-7b",
+      "name": "DeepSeek R1 Distill Qwen 7B",
+      "family": "DeepSeek",
+      "params": "7B",
+      "summary": "Thinks step by step: maths, logic and puzzles.",
+      "repos": [
+        "unsloth/DeepSeek-R1-Distill-Qwen-7B-GGUF",
+        "bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "MIT"
+    },
+    {
+      "id": "deepseek-r1-llama-8b",
+      "name": "DeepSeek R1 Distill Llama 8B",
+      "family": "DeepSeek",
+      "params": "8B",
+      "summary": "Thinks step by step: maths, logic and puzzles.",
+      "repos": [
+        "unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF",
+        "bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "MIT"
+    },
+    {
+      "id": "deepseek-r1-qwen-14b",
+      "name": "DeepSeek R1 Distill Qwen 14B",
+      "family": "DeepSeek",
+      "params": "14B",
+      "summary": "Thinks step by step: maths, logic and puzzles.",
+      "repos": [
+        "unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF",
+        "bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "MIT"
+    },
+    {
+      "id": "deepseek-r1-qwen-32b",
+      "name": "DeepSeek R1 Distill Qwen 32B",
+      "family": "DeepSeek",
+      "params": "32B",
+      "summary": "Thinks step by step: maths, logic and puzzles.",
+      "repos": [
+        "unsloth/DeepSeek-R1-Distill-Qwen-32B-GGUF",
+        "bartowski/DeepSeek-R1-Distill-Qwen-32B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "MIT"
+    },
+    {
+      "id": "deepseek-r1-0528-qwen3-8b",
+      "name": "DeepSeek R1 0528 Qwen3 8B",
+      "family": "DeepSeek",
+      "params": "8B",
+      "summary": "Newest small DeepSeek reasoning model.",
+      "repos": [
+        "unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF",
+        "bartowski/deepseek-ai_DeepSeek-R1-0528-Qwen3-8B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "MIT"
+    },
+    {
+      "id": "gpt-oss-20b",
+      "name": "gpt-oss 20B",
+      "family": "OpenAI",
+      "params": "21B (3.6B active)",
+      "summary": "OpenAI's open model: reasoning and tool use (16 GB+ RAM).",
+      "repos": [
+        "ggml-org/gpt-oss-20b-GGUF",
+        "unsloth/gpt-oss-20b-GGUF"
+      ],
+      "quants": [
+        "MXFP4",
+        "Q4_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "gpt-oss-20b-abliterated",
+      "name": "gpt-oss 20B Abliterated",
+      "family": "Abliterated",
+      "params": "21B (3.6B active)",
+      "summary": "Pure uncensored: refusal behavior cut out of the weights (abliteration), so it does not refuse. Reasoning and tool use like gpt-oss 20B (16 GB+ RAM).",
+      "repos": [
+        "bartowski/huihui-ai_Huihui-gpt-oss-20b-BF16-abliterated-GGUF",
+        "mradermacher/Huihui-gpt-oss-20b-BF16-abliterated-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "smollm2-135m",
+      "name": "SmolLM2 135M",
+      "family": "SmolLM",
+      "params": "135M",
+      "summary": "Tiny model for simple text tasks.",
+      "repos": [
+        "bartowski/SmolLM2-135M-Instruct-GGUF",
+        "unsloth/SmolLM2-135M-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat"
+      ],
+      "context": 8192,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "smollm2-360m",
+      "name": "SmolLM2 360M",
+      "family": "SmolLM",
+      "params": "360M",
+      "summary": "Tiny model for simple text tasks.",
+      "repos": [
+        "bartowski/SmolLM2-360M-Instruct-GGUF",
+        "unsloth/SmolLM2-360M-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat"
+      ],
+      "context": 8192,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "smollm2-1.7b",
+      "name": "SmolLM2 1.7B",
+      "family": "SmolLM",
+      "params": "1.7B",
+      "summary": "Tiny model for simple text tasks.",
+      "repos": [
+        "bartowski/SmolLM2-1.7B-Instruct-GGUF",
+        "unsloth/SmolLM2-1.7B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat"
+      ],
+      "context": 8192,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "smollm3-3b",
+      "name": "SmolLM3 3B",
+      "family": "SmolLM",
+      "params": "3B",
+      "summary": "Small model with thinking and tool use, long memory.",
+      "repos": [
+        "unsloth/SmolLM3-3B-GGUF",
+        "ggml-org/SmolLM3-3B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "smolvlm2-256m-video",
+      "name": "SmolVLM2 256M Video",
+      "family": "SmolLM",
+      "params": "256M",
+      "summary": "Tiny photo and video model for any phone (English).",
+      "repos": [
+        "ggml-org/SmolVLM2-256M-Video-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q8_0",
+        "F16"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "vision",
+        "video"
+      ],
+      "context": 4096,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "smolvlm2-500m-video",
+      "name": "SmolVLM2 500M Video",
+      "family": "SmolLM",
+      "params": "500M",
+      "summary": "Tiny photo and video model for any phone (English).",
+      "repos": [
+        "ggml-org/SmolVLM2-500M-Video-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q8_0",
+        "F16"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "vision",
+        "video"
+      ],
+      "context": 4096,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "smolvlm2-2.2b",
+      "name": "SmolVLM2 2.2B",
+      "family": "SmolLM",
+      "params": "2.2B",
+      "summary": "Small photo and video model.",
+      "repos": [
+        "ggml-org/SmolVLM2-2.2B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "vision",
+        "video"
+      ],
+      "context": 4096,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "granite-3.3-2b",
+      "name": "Granite 3.3 2B",
+      "family": "Granite",
+      "params": "2B",
+      "summary": "IBM's business model: tool use, summaries and RAG.",
+      "repos": [
+        "unsloth/granite-3.3-2b-instruct-GGUF",
+        "bartowski/ibm-granite_granite-3.3-2b-instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "granite-3.3-8b",
+      "name": "Granite 3.3 8B",
+      "family": "Granite",
+      "params": "8B",
+      "summary": "IBM's business model: tool use, summaries and RAG.",
+      "repos": [
+        "unsloth/granite-3.3-8b-instruct-GGUF",
+        "bartowski/ibm-granite_granite-3.3-8b-instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "granite-4.0-h-micro",
+      "name": "Granite 4.0 H Micro",
+      "family": "Granite",
+      "params": "3B",
+      "summary": "IBM's efficient hybrid model: fast with long memory.",
+      "repos": [
+        "unsloth/granite-4.0-h-micro-GGUF",
+        "bartowski/ibm-granite_granite-4.0-h-micro-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "granite-4.0-h-tiny",
+      "name": "Granite 4.0 H Tiny",
+      "family": "Granite",
+      "params": "7B (1B active)",
+      "summary": "IBM's efficient hybrid model: fast with long memory.",
+      "repos": [
+        "unsloth/granite-4.0-h-tiny-GGUF",
+        "bartowski/ibm-granite_granite-4.0-h-tiny-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "lfm2-350m",
+      "name": "LFM2 350M",
+      "family": "Liquid",
+      "params": "350M",
+      "summary": "Liquid AI's very fast on-device model.",
+      "repos": [
+        "LiquidAI/LFM2-350M-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 32768,
+      "license": "LFM Open"
+    },
+    {
+      "id": "lfm2-700m",
+      "name": "LFM2 700M",
+      "family": "Liquid",
+      "params": "700M",
+      "summary": "Liquid AI's very fast on-device model.",
+      "repos": [
+        "LiquidAI/LFM2-700M-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 32768,
+      "license": "LFM Open"
+    },
+    {
+      "id": "lfm2-1.2b",
+      "name": "LFM2 1.2B",
+      "family": "Liquid",
+      "params": "1.2B",
+      "summary": "Liquid AI's very fast on-device model.",
+      "repos": [
+        "LiquidAI/LFM2-1.2B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 32768,
+      "license": "LFM Open"
+    },
+    {
+      "id": "lfm2-vl-450m",
+      "name": "LFM2 VL 450M",
+      "family": "Liquid",
+      "params": "450M",
+      "summary": "Very fast photo model.",
+      "repos": [
+        "LiquidAI/LFM2-VL-450M-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "vision",
+        "video"
+      ],
+      "context": 8192,
+      "license": "LFM Open"
+    },
+    {
+      "id": "lfm2-vl-1.6b",
+      "name": "LFM2 VL 1.6B",
+      "family": "Liquid",
+      "params": "1.6B",
+      "summary": "Very fast photo model.",
+      "repos": [
+        "LiquidAI/LFM2-VL-1.6B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "vision",
+        "video"
+      ],
+      "context": 8192,
+      "license": "LFM Open"
+    },
+    {
+      "id": "moondream2",
+      "name": "Moondream 2",
+      "family": "Other",
+      "params": "1.9B",
+      "summary": "Tiny vision model: captions and questions about photos.",
+      "repos": [
+        "ggml-org/moondream2-20250414-GGUF"
+      ],
+      "quants": [
+        "F16_ct-vicuna"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "vision",
+        "video"
+      ],
+      "context": 2048,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "internvl3-1b",
+      "name": "InternVL3 1B",
+      "family": "Other",
+      "params": "1B",
+      "summary": "Small photo and document model.",
+      "repos": [
+        "ggml-org/InternVL3-1B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q8_0",
+        "Q4_K_M"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "vision",
+        "video"
+      ],
+      "context": 8192,
+      "license": "MIT"
+    },
+    {
+      "id": "internvl3-2b",
+      "name": "InternVL3 2B",
+      "family": "Other",
+      "params": "2B",
+      "summary": "Small photo and document model.",
+      "repos": [
+        "ggml-org/InternVL3-2B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q8_0",
+        "Q4_K_M"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "vision",
+        "video"
+      ],
+      "context": 8192,
+      "license": "MIT"
+    },
+    {
+      "id": "glm-4-9b",
+      "name": "GLM-4 9B",
+      "family": "GLM",
+      "params": "9B",
+      "summary": "Zhipu's strong all-rounder: chat, code and agent tools.",
+      "repos": [
+        "unsloth/GLM-4-9B-0414-GGUF",
+        "bartowski/THUDM_GLM-4-9B-0414-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "MIT"
+    },
+    {
+      "id": "glm-z1-9b",
+      "name": "GLM-Z1 9B",
+      "family": "GLM",
+      "params": "9B",
+      "summary": "GLM that thinks before it answers: math, logic and code.",
+      "repos": [
+        "unsloth/GLM-Z1-9B-0414-GGUF",
+        "bartowski/THUDM_GLM-Z1-9B-0414-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "MIT"
+    },
+    {
+      "id": "exaone-4.0-1.2b",
+      "name": "EXAONE 4.0 1.2B",
+      "family": "EXAONE",
+      "params": "1.2B",
+      "summary": "LG's small model with a thinking mode, made for phones.",
+      "repos": [
+        "LGAI-EXAONE/EXAONE-4.0-1.2B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools",
+        "reasoning"
+      ],
+      "context": 16384,
+      "license": "EXAONE (non-commercial)"
+    },
+    {
+      "id": "ernie-4.5-0.3b",
+      "name": "ERNIE 4.5 0.3B",
+      "family": "ERNIE",
+      "params": "0.3B",
+      "summary": "Baidu's tiny model: very fast on any phone.",
+      "repos": [
+        "unsloth/ERNIE-4.5-0.3B-PT-GGUF",
+        "bartowski/baidu_ERNIE-4.5-0.3B-PT-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "ernie-4.5-21b-a3b",
+      "name": "ERNIE 4.5 21B A3B",
+      "family": "ERNIE",
+      "params": "21B (3B active)",
+      "summary": "Baidu's mixture-of-experts model: big-model quality at small-model speed.",
+      "repos": [
+        "unsloth/ERNIE-4.5-21B-A3B-PT-GGUF",
+        "bartowski/baidu_ERNIE-4.5-21B-A3B-PT-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "medgemma-4b",
+      "name": "MedGemma 4B",
+      "family": "Gemma",
+      "params": "4B",
+      "summary": "Gemma trained on medical text and images (for learning, not diagnosis).",
+      "repos": [
+        "unsloth/medgemma-4b-it-GGUF",
+        "bartowski/google_medgemma-4b-it-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "vision"
+      ],
+      "context": 8192,
+      "license": "Health AI Developer Foundations"
+    },
+    {
+      "id": "aya-expanse-8b",
+      "name": "Aya Expanse 8B",
+      "family": "Other",
+      "params": "8B",
+      "summary": "Cohere's multilingual model: good in 23 languages.",
+      "repos": [
+        "bartowski/aya-expanse-8b-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat"
+      ],
+      "context": 8192,
+      "license": "CC-BY-NC 4.0"
+    },
+    {
+      "id": "seed-coder-8b",
+      "name": "Seed-Coder 8B",
+      "family": "Other",
+      "params": "8B",
+      "summary": "ByteDance's coding model: writes, fixes and explains code.",
+      "repos": [
+        "bartowski/ByteDance-Seed_Seed-Coder-8B-Instruct-GGUF",
+        "unsloth/Seed-Coder-8B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat"
+      ],
+      "context": 16384,
+      "license": "MIT"
+    },
+    {
+      "id": "lfm2-2.6b",
+      "name": "LFM2 2.6B",
+      "family": "Liquid",
+      "params": "2.6B",
+      "summary": "Liquid AI's biggest small LFM2: fast and smart on phones.",
+      "repos": [
+        "LiquidAI/LFM2-2.6B-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 32768,
+      "license": "LFM Open"
+    },
+    {
+      "id": "lfm2-1.2b-tool",
+      "name": "LFM2 1.2B Tool",
+      "family": "Liquid",
+      "params": "1.2B",
+      "summary": "Tiny model tuned for calling tools quickly.",
+      "repos": [
+        "LiquidAI/LFM2-1.2B-Tool-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 32768,
+      "license": "LFM Open"
+    },
+    {
+      "id": "granite-4.0-micro",
+      "name": "Granite 4.0 Micro",
+      "family": "Granite",
+      "params": "3B",
+      "summary": "IBM's small classic Granite 4: steady tool use.",
+      "repos": [
+        "unsloth/granite-4.0-micro-GGUF",
+        "ibm-granite/granite-4.0-micro-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "granite-4.0-h-small",
+      "name": "Granite 4.0 H Small",
+      "family": "Granite",
+      "params": "32B (9B active)",
+      "summary": "IBM's biggest Granite 4 hybrid, for 24 GB+ phones.",
+      "repos": [
+        "unsloth/granite-4.0-h-small-GGUF",
+        "ibm-granite/granite-4.0-h-small-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "qwen3-vl-30b-a3b",
+      "name": "Qwen3 VL 30B A3B",
+      "family": "Qwen",
+      "params": "30B (3B active)",
+      "summary": "Big Qwen vision model: photos, screenshots and documents, fast for its size.",
+      "repos": [
+        "unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M"
+      ],
+      "mmproj": true,
+      "caps": [
+        "chat",
+        "tools",
+        "vision",
+        "video"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "falcon-h1-1.5b",
+      "name": "Falcon H1 1.5B",
+      "family": "Falcon",
+      "params": "1.5B",
+      "summary": "TII's hybrid model: quick, with long memory.",
+      "repos": [
+        "tiiuae/Falcon-H1-1.5B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat"
+      ],
+      "context": 16384,
+      "license": "Falcon LLM"
+    },
+    {
+      "id": "falcon-h1-3b",
+      "name": "Falcon H1 3B",
+      "family": "Falcon",
+      "params": "3B",
+      "summary": "Bigger Falcon H1: better answers, still phone-sized.",
+      "repos": [
+        "tiiuae/Falcon-H1-3B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat"
+      ],
+      "context": 16384,
+      "license": "Falcon LLM"
+    },
+    {
+      "id": "olmo-2-1b",
+      "name": "OLMo 2 1B",
+      "family": "Other",
+      "params": "1B",
+      "summary": "Allen AI's fully open small model (open data and training).",
+      "repos": [
+        "allenai/OLMo-2-0425-1B-Instruct-GGUF",
+        "bartowski/allenai_OLMo-2-0425-1B-Instruct-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat"
+      ],
+      "context": 4096,
+      "license": "Apache 2.0"
+    },
+    {
+      "id": "jan-nano-4b",
+      "name": "Jan Nano 4B",
+      "family": "Qwen",
+      "params": "4B",
+      "summary": "Small agent model made for searching and using tools.",
+      "repos": [
+        "Menlo/Jan-nano-gguf",
+        "bartowski/Menlo_Jan-nano-GGUF"
+      ],
+      "quants": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mmproj": false,
+      "caps": [
+        "chat",
+        "tools"
+      ],
+      "context": 16384,
+      "license": "Apache 2.0"
+    }
+  ]
+}

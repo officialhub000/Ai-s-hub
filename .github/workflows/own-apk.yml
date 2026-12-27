@@ -1,0 +1,235 @@
+name: Build your APK variants
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/21c3c965-ai-s-hub]
+    paths:
+      - 'app/**'
+      - 'agy_ide_bridge/**'
+      - 'termux-am/**'
+      - 'termux-am-build/**'
+      - 'scripts/**'
+      - 'gradle/**'
+      - 'build.gradle.kts'
+      - 'settings.gradle.kts'
+      - 'version.json'
+      - '.github/workflows/own-apk.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: own-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: agy_ide_bridge/go.mod
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Check signing configuration
+        id: signing
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$RELEASE_KEYSTORE_BASE64" ]; then
+            echo "existing=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "existing=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prepare release signing
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          GENERATE_RELEASE_KEY: 'true'
+        run: ./scripts/prepare_release_signing.sh
+
+      # If no key existed, try to make the generated key persistent for later updates.
+      # A runner without Actions-secret permission can still build; the release note says so.
+      - name: Save signing key for future builds
+        id: savesigning
+        if: steps.signing.outputs.existing == 'false'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          echo "saved=false" >> "$GITHUB_OUTPUT"
+          tmp="$(mktemp)"
+          trap 'rm -f "$tmp"' EXIT
+          base64 app/release.jks | tr -d '\n' > "$tmp"
+          gh secret set RELEASE_KEYSTORE_BASE64 < "$tmp"
+          printf '%s' "$RELEASE_KEYSTORE_PASSWORD" | gh secret set RELEASE_KEYSTORE_PASSWORD
+          printf '%s' "$RELEASE_KEY_PASSWORD" | gh secret set RELEASE_KEY_PASSWORD
+          printf '%s' "$RELEASE_KEY_ALIAS" | gh secret set RELEASE_KEY_ALIAS
+          echo "saved=true" >> "$GITHUB_OUTPUT"
+
+      - name: Parse version
+        id: version
+        run: |
+          VERSION_NAME=$(python3 scripts/release_version.py name)
+          CHANNEL=$(python3 scripts/release_version.py channel)
+          echo "name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          if [ "$CHANNEL" = "beta" ]; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+            echo "make_latest=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+            echo "make_latest=true" >> "$GITHUB_OUTPUT"
+          fi
+          {
+            echo "changelog<<EOF"
+            python3 scripts/release_version.py changelog
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Prepare APK output and log
+        run: |
+          rm -rf output dist
+          : > gradle-build.log
+
+      - name: Build normal arm64 release APK
+        run: |
+          set -o pipefail
+          echo "::notice title=APK::Building normal arm64 release"
+          ./scripts/build_all_apks.sh --release 2>&1 | tee -a gradle-build.log
+          echo "::notice title=APK::Built normal arm64 release"
+
+      - name: Build chroot arm64 release APK
+        run: |
+          set -o pipefail
+          echo "::notice title=APK::Building chroot arm64 release"
+          ./scripts/build_all_apks.sh --release --chroot 2>&1 | tee -a gradle-build.log
+          echo "::notice title=APK::Built chroot arm64 release"
+
+      - name: Build x86_64 release APK
+        run: |
+          set -o pipefail
+          echo "::notice title=APK::Building x86_64 release"
+          ./scripts/build_all_apks.sh --release --x86_64 2>&1 | tee -a gradle-build.log
+          echo "::notice title=APK::Built x86_64 release"
+
+      - name: Build normal arm64 debug APK
+        run: |
+          set -o pipefail
+          echo "::notice title=APK::Building normal arm64 debug"
+          ./scripts/build_all_apks.sh 2>&1 | tee -a gradle-build.log
+          echo "::notice title=APK::Built normal arm64 debug"
+
+      - name: Build chroot arm64 debug APK
+        run: |
+          set -o pipefail
+          echo "::notice title=APK::Building chroot arm64 debug"
+          ./scripts/build_all_apks.sh --chroot 2>&1 | tee -a gradle-build.log
+          echo "::notice title=APK::Built chroot arm64 debug"
+
+      - name: Build x86_64 debug APK
+        run: |
+          set -o pipefail
+          echo "::notice title=APK::Building x86_64 debug"
+          ./scripts/build_all_apks.sh --x86_64 2>&1 | tee -a gradle-build.log
+          echo "::notice title=APK::Built x86_64 debug"
+
+      - name: Run unit tests
+        run: |
+          set -o pipefail
+          echo "::notice title=APK::Running unit tests"
+          ./gradlew --no-parallel test 2>&1 | tee -a gradle-build.log
+          echo "::notice title=APK::Unit tests passed"
+
+      - name: Collect APKs
+        run: |
+          mkdir -p dist
+          find output -maxdepth 1 -type f -name '*.apk' -exec cp -t dist {} +
+          count=$(find dist -maxdepth 1 -type f -name '*.apk' | wc -l)
+          if [ "$count" -ne 6 ]; then
+            echo "::error title=APK::Expected 6 APKs, found $count"
+            ls -lh dist
+            exit 1
+          fi
+          echo "::notice title=APK::Collected $count APKs"
+          ls -lh dist
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: aishub-all-apk-variants
+          path: dist/*.apk
+
+      - name: Upload Gradle log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aishub-gradle-log
+          path: gradle-build.log
+          if-no-files-found: ignore
+
+      - name: Surface build errors as annotations
+        if: failure()
+        run: |
+          log=gradle-build.log
+          if [ -f "$log" ]; then
+            grep -nE '(^e: |error:|^FAILURE:|What went wrong|Execution failed|Caused by:|AAPT2|duplicate file|Duplicate class|Unresolved reference|OutOfMemory|Killed|Exception while)' "$log" | tail -n 100 | while IFS= read -r line; do
+              printf '::error title=Gradle::%s\n' "$line"
+            done || true
+            n=$(grep -n 'What went wrong' "$log" | head -1 | cut -d: -f1 || true)
+            if [ -n "$n" ]; then
+              sed -n "${n},$((n+50))p" "$log" | while IFS= read -r line; do
+                printf '::error title=Failure::%s\n' "$line"
+              done
+            fi
+          fi
+          {
+            echo '### APK build failure diagnostics'
+            echo "- Gradle log exists: $([ -f "$log" ] && echo yes || echo no)"
+            echo '- The log is also attached as the aishub-gradle-log artifact.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Describe signing
+        id: signingnote
+        run: |
+          if [ "${{ steps.signing.outputs.existing }}" = "true" ] || [ "${{ steps.savesigning.outputs.saved }}" = "true" ]; then
+            echo "note=Signed with the repository's persistent release key." >> "$GITHUB_OUTPUT"
+          else
+            echo "note=WARNING: This build used a temporary signing key. Configure a persistent release key before distributing updates." >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish APKs to this repository
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.name }}
+          target_commitish: ${{ github.sha }}
+          name: Ai'sHub v${{ steps.version.outputs.name }}
+          body: |
+            ${{ steps.version.outputs.changelog }}
+
+            ${{ steps.signingnote.outputs.note }}
+          prerelease: ${{ steps.version.outputs.prerelease }}
+          make_latest: ${{ steps.version.outputs.make_latest }}
+          files: dist/*.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

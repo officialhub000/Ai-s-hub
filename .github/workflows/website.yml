@@ -1,0 +1,78 @@
+# Builds the Ai'sHub website (the website/ folder of this repository) and publishes it to this repository's
+# GitHub Pages: https://officialhub000.github.io/Ai-s-hub/
+#
+# Runs on every push to main that changes website/, or when you press "Run workflow" (Actions → Website → Run workflow).
+#
+# One-time setup in this repository: Settings → Pages → Build and deployment → Source: GitHub Actions.
+name: Website
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, arena/21c3c965-ai-s-hub]
+    paths:
+      - "website/**"
+      - ".github/workflows/website.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer run replaces a waiting one, but a running deploy is not cut off.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: website/pnpm-lock.yaml
+
+      - name: Install
+        working-directory: website
+        run: pnpm install --frozen-lockfile
+
+      # The site's base path (/Ai-s-hub/) and address (website/.env) match this repository's Pages.
+      - name: Build
+        working-directory: website
+        env:
+          SITE_BASE: /Ai-s-hub/
+          VITE_SITE_URL: https://officialhub000.github.io/Ai-s-hub
+        run: pnpm build
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          # turns Pages on (source: GitHub Actions) the first time, if the token is allowed to
+          enablement: true
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
