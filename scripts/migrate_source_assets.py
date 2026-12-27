@@ -116,6 +116,7 @@ def curl_request(url: str, *, output: Path, token: str | None = None,
     command = [
         "curl", "-q", "--fail", "--location", "--silent", "--show-error",
         "--connect-timeout", "30", "--output", str(output),
+        "--write-out", "%{http_code}",
         "--header", f"Accept: {accept}", "--header", "X-GitHub-Api-Version: 2022-11-28",
     ]
     # Do not automatically retry a POST: a retry could duplicate an upload.
@@ -133,8 +134,14 @@ def curl_request(url: str, *, output: Path, token: str | None = None,
     result = subprocess.run(command, capture_output=True)
     if result.returncode:
         # curl errors can include a URL, but never include the authorization
-        # header. Return a fixed message rather than dumping response bodies.
-        raise MigrationError(f"HTTP transfer failed for {url.split('?')[0]} (curl exit {result.returncode})")
+        # header or response body. Only the numeric HTTP status is safe to
+        # report; signed redirect URLs and response details stay out of logs.
+        status = result.stdout.decode("ascii", "replace").strip()
+        status_detail = f", HTTP status {status}" if status else ""
+        raise MigrationError(
+            f"HTTP transfer failed for {url.split('?')[0]} "
+            f"(curl exit {result.returncode}{status_detail})"
+        )
 
 
 def download_source_asset(asset: dict, directory: Path) -> Path:
