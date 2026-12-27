@@ -1,0 +1,1199 @@
+{
+  "format": "aishub-source-asset-migration-status",
+  "format_version": 1,
+  "generated_at": "2026-12-27T11:46:33.736203+00:00",
+  "source": "official-hub-000/Ai-s-Hub",
+  "destination": "officialhub000/Ai-s-hub",
+  "summary": {
+    "source_releases": 125,
+    "source_assets": 1649,
+    "verified_assets": 272,
+    "verified_bytes": 10385675936,
+    "pending_assets": 1370,
+    "pending_bytes": 2139339725615,
+    "conflicted_assets": 7,
+    "conflicted_bytes": 53148576,
+    "destination_releases": 126,
+    "destination_refs": {
+      "match": 124,
+      "missing": 2,
+      "conflict": 2,
+      "server_managed_not_attempted": 77,
+      "head_not_a_destination_ref": 1
+    }
+  },
+  "conflicts": [
+    {
+      "tag": "vscode-extension",
+      "name": "aishub-browser-extension-0.1.0.zip"
+    },
+    {
+      "tag": "vscode-extension",
+      "name": "aishub-vscode-extension-darwin-arm64-0.2.1.vsix"
+    },
+    {
+      "tag": "vscode-extension",
+      "name": "aishub-vscode-extension-darwin-x64-0.2.1.vsix"
+    },
+    {
+      "tag": "vscode-extension",
+      "name": "aishub-vscode-extension-linux-arm64-0.2.1.vsix"
+    },
+    {
+      "tag": "vscode-extension",
+      "name": "aishub-vscode-extension-linux-x64-0.2.1.vsix"
+    },
+    {
+      "tag": "vscode-extension",
+      "name": "aishub-vscode-extension-win32-x64-0.2.1.vsix"
+    },
+    {
+      "tag": "vscode-extension",
+      "name": "checksums-sha256.txt"
+    }
+  ],
+  "ref_conflicts": [
+    {
+      "ref": "refs/heads/main",
+      "destination_sha": "2234cdfc20383e2bcb22ae087d78551c1ae2f4d5",
+      "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c"
+    },
+    {
+      "ref": "refs/tags/vscode-extension",
+      "destination_sha": "2234cdfc20383e2bcb22ae087d78551c1ae2f4d5",
+      "sanitized_sha": "d56a5db7c8216fe3f55c4c62dfff1bee9a6d0c2a"
+    }
+  ],
+  "releases": [
+    {
+      "tag": "apk-uncensored-more",
+      "destination_release_id": 499390562,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-tool-guide",
+      "destination_release_id": 499390578,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-terminal-oom",
+      "destination_release_id": 499390596,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-settings-suite",
+      "destination_release_id": 499390608,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-selfheal",
+      "destination_release_id": 499390623,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-rea-shell",
+      "destination_release_id": 499390645,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-omniroute-fix",
+      "destination_release_id": 499390666,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-offline-watch",
+      "destination_release_id": 499390684,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-offline-selfheal",
+      "destination_release_id": 499390706,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-offline-retry",
+      "destination_release_id": 499390721,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-offline-port",
+      "destination_release_id": 499390742,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-offline-loading",
+      "destination_release_id": 499390763,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-offline-guard",
+      "destination_release_id": 499390775,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-offline-fix",
+      "destination_release_id": 499390793,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-limit-help",
+      "destination_release_id": 499390814,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-interrupt-quiet",
+      "destination_release_id": 499390828,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-fixes-round",
+      "destination_release_id": 499390849,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-fast-noanswer",
+      "destination_release_id": 499390864,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-compaction-patience",
+      "destination_release_id": 499390890,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-compact-wallclock",
+      "destination_release_id": 499390905,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-compact-progress",
+      "destination_release_id": 499390920,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-compact-loop",
+      "destination_release_id": 499390939,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-compact-instant",
+      "destination_release_id": 499390957,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-compact-fix",
+      "destination_release_id": 499390976,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-compact-fast",
+      "destination_release_id": 499390990,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-clean-models",
+      "destination_release_id": 499391010,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-chat-fixes",
+      "destination_release_id": 499391030,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-arena-provider",
+      "destination_release_id": 499391053,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-aihorde",
+      "destination_release_id": 499391074,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-agent-uncensored",
+      "destination_release_id": 499391087,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-uncensored-restart",
+      "destination_release_id": 499391101,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-uncensored-fix",
+      "destination_release_id": 499391120,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-uncensored",
+      "destination_release_id": 499391139,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-task8-video-audio",
+      "destination_release_id": 499391157,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-small-icons",
+      "destination_release_id": 499391176,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-offline-diag",
+      "destination_release_id": 499391198,
+      "source_assets": 4,
+      "verified": 4,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-not-responding",
+      "destination_release_id": 499391215,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-distros",
+      "destination_release_id": 499391241,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-chat-media",
+      "destination_release_id": 499391259,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-dolphin",
+      "destination_release_id": 499391273,
+      "source_assets": 11,
+      "verified": 0,
+      "pending": 11,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-abliterated",
+      "destination_release_id": 499391297,
+      "source_assets": 103,
+      "verified": 0,
+      "pending": 103,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-skills",
+      "destination_release_id": 499391308,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-sizes",
+      "destination_release_id": 499391327,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-offline",
+      "destination_release_id": 499391344,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-storbreak",
+      "destination_release_id": 499391355,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-smooth",
+      "destination_release_id": 499391371,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-searchbar",
+      "destination_release_id": 499391390,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-omniroute",
+      "destination_release_id": 499391406,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-noanswer",
+      "destination_release_id": 499391429,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-modelive",
+      "destination_release_id": 499391445,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-x11delete",
+      "destination_release_id": 499391464,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-sendretry",
+      "destination_release_id": 499391485,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-keyfirst",
+      "destination_release_id": 499391509,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-keepalive",
+      "destination_release_id": 499391529,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-kderescue",
+      "destination_release_id": 499391565,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-free10",
+      "destination_release_id": 499391577,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-clearcache",
+      "destination_release_id": 499391596,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-cinnamon2",
+      "destination_release_id": 499391616,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-cinnamon",
+      "destination_release_id": 499391641,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-animated3",
+      "destination_release_id": 499391659,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "crafts",
+      "destination_release_id": 499391673,
+      "source_assets": 122,
+      "verified": 61,
+      "pending": 61,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-restricted2",
+      "destination_release_id": 499391690,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-name",
+      "destination_release_id": 499391708,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-modding",
+      "destination_release_id": 499391720,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-freegames",
+      "destination_release_id": 499391736,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-freeagents",
+      "destination_release_id": 499391759,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-crafts",
+      "destination_release_id": 499391783,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "vscode-extension",
+      "destination_release_id": 499384070,
+      "source_assets": 7,
+      "verified": 0,
+      "pending": 0,
+      "conflict": 7,
+      "missing_release": 0
+    },
+    {
+      "tag": "termux-x11",
+      "destination_release_id": 499391808,
+      "source_assets": 4,
+      "verified": 4,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "termux-api",
+      "destination_release_id": 499391831,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "rootfs-v2",
+      "destination_release_id": 499391844,
+      "source_assets": 2,
+      "verified": 0,
+      "pending": 2,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "render-v1",
+      "destination_release_id": 499391866,
+      "source_assets": 1,
+      "verified": 1,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-x11fix",
+      "destination_release_id": 499391879,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-store2",
+      "destination_release_id": 499391895,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-setupfix",
+      "destination_release_id": 499391911,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-restricted",
+      "destination_release_id": 499391934,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-rebrand",
+      "destination_release_id": 499391955,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-nopill",
+      "destination_release_id": 499391973,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-morefree",
+      "destination_release_id": 499391996,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-limitfix",
+      "destination_release_id": 499392013,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-freeai",
+      "destination_release_id": 499392032,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-fastoffline",
+      "destination_release_id": 499392047,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-desktop",
+      "destination_release_id": 499392059,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-chatfix",
+      "destination_release_id": 499392076,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-autoswitch",
+      "destination_release_id": 499392093,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-animated2",
+      "destination_release_id": 499392104,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-animated",
+      "destination_release_id": 499392121,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-glm",
+      "destination_release_id": 499392143,
+      "source_assets": 28,
+      "verified": 0,
+      "pending": 28,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-falcon",
+      "destination_release_id": 499392158,
+      "source_assets": 5,
+      "verified": 0,
+      "pending": 5,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-exaone",
+      "destination_release_id": 499392179,
+      "source_assets": 2,
+      "verified": 0,
+      "pending": 2,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-ernie",
+      "destination_release_id": 499392191,
+      "source_assets": 17,
+      "verified": 0,
+      "pending": 17,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-robot3",
+      "destination_release_id": 499392207,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-robot2",
+      "destination_release_id": 499392222,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-robot",
+      "destination_release_id": 499392245,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-prebuddy",
+      "destination_release_id": 499392269,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-offline2",
+      "destination_release_id": 499392276,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-offline1",
+      "destination_release_id": 499392294,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-gemmy",
+      "destination_release_id": 499392303,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-smollm",
+      "destination_release_id": 499392315,
+      "source_assets": 16,
+      "verified": 0,
+      "pending": 16,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-qwen",
+      "destination_release_id": 499392335,
+      "source_assets": 333,
+      "verified": 1,
+      "pending": 332,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-phi",
+      "destination_release_id": 499392348,
+      "source_assets": 36,
+      "verified": 0,
+      "pending": 36,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-other",
+      "destination_release_id": 499392366,
+      "source_assets": 32,
+      "verified": 0,
+      "pending": 32,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-openai",
+      "destination_release_id": 499392384,
+      "source_assets": 13,
+      "verified": 0,
+      "pending": 13,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-nvidia",
+      "destination_release_id": 499392407,
+      "source_assets": 97,
+      "verified": 0,
+      "pending": 97,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-mistral",
+      "destination_release_id": 499392427,
+      "source_assets": 90,
+      "verified": 0,
+      "pending": 90,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-llama",
+      "destination_release_id": 499392443,
+      "source_assets": 22,
+      "verified": 0,
+      "pending": 22,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-liquid",
+      "destination_release_id": 499392466,
+      "source_assets": 160,
+      "verified": 0,
+      "pending": 160,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-granite",
+      "destination_release_id": 499392484,
+      "source_assets": 81,
+      "verified": 0,
+      "pending": 81,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-gemma",
+      "destination_release_id": 499392505,
+      "source_assets": 178,
+      "verified": 0,
+      "pending": 178,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models-deepseek",
+      "destination_release_id": 499392520,
+      "source_assets": 68,
+      "verified": 0,
+      "pending": 68,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "ai-models",
+      "destination_release_id": 499392536,
+      "source_assets": 17,
+      "verified": 1,
+      "pending": 16,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-tabs",
+      "destination_release_id": 499392558,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-prev",
+      "destination_release_id": 499392573,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-origami",
+      "destination_release_id": 499392591,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-new-face",
+      "destination_release_id": 499392613,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-mascot",
+      "destination_release_id": 499392626,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-layout2",
+      "destination_release_id": 499392648,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-layout-fix",
+      "destination_release_id": 499392668,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-ios",
+      "destination_release_id": 499392682,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-comic",
+      "destination_release_id": 499392697,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-chatgpt",
+      "destination_release_id": 499392713,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-ui-fix",
+      "destination_release_id": 499392724,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-intro-video",
+      "destination_release_id": 499392740,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-intro-ui",
+      "destination_release_id": 499392757,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    },
+    {
+      "tag": "apk-intro-sound",
+      "destination_release_id": 499392776,
+      "source_assets": 2,
+      "verified": 2,
+      "pending": 0,
+      "conflict": 0,
+      "missing_release": 0
+    }
+  ],
+  "notes": [
+    "Verified means destination asset name, size, and SHA-256 digest match the live source metadata.",
+    "Conflicted assets were not overwritten; pending assets were not downloaded or uploaded by this reconciliation.",
+    "Pull refs are server-managed and were not pushed. Existing destination branches were not overwritten."
+  ]
+}

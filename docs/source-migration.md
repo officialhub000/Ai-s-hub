@@ -4,9 +4,11 @@ The machine-readable inventories are:
 
 - [`source-migration-inventory.json`](source-migration-inventory.json) — source refs and release metadata.
 - [`source-history-sanitization.json`](source-history-sanitization.json) — original-to-sanitized ref mapping and audit summary.
+- [`source-asset-migration-status.json`](source-asset-migration-status.json) — live release/asset verification and ref reconciliation.
 
-Both were generated on 2026-12-26. The first contains asset IDs, names, sizes, and digest metadata, but no
-release-asset download URLs or asset bytes. The second contains commit/object IDs only, never credential values.
+The first two were generated on 2026-12-26. They contain asset IDs, names, sizes, commit/object IDs, and digest
+metadata, but no release-asset download URLs, asset bytes, or credential values. The status file is regenerated
+from live destination metadata during reconciliation.
 
 ## Inventory
 
@@ -54,13 +56,15 @@ pull-request commits are reachable from source `main`; the other two source bran
 parents. Local merge commit `873d2ccda181694d1a3405b04df49cb1e00bbc50` therefore makes every source commit
 reachable from the destination branch while retaining the destination tree byte-for-byte. The original and
 sanitized IDs for every ref are in `source-history-sanitization.json`. The sanitized history merge and initial
-migration tooling were successfully pushed to `arena/21c3c965-ai-s-hub`; destination `main` remains at
-`9e7087b67f1657b0a7495def6dd84d402b8b8b31`.
+migration tooling were pushed to `arena/21c3c965-ai-s-hub` and included in `main` through PR #1 merge
+`2234cdfc20383e2bcb22ae087d78551c1ae2f4d5`.
 
-This is not a claim that GitHub ref names were copied. GitHub pull refs are server-managed, and source branch/tag
-ref pushes require separate owner authorization. No source branch, tag, or pull ref was pushed by the history
-merge. The source repository itself still contains its original keystores because the connected integration cannot
-write to that repository.
+The history merge did not copy GitHub ref names. GitHub pull refs are server-managed and were not pushed.
+Destination `main` was preserved. Subsequent release creation created 124 missing source-named tags at their mapped
+sanitized commits; `vscode-extension` was not re-based because its destination tag/release already exists with
+different content. The two source arena branch names were not created, and no source branch was overwritten. The
+source repository itself still contains its original keystores because the connected integration cannot write to
+that repository.
 
 To reproduce the rewrite without touching the checkout or pushing:
 
@@ -75,8 +79,12 @@ The script requires explicit, different source and target repositories and runs 
 
 ## Release assets
 
-No source release-asset bytes have been migrated yet. The inventory's 1,649 assets remain pending; a partial
-release must not be treated as a complete migration.
+Migration is partial. As of 2026-12-27T11:46:33Z, **272 of 1,649 assets are verified**, **1,370 are pending**, and
+**7 are conflicted**. Verified assets total 10,385,675,936 bytes; pending assets total 2,139,339,725,615 bytes.
+All 146 non-conflicting assets no larger than 25 MB are verified. The remaining pending set contains 323 medium
+assets and 1,047 large assets. The seven `vscode-extension` assets have same-named destination content with
+different sizes/digests and were not overwritten. See [`source-asset-migration-status.json`](source-asset-migration-status.json)
+for the per-release reconciliation. A partial release must not be treated as a complete migration.
 
 `scripts/migrate_source_assets.py` provides a resumable, network-enabled transfer path for CI or another
 machine with sufficient storage. It processes smallest assets first, keeps one temporary download at a time,
@@ -126,19 +134,27 @@ These are newly built destination APKs, not migrations of the source repository'
 does not establish on-device installation, update compatibility, or certificate compatibility with an existing
 installation.
 
+A later safeguarded build, run `52093893061` at commit `060f15220338c498013164bbcd940b150fb22f69`, also passed all
+six variants and unit tests. It uploaded `aishub-all-apk-variants` (artifact `17971885066`, about 251 MB) and
+`aishub-gradle-log` (artifact `17971207450`). The publication safeguard found that all six existing
+`v2.0.5-beta.12` assets had different same-named content, so publication was skipped and release `498314852`
+remained unchanged. The new artifacts were not published under a new tag; they use a temporary signing key.
+
 ## Signing, Pages, submodules, and pack ownership
 
 The APK workflow used a temporary release key because the connected GitHub integration cannot manage Actions
 secrets. No keystore or password is committed. Persistent signing requires the repository owner to configure the
-signing secrets and rerun the build. Companion jobs intentionally do not generate independent keys: separate keys
-would break shared-signature compatibility. The original source key was not copied into the destination history;
-the owner must supply it securely if updates to existing source-signed installations are required.
+signing secrets and rerun the build. The APK publication workflow now compares local and existing asset sizes and
+SHA-256 digests, blocks different same-named content, and sets `overwrite_files: false`. Companion jobs intentionally
+do not generate independent keys: separate keys would break shared-signature compatibility. The original source key
+was not copied into the destination history; the owner must supply it securely if updates to existing source-signed
+installations are required.
 
 The website run still fails at `Configure Pages` with HTTP 403. The repository owner must enable **Settings →
 Pages → Build and deployment → Source: GitHub Actions** (or grant the integration Pages permission) before the
 deploy job can succeed. No Pages setting was changed by this migration.
 
-The pirate pack owner in `translations/.github/pack-owners.json` is changed to `officialhub000` on this branch,
-and the translation index check passes. Publication/effectiveness outside this branch is not verified until the
-change is merged or the separate language repository is updated. The references to `aishub_languages` in
-`translations/README.md` were not blanket-rewritten.
+The pirate pack owner in `translations/.github/pack-owners.json` is assigned to `officialhub000` on `main` after
+PR #1 and on this branch. The translation index check and local `author_update.py` check pass (`author=true`,
+`ok=true`). Publication/effectiveness in a separate language repository is not verified; no external repository was
+changed. The references to `aishub_languages` in `translations/README.md` were not blanket-rewritten.
