@@ -218,7 +218,15 @@ jobs:
             echo "note=WARNING: This build used a temporary signing key. Configure a persistent release key before distributing updates." >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Check APK publication safety
+        id: publication
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APK_TAG: v${{ steps.version.outputs.name }}
+        run: python3 scripts/verify_apk_publication.py plan --dist dist --tag "$APK_TAG"
+
       - name: Publish APKs to this repository
+        if: steps.publication.outputs.action == 'publish'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.name }}
@@ -230,6 +238,32 @@ jobs:
             ${{ steps.signingnote.outputs.note }}
           prerelease: ${{ steps.version.outputs.prerelease }}
           make_latest: ${{ steps.version.outputs.make_latest }}
+          overwrite_files: false
           files: dist/*.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify published APKs
+        if: steps.publication.outputs.action == 'publish' || steps.publication.outputs.action == 'skip_existing'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APK_TAG: v${{ steps.version.outputs.name }}
+        run: python3 scripts/verify_apk_publication.py verify --dist dist --tag "$APK_TAG"
+
+      - name: Report APK publication status
+        if: always()
+        env:
+          PUBLICATION_ACTION: ${{ steps.publication.outputs.action }}
+        run: |
+          case "$PUBLICATION_ACTION" in
+            blocked)
+              echo "::warning title=APK publication::Different existing assets were preserved. Review the uploaded artifacts before choosing a new release tag."
+              echo "APK artifacts were built, but publication was blocked to protect existing release content." >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            skip_existing)
+              echo "Existing APKs already matched; no release update was needed." >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            publish)
+              echo "Published and verified the APK assets." >> "$GITHUB_STEP_SUMMARY"
+              ;;
+          esac
