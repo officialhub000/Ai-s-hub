@@ -79,12 +79,12 @@ The script requires explicit, different source and target repositories and runs 
 
 ## Release assets
 
-Migration is partial. As of 2026-12-27T11:46:33Z, **272 of 1,649 assets are verified**, **1,370 are pending**, and
-**7 are conflicted**. Verified assets total 10,385,675,936 bytes; pending assets total 2,139,339,725,615 bytes.
-All 146 non-conflicting assets no larger than 25 MB are verified. The remaining pending set contains 323 medium
-assets and 1,047 large assets. The seven `vscode-extension` assets have same-named destination content with
-different sizes/digests and were not overwritten. See [`source-asset-migration-status.json`](source-asset-migration-status.json)
-for the per-release reconciliation. A partial release must not be treated as a complete migration.
+All non-conflicting assets are migrated. As of 2026-12-29T11:55:17.227132Z, **1641 of 1649 assets are verified** and
+**0 are pending**; the remaining **8 are conflicted**. Verified assets total 2,149,724,856,448 bytes.
+All 449 medium and 1047 large assets are verified, together with 145 of the 153 assets no larger than 25 MB.
+The eight conflicted assets—the seven `vscode-extension` assets and `ai-models`' `models.json`—have same-named
+destination content with different sizes/digests and were not overwritten. See [`source-asset-migration-status.json`](source-asset-migration-status.json)
+for the per-release reconciliation. The migration is complete except for those preserved conflicts; conflicted assets must not be treated as verified migrations.
 
 `scripts/migrate_source_assets.py` provides a resumable, network-enabled transfer path for CI or another
 machine with sufficient storage. It processes smallest assets first, keeps one temporary download at a time,
