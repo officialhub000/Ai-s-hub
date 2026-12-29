@@ -92,6 +92,7 @@ func (p storedProvider) view() ProviderView {
 // every other /api path).
 type Manager struct {
 	home      string
+	workspace string // default workspace of the agent tools (with the chat's own workspace)
 	client    *http.Client // model fetching and testing: bounded waits
 	gateway   *http.Client // chat proxying: streaming, no total deadline
 	mu        sync.RWMutex
@@ -99,11 +100,12 @@ type Manager struct {
 }
 
 // NewManager loads the registered providers from ~/.aishub/byom/providers.json.
-func NewManager(home string) *Manager {
+func NewManager(home, workspace string) *Manager {
 	m := &Manager{
-		home:    home,
-		client:  &http.Client{Timeout: 60 * time.Second},
-		gateway: &http.Client{},
+		home:      home,
+		workspace: workspace,
+		client:    &http.Client{Timeout: 60 * time.Second},
+		gateway:   &http.Client{},
 	}
 	m.load()
 	return m
@@ -446,6 +448,8 @@ func (m *Manager) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		m.testModels(w, r)
 	case rest == "doctor" && r.Method == http.MethodGet:
 		m.doctor(w, r)
+	case rest == "agent" && r.Method == http.MethodPost:
+		m.runAgent(w, r)
 	case rest == "gateway/v1/models" && r.Method == http.MethodGet:
 		m.gatewayModels(w, r)
 	case rest == "gateway/v1/chat/completions" && r.Method == http.MethodPost:
