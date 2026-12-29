@@ -525,7 +525,7 @@ func (m *Manager) runTool(ctx context.Context, name string, args map[string]inte
 			return failResult(err.Error())
 		}
 		defer f.Close()
-		data, err := io.ReadAll(io.LimitReader(f, 256<<1024))
+		data, err := io.ReadAll(io.LimitReader(f, 256<<10))
 		if err != nil {
 			return failResult(err.Error())
 		}
