@@ -1,0 +1,72 @@
+name: Seed persistent signing key
+
+# Builds must keep one signing key forever, or Android refuses updates over
+# an existing install ("package conflicts with an existing package"). The
+# key lives in the Actions cache below: seeded from the default branch, so
+# every branch's build can restore it, and the weekly schedule only touches
+# it so the cache entry is not evicted. A repo secret
+# (RELEASE_KEYSTORE_BASE64 + passwords, set by the owner) still takes
+# priority in the APK workflow when present.
+# Keep the alias/password file format in sync with scripts/prepare_release_signing.sh.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Restore signing key from cache
+        id: signingcache
+        uses: actions/cache@v4
+        with:
+          path: |
+            app/release.jks
+            app/release-signing.env
+          key: aishub-release-signing-v1
+
+      - name: Generate the persistent key if the cache missed
+        if: steps.signingcache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p app
+          alias="aishub"
+          store_password="$(openssl rand -hex 24)"
+          key_password="$(openssl rand -hex 24)"
+          keytool -genkeypair \
+            -keystore app/release.jks -storetype JKS \
+            -storepass "$store_password" -keypass "$key_password" \
+            -alias "$alias" -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Ai'sHub Owner, OU=Personal Build" >/dev/null 2>&1
+          {
+            printf 'RELEASE_KEYSTORE_PASSWORD=%s\n' "$store_password"
+            printf 'RELEASE_KEY_PASSWORD=%s\n' "$key_password"
+            printf 'RELEASE_KEY_ALIAS=%s\n' "$alias"
+          } > app/release-signing.env
+          echo "Generated a new persistent signing key (saved to the Actions cache at job end)."
+
+      - name: Show the persistent key fingerprint
+        run: |
+          set -euo pipefail
+          set -a; . app/release-signing.env; set +a
+          fp="$(keytool -list -v -keystore app/release.jks -storepass "$RELEASE_KEYSTORE_PASSWORD" -alias "${RELEASE_KEY_ALIAS:-aishub}" 2>/dev/null | awk -F': ' '/SHA256:/{print $2; exit}' | tr -d ' :' | tr '[:lower:]' '[:upper:]')"
+          if [ "${{ steps.signingcache.outputs.cache-hit }}" = "true" ]; then
+            echo "Persistent signing key restored from cache. Certificate SHA-256: $fp"
+          else
+            echo "New persistent signing key generated. Certificate SHA-256: $fp"
+          fi
