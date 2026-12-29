@@ -160,6 +160,9 @@ class OpenCodeChatBackend(
     /** The last install / update of OpenCode started from the app. */
     val cliJob: StateFlow<OpenCodeCliJob?> = _cliJob.asStateFlow()
 
+    /** The one automatic install attempt per app run (see [maybeAutoInstall]). */
+    @Volatile private var autoInstallTried = false
+
     private val _connectedProviders = MutableStateFlow<List<String>>(emptyList())
     /** Providers the user connected a key/account to (sign-in integrations and keyed custom gateways): when the app has to pick another model on its own, theirs come first — the key is what the user connected it for. */
     private val connectedIds = MutableStateFlow<Set<String>>(emptySet())
