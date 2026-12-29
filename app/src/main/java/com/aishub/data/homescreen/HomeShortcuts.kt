@@ -78,6 +78,22 @@ object HomeShortcuts {
         return withContext(Dispatchers.Main) { pin(context, info) }
     }
 
+    /**
+     * The "Free Ai" shortcut: opens Settings → Antigravity → Free Ai models (the BYOM provider page), the
+     * Android equivalent of a desktop shortcut that launches the IDE with the custom provider unlocked.
+     * One fixed id, so re-registering updates the existing icon instead of piling up copies.
+     */
+    fun pinByom(context: Context, name: String): Boolean =
+        pin(
+            context,
+            ShortcutInfoCompat.Builder(context, "byom:settings")
+                .setShortLabel(name.ifBlank { "Free Ai" }.take(24))
+                .setLongLabel(name.ifBlank { "Free Ai" }.take(40))
+                .setIcon(HomeIcons.glyphIcon(context, 0xFF3B82F6.toInt(), com.aishub.R.drawable.ic_home_apps))
+                .setIntent(HomeLinks.intent(context, HomeLinks.Target.Settings("AGY_BYOM")))
+                .build()
+        )
+
     fun pinWeb(context: Context, title: String, url: String): Boolean =
         pin(
             context,

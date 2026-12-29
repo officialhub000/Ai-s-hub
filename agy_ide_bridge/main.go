@@ -22,6 +22,7 @@ import (
 	_ "gemini-server/pkg/androiddns"
 	// Let's Encrypt roots for Android 7.0 (its system store has none); see pkg/androidcerts
 	_ "gemini-server/pkg/androidcerts"
+	"gemini-server/pkg/byom"
 	"gemini-server/pkg/checkpoint"
 	"gemini-server/pkg/claude"
 	"gemini-server/pkg/codex"
@@ -419,6 +420,11 @@ func main() {
 
 	// Agent memory: memory files and chat history the agents read (~/.aishub/memory), shared by every agent
 	mux.Handle("/api/memory/", memory.NewManager(cfg.HomeDir))
+
+	// BYOM (bring your own model): OpenAI-compatible providers registered in Ai'sHub, re-served through a
+	// local gateway (/api/byom/gateway/v1) whose models join the Antigravity chats' model picker; the API
+	// keys stay in ~/.aishub/byom (0600) and are never returned by any endpoint
+	mux.Handle("/api/byom/", byom.NewManager(cfg.HomeDir))
 
 	// Custom AiShub plugins on disk: list, install (ZIP or GitHub repository), update, remove, export
 	pluginMgr := plugins.NewManager(cfg.HomeDir)

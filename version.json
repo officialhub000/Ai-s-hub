@@ -20,9 +20,11 @@
   ],
   "is_critical": false,
   "beta": {
-    "version_code": 152,
-    "version_name": "2.0.5-beta.15",
+    "version_code": 153,
+    "version_name": "2.0.5-beta.16",
     "changelog": [
+      "New: Settings → Antigravity → Free Ai models — register any OpenAI-compatible provider (paste its API key once, fetch its chat models, test them, doctor check); its models join the Antigravity chats' model picker through a built-in local gateway, the key stays only on this device, and a home-screen shortcut named after the provider opens the page",
+      "New beta build packaged as 2.0.5-beta.16.",
       "New beta build packaged as 2.0.5-beta.15.",
       "Fixed \"App not installed as package conflicts with an existing package\" when updating: every build used to sign with a fresh temporary key. Builds now share one persistent signing key, so updates install normally (one reinstall from beta.13/beta.14 is still needed, as those keys were discarded)",
       "Fixed Offline AI not starting: installing llama.cpp no longer fails when another package install holds apt's lock — package installs now run one at a time and retry while the lock is busy",

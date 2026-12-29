@@ -26,6 +26,10 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import com.aishub.data.remote.AgyBridgeService
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.encodeToString
 import android.util.Log
@@ -176,7 +180,12 @@ class AgyChatBackend(
         val filtered = if (enabledSet.isNullOrEmpty()) {
             all
         } else {
-            all.filter { it.id in enabledSet || it.key in enabledSet }
+            // BYOM provider models are always enabled: they were registered on purpose and the enabled set
+            // predates them, so filtering by it would hide them (and yank the selection away mid-chat)
+            all.filter {
+                it.id in enabledSet || it.key in enabledSet ||
+                    it.id.startsWith(com.aishub.data.agent.byom.BYOM_MODEL_PREFIX)
+            }
         }
         _enabledModels.value = if (filtered.isNotEmpty()) filtered else all
 
@@ -572,6 +581,10 @@ class AgyChatBackend(
     private var lastPrewarmedProjectPath: String? = null
 
     private var streamingJob: Job? = null
+
+    /** The in-flight BYOM gateway call, cancelled by [stopStreaming] (its body is read on an IO thread). */
+    @Volatile
+    private var byomCall: okhttp3.Call? = null
     private var persistentStreamJob: Job? = null
     @Volatile private var activeStreamConversationId: String? = null
     @Volatile private var currentTurnStartStep: Int = 0
@@ -2191,6 +2204,16 @@ class AgyChatBackend(
         }
 
         val hubUrl = AuthPreferences.currentHubUrl
+        // BYOM provider model: the hub only knows Google's models, and resolveModelEnum must never silently
+        // swap this for the default one — the chat streams through the bridge's BYOM gateway instead (the
+        // provider's key never leaves the bridge). Queued messages take the same path when their turn comes.
+        if (_selectedModelId.value.startsWith(com.aishub.data.agent.byom.BYOM_MODEL_PREFIX)) {
+            executeByomStream(conv, currentHistory, assistantMsgId, queued, clientTag, mediaItems, promptText) { err ->
+                failQueued(err)
+            }
+            return
+        }
+
         val userPrompt = promptText ?: currentHistory.lastOrNull { it.role == MessageRole.USER }?.content ?: ""
         val deliveryStrategy = if (queued) exa.language_server_pb.MessageDeliveryStrategy.MESSAGE_DELIVERY_STRATEGY_WHEN_IDLE
             else exa.language_server_pb.MessageDeliveryStrategy.MESSAGE_DELIVERY_STRATEGY_NEXT_INVOCATION
@@ -2400,6 +2423,198 @@ class AgyChatBackend(
         }
     }
 
+    /**
+     * Streams one BYOM chat (a `byom:<provider>/<model>` pick) through the bridge gateway's
+     * /chat/completions. The gateway resolves the provider and adds its stored key, so nothing secret
+     * travels from the phone, and the reply lands in the same streaming assistant message the hub flow
+     * would have filled. BYOM models answer as chat models — there are no agent steps or tool calls here;
+     * the full agent tools stay with the hub models and the other agents.
+     */
+    private suspend fun executeByomStream(
+        conv: Conversation,
+        currentHistory: List<ChatMessage>,
+        assistantMsgId: String,
+        queued: Boolean,
+        clientTag: String?,
+        mediaItems: List<com.aishub.data.remote.AgyHubClient.AgyMediaItem>,
+        promptText: String?,
+        failQueued: suspend (String) -> Unit
+    ) {
+        val msgId = assistantMsgId.ifBlank { UUID.randomUUID().toString() }
+        val model = _selectedModelId.value.removePrefix(com.aishub.data.agent.byom.BYOM_MODEL_PREFIX)
+        val userPrompt = promptText ?: currentHistory.lastOrNull { it.role == MessageRole.USER }?.content ?: ""
+
+        // history as OpenAI messages; the streaming placeholder and empty turns are left out
+        val messages = org.json.JSONArray()
+        var lastUserIndex = -1
+        for (m in currentHistory) {
+            val role = when (m.role) {
+                MessageRole.USER -> "user"
+                MessageRole.ASSISTANT -> "assistant"
+                MessageRole.SYSTEM -> "system"
+                else -> null
+            } ?: continue
+            if (m.role != MessageRole.USER && m.content.isBlank()) continue
+            if (m.role == MessageRole.USER) lastUserIndex = messages.length()
+            messages.put(org.json.JSONObject().apply {
+                put("role", role)
+                put("content", m.content)
+            })
+        }
+        if (userPrompt.isNotBlank()) {
+            val lastIsPrompt = lastUserIndex >= 0 &&
+                messages.optJSONObject(lastUserIndex)?.optString("content") == userPrompt
+            if (!lastIsPrompt) {
+                messages.put(org.json.JSONObject().apply {
+                    put("role", "user")
+                    put("content", userPrompt)
+                })
+                lastUserIndex = messages.length() - 1
+            }
+        }
+        // attached images ride along on the last user message, as the provider's chat endpoint expects
+        val images = mediaItems.filter { it.mimeType.startsWith("image/") && it.base64.isNotBlank() }
+        if (images.isNotEmpty() && lastUserIndex >= 0) {
+            val parts = org.json.JSONArray()
+            parts.put(org.json.JSONObject().apply {
+                put("type", "text")
+                put("text", messages.optJSONObject(lastUserIndex)?.optString("content").orEmpty())
+            })
+            for (img in images) {
+                parts.put(org.json.JSONObject().apply {
+                    put("type", "image_url")
+                    put("image_url", org.json.JSONObject().apply {
+                        put("url", "data:${img.mimeType};base64,${img.base64}")
+                    })
+                })
+            }
+            messages.optJSONObject(lastUserIndex)?.put("content", parts)
+        }
+
+        val content = StringBuilder()
+        val thought = StringBuilder()
+        var failure: String? = null
+        try {
+            withContext(Dispatchers.IO) {
+                val requestBody = org.json.JSONObject().apply {
+                    put("model", model)
+                    put("stream", true)
+                    put("messages", messages)
+                }.toString()
+                val call = AgyBridgeService.instance.client.newCall(
+                    Request.Builder()
+                        .url(com.aishub.data.agent.byom.ByomBridgeClient.gatewayBaseUrl() + "/chat/completions")
+                        .post(requestBody.toRequestBody("application/json".toMediaType()))
+                        .build()
+                )
+                byomCall = call
+                try {
+                    suspend fun flush() {
+                        val snapshot = synchronized(content) { content.toString() }
+                        val thoughtSnapshot = synchronized(thought) { thought.toString() }
+                        withContext(Dispatchers.Main) {
+                            updateAssistantMessage(
+                                msgId = msgId,
+                                content = snapshot,
+                                thought = thoughtSnapshot.ifBlank { null },
+                                isStreaming = true
+                            )
+                        }
+                    }
+                    fun ingestDelta(delta: org.json.JSONObject) {
+                        delta.optString("content").takeIf { it.isNotEmpty() }?.let { text ->
+                            synchronized(content) { content.append(text) }
+                        }
+                        val reasoning = delta.optString("reasoning_content")
+                            .ifBlank { delta.optString("reasoning") }
+                        if (reasoning.isNotEmpty()) synchronized(thought) { thought.append(reasoning) }
+                    }
+                    call.execute().use { resp ->
+                        if (!resp.isSuccessful) {
+                            val respBody = resp.body?.string().orEmpty()
+                            val errObj = runCatching { org.json.JSONObject(respBody) }.getOrNull()
+                            val errMsg = errObj?.optJSONObject("error")?.optString("message")
+                                ?.takeIf { it.isNotBlank() }
+                                ?: errObj?.optString("error")?.takeIf { it.isNotBlank() }
+                                ?: if (respBody.isBlank()) "HTTP ${resp.code}"
+                                else "HTTP ${resp.code}: ${respBody.lines().firstOrNull().orEmpty().take(300)}"
+                            failure = errMsg
+                        } else if (resp.header("Content-Type")?.contains("text/event-stream") == true) {
+                            val source = resp.body?.source()
+                            var lastFlush = 0L
+                            while (source != null && isActive) {
+                                val line = source.readUtf8Line() ?: break
+                                if (!line.startsWith("data:")) continue
+                                val data = line.substring(5).trim()
+                                if (data == "[DONE]") break
+                                val obj = runCatching { org.json.JSONObject(data) }.getOrNull() ?: continue
+                                obj.optJSONArray("choices")?.optJSONObject(0)
+                                    ?.optJSONObject("delta")?.let { ingestDelta(it) }
+                                val now = System.currentTimeMillis()
+                                if (now - lastFlush > 60) {
+                                    flush()
+                                    lastFlush = now
+                                }
+                            }
+                            flush()
+                        } else {
+                            // a provider that ignored stream=true and answered in one JSON body
+                            val respBody = resp.body?.string().orEmpty()
+                            val obj = runCatching { org.json.JSONObject(respBody) }.getOrNull()
+                            val message = obj?.optJSONArray("choices")?.optJSONObject(0)?.optJSONObject("message")
+                            if (message != null) {
+                                ingestDelta(message)
+                            } else if (respBody.isNotBlank()) {
+                                synchronized(content) { content.append(respBody) }
+                            }
+                            flush()
+                        }
+                    }
+                } catch (e: Exception) {
+                    if (byomCall?.isCanceled() != true) failure = e.message ?: "The BYOM provider could not be reached"
+                } finally {
+                    byomCall = null
+                }
+            }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        }
+        withContext(Dispatchers.Main) {
+            clearOptimisticSend()
+            isPromptInFlight = false
+            _isStreaming.value = false
+            hasStartedRunning = false
+            hasSeenTurnActivity = false
+            trajectoryEngine.cancelRunning()
+            if (!queued) currentAssistantMsgId = null
+            val err = failure
+            if (queued && err != null) {
+                failQueued(err)
+            } else {
+                if (queued) {
+                    localQueued[conv.id]?.let { synchronized(it) { it.remove(clientTag) } }
+                    refreshQueuedMessages(conv.id)
+                }
+                val finalContent = when {
+                    err != null && content.isBlank() -> formatStructuredErrorMessage(
+                        title = L.agents.byom.byomFailed,
+                        userMessage = err,
+                        shortError = err
+                    )
+                    err != null -> content.toString() + "\n\n⚠️ " + err
+                    else -> content.toString()
+                }
+                updateAssistantMessage(
+                    msgId = msgId,
+                    content = finalContent,
+                    thought = thought.toString().ifBlank { null },
+                    isStreaming = false,
+                    forceImmediate = true
+                )
+            }
+        }
+    }
+
     private fun formatStructuredErrorMessage(
         title: String,
         userMessage: String,
@@ -2493,6 +2708,8 @@ class AgyChatBackend(
     override fun stopStreaming() {
         val conv = _currentConversation.value
         streamingJob?.cancel()
+        byomCall?.cancel()
+        byomCall = null
         isPromptInFlight = false
         _isStreaming.value = false
         hasStartedRunning = false
@@ -2554,12 +2771,17 @@ class AgyChatBackend(
 
                 if (modelsRes.isSuccess) {
                     val models = modelsRes.getOrThrow()
-                    if (models.isNotEmpty()) {
+                    // BYOM provider models (registered in Settings) ride along in the same picker; the hub
+                    // registry itself stays Google-only, BYOM chats stream through the bridge gateway
+                    val byomModels = runCatching { com.aishub.data.agent.byom.ByomProviders.refresh() }
+                        .getOrDefault(emptyList())
+                    val merged = models + byomModels.filter { b -> models.none { it.id == b.id || it.key == b.key } }
+                    if (merged.isNotEmpty()) {
                         com.aishub.data.remote.AgyHubClient.updateModelRegistry(models)
-                        _availableModels.value = models
+                        _availableModels.value = merged
                         val currentSelected = _selectedModelId.value
                         val existingValidModel = if (currentSelected.isNotBlank()) {
-                            models.find { it.id == currentSelected || it.key == currentSelected }
+                            merged.find { it.id == currentSelected || it.key == currentSelected }
                         } else null
 
                         if (existingValidModel != null) {
@@ -2573,7 +2795,7 @@ class AgyChatBackend(
                             val savedKey = authPrefs.preferredModelKey.firstOrNull()
                             val savedName = authPrefs.preferredModelName.firstOrNull()
 
-                            val matched = models.find {
+                            val matched = merged.find {
                                 (!savedKey.isNullOrBlank() && (it.key.equals(savedKey, ignoreCase = true) || it.id == savedKey)) ||
                                 (!savedName.isNullOrBlank() && it.displayName.equals(savedName, ignoreCase = true)) ||
                                 (!savedId.isNullOrBlank() && (it.id == savedId || it.key == savedId))
@@ -2583,7 +2805,7 @@ class AgyChatBackend(
                                 _selectedModelId.value = matched.id
                                 authPrefs.savePreferredModel(modelId = matched.id, modelKey = matched.key, displayName = matched.displayName)
                             } else {
-                                val preferred = models.find { it.key.contains("3.8") || it.key.contains("flash") } ?: models.first()
+                                val preferred = models.find { it.key.contains("3.8") || it.key.contains("flash") } ?: merged.first()
                                 _selectedModelId.value = preferred.id
                             }
                         }

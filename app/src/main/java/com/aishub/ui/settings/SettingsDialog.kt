@@ -130,6 +130,7 @@ enum class SettingsSection(private val titleText: () -> String, private val subt
     AGY_CLI({ L.common.accountCli }, { L.settings.dialog.googleSignInAgyVersionAnd }),
     AGY_CLOUD({ L.settings.dialog.cloudAgents }, { L.settings.dialog.antigravityChatsOnAGoogleCloud }),
     AGY_VOICE({ L.settings.dialog.voiceCalls }, { L.settings.dialog.theVoiceCallTileAndShortcut }),
+    AGY_BYOM({ L.agents.byom.title }, { L.agents.byom.subtitle }),
     CLAUDE({ L.common.claudeCode }, { L.settings.dialog.accountModelsPermissionsMcpPluginsMemory }),
     /** One Claude Code page (which one: the dialog's claudePage); not a page of its own for Jarvis. */
     CLAUDE_PAGE({ L.common.claudeCode }, { L.settings.dialog.accountModelsPermissionsMcpPluginsMemory }),
@@ -195,7 +196,7 @@ enum class SettingsSection(private val titleText: () -> String, private val subt
 
     /** Where Back goes from this section. */
     val parent: SettingsSection get() = when (this) {
-        AGY_CLI, AGY_CLOUD, AGY_VOICE, MCP, SKILLS_PLUGINS, COMMANDS -> ANTIGRAVITY
+        AGY_CLI, AGY_CLOUD, AGY_VOICE, AGY_BYOM, MCP, SKILLS_PLUGINS, COMMANDS -> ANTIGRAVITY
         CLAUDE_PAGE -> CLAUDE
         OPENCODE_PAGE -> OPENCODE
         CODEX_PAGE -> CODEX
@@ -807,6 +808,11 @@ fun SettingsDialog(
                     ) {
                         com.aishub.ui.voice.AgyVoiceCallSettingsCard()
                     }
+                    SettingsSection.AGY_BYOM -> Column(
+                        Modifier.fillMaxSize().bouncyVerticalScroll(rememberScrollState()).padding(16.dp)
+                    ) {
+                        com.aishub.ui.agents.ByomSettingsCard()
+                    }
                     SettingsSection.HOME_SCREEN -> Column(
                         Modifier.fillMaxSize().bouncyVerticalScroll(rememberScrollState()).padding(16.dp)
                     ) {
@@ -1262,6 +1268,10 @@ private fun AntigravitySettingsMenu(
     }
     val cloudOn by com.aishub.data.agent.agy.AgyCloud.enabled.collectAsState()
     val voiceBubbleOn by com.aishub.data.voice.AgyVoicePreferences.bubble.collectAsState()
+    // BYOM providers registered on the bridge (Settings → Antigravity → Free Ai models)
+    val byomProviders by com.aishub.data.agent.byom.ByomProviders.registered.collectAsState()
+    LaunchedEffect(Unit) { com.aishub.data.agent.byom.ByomProviders.refresh() }
+    val byomCount = byomProviders.sumOf { it.models.size }
     SettingsRowList(
         cardBg = cardBg,
         groups = listOf(
@@ -1270,7 +1280,9 @@ private fun AntigravitySettingsMenu(
                 SettingsRowItem(Icons.Outlined.Cloud, GeminiBlue, SettingsSection.AGY_CLOUD.title,
                     if (cloudOn) L.common.on else L.common.off, if (cloudOn) QuotaGreen else null) { onNavigate(SettingsSection.AGY_CLOUD) },
                 SettingsRowItem(Icons.Outlined.HeadsetMic, GeminiBlue, SettingsSection.AGY_VOICE.title,
-                    if (voiceBubbleOn) L.settings.dialog.floatingOn else null, if (voiceBubbleOn) QuotaGreen else null) { onNavigate(SettingsSection.AGY_VOICE) }
+                    if (voiceBubbleOn) L.settings.dialog.floatingOn else null, if (voiceBubbleOn) QuotaGreen else null) { onNavigate(SettingsSection.AGY_VOICE) },
+                SettingsRowItem(Icons.Outlined.Api, GeminiBlue, SettingsSection.AGY_BYOM.title,
+                    if (byomCount > 0) L.agents.byom.registeredCount(byomCount) else null, if (byomCount > 0) QuotaGreen else null) { onNavigate(SettingsSection.AGY_BYOM) }
             ),
             listOf(
                 SettingsRowItem(Icons.Outlined.Hub, GeminiBlue, SettingsSection.MCP.title, mcpValue, mcpColor) { onNavigate(SettingsSection.MCP) },
