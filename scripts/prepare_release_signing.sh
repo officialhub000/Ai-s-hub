@@ -12,6 +12,15 @@ if [[ -n "${RELEASE_KEYSTORE_BASE64:-}" ]]; then
     printf '%s' "$RELEASE_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE"
 fi
 
+SIGNING_ENV="$ROOT_DIR/app/release-signing.env"
+
+# A keystore restored from the CI cache (.github/workflows/signing-key-seed.yml) travels with its passwords
+# in release-signing.env (gitignored, cache-only): load them when no secret supplied passwords.
+if [[ -z "${RELEASE_KEYSTORE_BASE64:-}" && -f "$KEYSTORE" && -f "$SIGNING_ENV" && -z "${RELEASE_KEYSTORE_PASSWORD:-}" ]]; then
+    set -a; . "$SIGNING_ENV"; set +a
+    ALIAS="${RELEASE_KEY_ALIAS:-$ALIAS}"
+fi
+
 if [[ ! -f "$KEYSTORE" && "${GENERATE_RELEASE_KEY:-false}" == "true" ]]; then
     if [[ -z "${GITHUB_ENV:-}" ]]; then
         echo "GENERATE_RELEASE_KEY=true requires GITHUB_ENV so the generated passwords can be passed to later steps."
@@ -33,6 +42,12 @@ if [[ ! -f "$KEYSTORE" && "${GENERATE_RELEASE_KEY:-false}" == "true" ]]; then
         printf 'RELEASE_KEY_PASSWORD=%s\n' "$KEY_PASSWORD"
         printf 'RELEASE_KEY_ALIAS=%s\n' "$ALIAS"
     } >> "$GITHUB_ENV"
+    # Same passwords next to the keystore, so the CI cache can carry both (see signing-key-seed.yml).
+    {
+        printf 'RELEASE_KEYSTORE_PASSWORD=%s\n' "$STORE_PASSWORD"
+        printf 'RELEASE_KEY_PASSWORD=%s\n' "$KEY_PASSWORD"
+        printf 'RELEASE_KEY_ALIAS=%s\n' "$ALIAS"
+    } > "$SIGNING_ENV"
     RELEASE_KEYSTORE_PASSWORD="$STORE_PASSWORD"
     RELEASE_KEY_PASSWORD="$KEY_PASSWORD"
 fi
