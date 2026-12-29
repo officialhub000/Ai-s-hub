@@ -1,0 +1,89 @@
+name: Back up the signing key
+
+# Saves ONE durable copy of the persistent release signing key — the keystore
+# (app/release.jks) with its alias and passwords (app/release-signing.env) —
+# as an asset of a DRAFT release. Draft release assets are visible only to
+# people with write access to this repository: NEVER publish that draft, or
+# anyone could sign updates as the owner. The same key also lives in the
+# Actions cache (signing-key-seed.yml); this backup is the copy that survives
+# cache eviction and can be restored as repo secrets (see the README inside
+# the archive). This workflow only ever backs up the cached key: on a cache
+# miss it fails instead of generating a different one.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Restore signing key from cache
+        id: signingcache
+        uses: actions/cache@v4
+        with:
+          path: |
+            app/release.jks
+            app/release-signing.env
+          key: aishub-release-signing-v1
+
+      - name: Refuse to back up anything but the cached key
+        if: steps.signingcache.outputs.cache-hit != 'true'
+        run: |
+          echo "::error title=Signing key::No cached signing key found; refusing to generate or back up a different key. Run the seed workflow first."
+          exit 1
+
+      - name: Pack the key with its alias and restore instructions
+        run: |
+          set -euo pipefail
+          set -a; . app/release-signing.env; set +a
+          fp="$(keytool -list -v -keystore app/release.jks -storepass "$RELEASE_KEYSTORE_PASSWORD" -alias "${RELEASE_KEY_ALIAS:-aishub}" 2>/dev/null | awk -F': ' '/SHA256:/{print $2; exit}' | tr -d ' :' | tr '[:lower:]' '[:upper:]')"
+          {
+            echo "Ai'sHub release signing key - MAIN KEY, KEEP PRIVATE"
+            echo "Saved: $(date -u +%F) from the GitHub Actions cache (signing-key-seed.yml)."
+            echo
+            echo "Alias:                ${RELEASE_KEY_ALIAS:-aishub}"
+            echo "Certificate SHA-256:  $fp"
+            echo
+            echo "Files in this archive:"
+            echo "  release.jks          the keystore (the private signing key)"
+            echo "  release-signing.env  RELEASE_KEYSTORE_PASSWORD, RELEASE_KEY_PASSWORD, RELEASE_KEY_ALIAS"
+            echo
+            echo "Permanent home (preferred): GitHub repo Settings -> Secrets and variables -> Actions:"
+            echo "  RELEASE_KEYSTORE_BASE64    base64 of release.jks, e.g.:  base64 -w0 release.jks | gh secret set RELEASE_KEYSTORE_BASE64"
+            echo "  RELEASE_KEYSTORE_PASSWORD  value from release-signing.env"
+            echo "  RELEASE_KEY_PASSWORD       value from release-signing.env"
+            echo "  RELEASE_KEY_ALIAS          value from release-signing.env"
+            echo "With those secrets set, builds use them first and the Actions cache is only a fallback."
+            echo "Without them, builds restore this same key from the Actions cache (signing-key-seed.yml)."
+            echo
+            echo "Never publish, commit or share this archive: anyone with it can sign updates as the owner."
+          } > SIGNING-KEY-README.txt
+          tar czf aishub-release-signing-key.tar.gz -C app release.jks release-signing.env -C .. SIGNING-KEY-README.txt
+          echo "Packed aishub-release-signing-key.tar.gz ($(stat -c%s aishub-release-signing-key.tar.gz) bytes), certificate SHA-256: $fp"
+
+      - name: Save to the private draft release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          repo="${{ github.repository }}"
+          if ! gh api "repos/$repo/releases?per_page=100" --jq '.[] | select(.draft and .tag_name == "signing-key-backup") | .id' | grep -q .; then
+            gh release create signing-key-backup --draft --prerelease \
+              --title "Signing key backup (private - do not publish)" \
+              --notes "Private backup of the persistent release signing key (keystore, alias and passwords) from the Actions cache. Draft assets are visible only to people with write access. NEVER publish this draft: anyone who downloads the asset can sign updates as the owner. Download and keep an offline copy somewhere safe."
+          fi
+          gh release upload signing-key-backup aishub-release-signing-key.tar.gz --clobber
+          echo "Saved aishub-release-signing-key.tar.gz to the draft release 'signing-key-backup'."
