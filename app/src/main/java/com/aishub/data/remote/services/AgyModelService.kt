@@ -74,6 +74,9 @@ class AgyModelService {
 
         fun resolveModelEnum(rawInput: String?): String {
             if (rawInput.isNullOrBlank()) return defaultModelEnum.ifBlank { "MODEL_PLACEHOLDER_M319" }
+            // BYOM provider models stream through the bridge gateway, never the hub: hand the id back
+            // untouched instead of silently swapping it for the default Google model
+            if (rawInput.startsWith(com.aishub.data.agent.byom.BYOM_MODEL_PREFIX)) return rawInput
             if (allValidEnums.contains(rawInput)) return rawInput
 
             val lower = rawInput.lowercase().trim()
