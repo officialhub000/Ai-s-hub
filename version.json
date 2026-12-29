@@ -20,9 +20,10 @@
   ],
   "is_critical": false,
   "beta": {
-    "version_code": 149,
-    "version_name": "2.0.5-beta.12",
+    "version_code": 150,
+    "version_name": "2.0.5-beta.13",
     "changelog": [
+      "New beta build packaged as 2.0.5-beta.13.",
       "Offline AI: with Quick replies on, the model no longer thinks first — the reply starts at once. Toggling Quick replies or Thinking restarts the model so the change takes effect",
       "Rate-limited online models now rest and retry instead of disappearing from the model list, and an uncensored model never silently switches to a guarded one",
       "Chats know how to build on this phone: with the Android Development toolchain installed, agents build through adev (Flutter, Gradle, React Native in the Ubuntu container) instead of claiming Flutter is not installed",
