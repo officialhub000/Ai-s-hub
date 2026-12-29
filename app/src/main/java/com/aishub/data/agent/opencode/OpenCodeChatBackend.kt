@@ -12,6 +12,7 @@ import com.aishub.domain.model.ChatMessage
 import com.aishub.domain.model.Conversation
 import com.aishub.domain.model.ToolCall
 import com.aishub.data.agent.claude.isBridgeUnreachable
+import com.aishub.data.preferences.AuthPreferences
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -159,6 +160,9 @@ class OpenCodeChatBackend(
     /** The last install / update of OpenCode started from the app. */
     val cliJob: StateFlow<OpenCodeCliJob?> = _cliJob.asStateFlow()
 
+    /** The one automatic install attempt per app run (see [maybeAutoInstall]). */
+    @Volatile private var autoInstallTried = false
+
     private val _connectedProviders = MutableStateFlow<List<String>>(emptyList())
     /** Providers the user connected a key/account to (sign-in integrations and keyed custom gateways): when the app has to pick another model on its own, theirs come first — the key is what the user connected it for. */
     private val connectedIds = MutableStateFlow<Set<String>>(emptySet())
@@ -242,7 +246,7 @@ class OpenCodeChatBackend(
     private fun isChatOnly(modelId: String): Boolean = modelId in prefs.chatOnlyModels.value
 
     /**
-     * A model of the keyless uncensored gateways ([FreeNoKeyProviders.APISFREELLM], [FreeNoKeyProviders.UNCENSOREDLLM]):
+     * A model of a keyless uncensored gateway ([FreeNoKeyProviders.APISFREELLM]):
      * they answer a short chat prompt well but turn OpenCode's full build harness (tools, todo, permissions) into
      * junk replies like "Done". Always the bridge's short [CHAT_AGENT], never the build agent.
      */
@@ -317,13 +321,16 @@ class OpenCodeChatBackend(
         if (loopJob?.isActive == true) return
         loopJob = backendScope.launch {
             refreshStatus()
+            maybeAutoInstall()
             refreshModels()
             refreshAgents()
             refreshSlashCommands()
             while (isActive) {
                 refreshSessions()
                 delay(if (_state.value == OpenCodeState.READY) 60_000 else 15_000)
-                if (_state.value != OpenCodeState.READY) refreshStatus()
+                // while an install runs the binary appears only at its end; polling the status then is pointless
+                if (_state.value != OpenCodeState.READY && _cliJob.value?.running != true) refreshStatus()
+                maybeAutoInstall()
             }
         }
         eventsJob = backendScope.launch(worker) {
@@ -426,8 +433,22 @@ class OpenCodeChatBackend(
             }
     }
 
+    /**
+     * On this phone's own server, a missing OpenCode installs itself once per app run instead of leaving the
+     * new-chat screen on "OpenCode is not installed" until someone finds the Install button (a fresh install
+     * has no binary yet). A remote server is never touched: there the Install button stays the user's call.
+     * The job's progress shows in Settings → OpenCode → Server, and a failure is a toast, not a loop.
+     */
+    private fun maybeAutoInstall() {
+        if (autoInstallTried || _state.value != OpenCodeState.NOT_INSTALLED) return
+        if (_cliJob.value?.running == true || AuthPreferences.currentRemoteMode) return
+        autoInstallTried = true
+        startCliJob("install")
+    }
+
     /** Installs ([action] "install") or updates ("update") OpenCode on the server and follows the job's log. */
     fun startCliJob(action: String) {
+        if (_cliJob.value?.running == true) return
         backendScope.launch {
             client.startCliJob(action)
                 .onSuccess { job ->

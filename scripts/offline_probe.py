@@ -47,7 +47,6 @@ FREE = [
     ("Pollinations", "https://text.pollinations.ai/openai", ["openai"]),
     # keyless uncensored candidates (ship only if a real chat answers)
     ("APIsFreeLLM", "https://api.apisfreellm.com/v1", ["free-ai"]),
-    ("UncensoredLLM", "https://uncensored-llm.sbs/v1", ["uncensored-llm-70b", "uncensored-llm-70b-32b", "uncensored-llm-70b-8b"]),
 ]
 
 
@@ -279,10 +278,6 @@ def agentfree():
             "apisfreellm-free": {"name": "APIsFreeLLM", "package": "@opencode/ai/providers/openai-compatible",
                                  "settings": {"baseURL": "https://api.apisfreellm.com/v1"},
                                  "models": models([("free-ai", 32000)])},
-            "uncensoredllm-free": {"name": "UncensoredLLM", "package": "@opencode/ai/providers/openai-compatible",
-                                   "settings": {"baseURL": "https://uncensored-llm.sbs/v1"},
-                                   "models": models([("uncensored-llm-70b", 32768), ("uncensored-llm-70b-32b", 32768),
-                                                     ("uncensored-llm-70b-8b", 32768)])},
             "lmstudio": {"settings": {"baseURL": ""}},
         },
         "disabled_providers": ["lmstudio"],
@@ -360,10 +355,7 @@ def agentfree():
 
     threads = [threading.Thread(target=seq, args=("kilo-free", kilo, 1)),
                threading.Thread(target=seq, args=("opencode", zen[:2], 1)),
-               threading.Thread(target=seq, args=("apisfreellm-free", [("free-ai", 32000)], 1)),
-               threading.Thread(target=seq, args=("uncensoredllm-free",
-                                                  [("uncensored-llm-70b", 32768), ("uncensored-llm-70b-32b", 32768),
-                                                   ("uncensored-llm-70b-8b", 32768)], 1))]
+               threading.Thread(target=seq, args=("apisfreellm-free", [("free-ai", 32000)], 1))]
     for t in threads:
         t.start()
     for t in threads:

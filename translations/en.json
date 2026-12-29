@@ -8659,7 +8659,7 @@
     "offlineAi.linkMustBeGguf": "The link must point to a .gguf file.",
     "offlineAi.customSummary": "Added from a link",
     "offlineAi.environmentMissing": "The Linux environment isn't installed yet. Finish Ai'sHub's setup first.",
-    "offlineAi.runtimeInstallFailed": "Couldn't install llama.cpp (exit {exitCode}). Check the log, or run \"pkg install llama-cpp\" in the terminal. It needs a 64-bit phone.",
+    "offlineAi.runtimeInstallFailed": "Couldn't install llama.cpp (exit {exitCode}). Check the log, or run \"pkg install llama-cpp\" in the terminal. It needs a 64-bit phone. If another install was running, wait for it to finish and tap Start again.",
     "offlineAi.loadingModel": "Loading the model into memory…",
     "offlineAi.serverStopped": "The model stopped while loading: {reason}",
     "offlineAi.serverTimeout": "The model took more than 5 minutes to load. Try a smaller model or a smaller context.",

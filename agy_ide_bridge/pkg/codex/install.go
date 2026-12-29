@@ -68,7 +68,7 @@ func (m *Manager) install(ctx context.Context, j *installJob, update bool) error
 	if update {
 		if bin, err := m.ResolveBinary(); err == nil {
 			if real, err := filepath.EvalSymlinks(bin); err == nil && strings.Contains(real, filepath.Join(".codex", "packages")) {
-				err := m.runLogged(ctx, j, bin, "update")
+				_, err := m.runLogged(ctx, j, bin, "update")
 				if err == nil {
 					m.afterInstall(j)
 					return nil
@@ -155,7 +155,7 @@ func (m *Manager) installOfficial(ctx context.Context, j *installJob) error {
 	}
 
 	j.logf("Running Codex's installer (%s)", officialInstallerURL)
-	err = m.runLoggedEnv(ctx, j, []string{
+	_, err = m.runLoggedEnv(ctx, j, []string{
 		"CODEX_NON_INTERACTIVE=1",
 		"CODEX_INSTALL_DIR=" + binDir,
 		"HOME=" + m.HomeDir,
@@ -178,45 +178,76 @@ func (m *Manager) installOfficial(ctx context.Context, j *installJob) error {
 }
 
 // runLogged runs a command and copies its output into the job log line by line.
-func (m *Manager) runLogged(ctx context.Context, j *installJob, bin string, args ...string) error {
+func (m *Manager) runLogged(ctx context.Context, j *installJob, bin string, args ...string) (string, error) {
 	return m.runLoggedEnv(ctx, j, nil, bin, args...)
 }
 
-// runLoggedEnv is runLogged with [env] added to the command's environment.
-func (m *Manager) runLoggedEnv(ctx context.Context, j *installJob, env []string, bin string, args ...string) error {
+// runLoggedEnv is runLogged with [env] added to the command's environment. It also returns the tail of the
+// output, so a caller can tell why a package install failed (apt's lock, for one).
+func (m *Manager) runLoggedEnv(ctx context.Context, j *installJob, env []string, bin string, args ...string) (string, error) {
 	j.logf("$ %s %s", filepath.Base(bin), strings.Join(args, " "))
 	cmd := m.command(ctx, bin, args...)
 	cmd.Env = append(cmd.Env, "DEBIAN_FRONTEND=noninteractive")
 	cmd.Env = append(cmd.Env, env...)
 	out, err := cmd.StdoutPipe()
 	if err != nil {
-		return err
+		return "", err
 	}
 	cmd.Stderr = cmd.Stdout
 	if err := cmd.Start(); err != nil {
-		return err
+		return "", err
 	}
 	sc := bufio.NewScanner(out)
 	sc.Buffer(make([]byte, 64<<10), 1<<20)
+	var tail []string
 	for sc.Scan() {
-		j.logf("%s", sc.Text())
+		line := sc.Text()
+		j.logf("%s", line)
+		tail = append(tail, line)
+		if len(tail) > 200 {
+			tail = tail[100:]
+		}
 	}
 	if err := cmd.Wait(); err != nil {
-		return fmt.Errorf("%s failed: %w", filepath.Base(bin), err)
+		return strings.Join(tail, "\n"), fmt.Errorf("%s failed: %w", filepath.Base(bin), err)
 	}
-	return nil
+	return strings.Join(tail, "\n"), nil
+}
+
+// runPackage runs a Termux package command, waiting and retrying while apt's lock is held by another install
+// ("Could not get lock …/dpkg/lock-frontend. It is held by process … (apt)") instead of failing at once.
+func (m *Manager) runPackage(ctx context.Context, j *installJob, bin string, args ...string) error {
+	var lastErr error
+	for attempt := 1; attempt <= 8; attempt++ {
+		out, err := m.runLogged(ctx, j, bin, args...)
+		if err == nil {
+			return nil
+		}
+		lastErr = err
+		if !strings.Contains(strings.ToLower(out), "could not get lock") {
+			return err
+		}
+		wait := time.Duration(attempt*5) * time.Second
+		j.logf("Another install is using apt right now; waiting %s and trying again (attempt %d/8)…", wait, attempt+1)
+		select {
+		case <-time.After(wait):
+		case <-ctx.Done():
+			return ctx.Err()
+		}
+	}
+	return lastErr
 }
 
 func (m *Manager) installTermuxPackage(ctx context.Context, j *installJob) error {
 	bin := filepath.Join(m.termuxPrefix(), "bin", "pkg")
 	if _, err := os.Stat(bin); err != nil {
 		bin = filepath.Join(m.termuxPrefix(), "bin", "apt-get")
-		if err := m.runLogged(ctx, j, bin, "update"); err != nil {
+		if err := m.runPackage(ctx, j, bin, "update"); err != nil {
 			return err
 		}
 	}
 	// installing an installed package upgrades it to the newest version
-	return m.runLogged(ctx, j, bin, "install", "-y", "codex")
+	return m.runPackage(ctx, j, bin, "install", "-y", "codex")
 }
 
 // afterInstall forgets the cached version and restarts a running app-server on its next use.

@@ -391,7 +391,9 @@ object GitHubManager {
             // Stale package lists point at files the mirror no longer has (404), so refresh them first
             val command = "apt-get update && pkg install -y gh"
             appendInstallLog("$ $command")
-            val result = shell(command, 900) { line -> if (line.isNotBlank()) appendInstallLog(line) }
+            val result = LocalEnvironmentManager.executePackageCommand(
+                "( $command ) < /dev/null", appContext, customEnv = ghEnv, timeoutSeconds = 900
+            ) { line -> if (line.isNotBlank()) appendInstallLog(line) }
             refreshNow()
             val ok = _state.value.ghInstalled == true
             _state.update {

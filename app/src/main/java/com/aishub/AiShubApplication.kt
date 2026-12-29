@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.content.pm.Signature
 import android.os.Build
-import android.widget.Toast
 import com.aishub.data.adb.AdbConnectManager
 import com.aishub.data.updater.PluginUpdateCheckWorker
 import com.aishub.data.updater.UpdateCheckWorker
@@ -20,7 +19,6 @@ import java.util.UUID
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
-import com.aishub.i18n.L
 
 class AiShubApplication : Application(), coil.ImageLoaderFactory {
     /**
@@ -115,15 +113,9 @@ class AiShubApplication : Application(), coil.ImageLoaderFactory {
         com.aishub.data.offline.OfflineAi.init(this)
         com.aishub.data.omniroute.OmniRoute.init(this)
         com.aishub.data.media.ImageStudio.init(this)
-        // Forks build with their own key, so only official release APKs report real usage.
-        if (!BuildConfig.DEBUG && !isOfficialRelease()) {
-            Toast.makeText(
-                this,
-                L.app.aishubApplication.unofficialBuildAnalyticsDisabled,
-                Toast.LENGTH_LONG
-            ).show()
-            return
-        }
+        // Forks build with their own key, so only official release APKs report real usage. This fork's builds
+        // simply stay silent: no analytics, and no developer toast on every launch.
+        if (!BuildConfig.DEBUG && !isOfficialRelease()) return
         TelemetryDeck.start(
             this,
             TelemetryDeck.Builder()

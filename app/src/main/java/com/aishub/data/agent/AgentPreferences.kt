@@ -34,15 +34,37 @@ class AgentPreferences(context: Context) {
     companion object {
         private const val PREFS = "agent_prefs"
         private const val KEY_CHOSEN = "agents_chosen"
+        private const val KEY_RESTORED = "agents_restored_v2"
 
         private fun key(agent: AgentKind) = "enabled_" + agent.name.lowercase()
 
         private fun default(agent: AgentKind) = agent == AgentKind.AGY
 
+        /**
+         * One-time restore for installs that a short-lived build auto-set to OpenCode only (it applied OpenCode
+         * without asking, and saved that as the user's choice): Antigravity, Claude Code and Codex are back, so
+         * those installs get every agent turned on again; anyone can turn agents off again in Settings → Agents.
+         * Installs that picked anything else (including the first-launch choice) keep their selection untouched.
+         */
+        private fun restoreAgentsOnce(prefs: android.content.SharedPreferences) {
+            if (prefs.getBoolean(KEY_RESTORED, false)) return
+            prefs.edit().putBoolean(KEY_RESTORED, true).apply()
+            if (!prefs.getBoolean(KEY_CHOSEN, false)) return
+            val current = AgentKind.entries
+                .filter { it in AgentKind.AVAILABLE && prefs.getBoolean(key(it), default(it)) }.toSet()
+            if (current == setOf(AgentKind.OPENCODE) && AgentKind.AVAILABLE.size > 1) {
+                prefs.edit().apply {
+                    AgentKind.AVAILABLE.forEach { putBoolean(key(it), true) }
+                }.apply()
+            }
+        }
+
         // only the agents the app still offers ([AgentKind.AVAILABLE]): a removed one saved as on is off now
-        private fun read(prefs: android.content.SharedPreferences): Set<AgentKind> =
-            AgentKind.entries.filter { it in AgentKind.AVAILABLE && prefs.getBoolean(key(it), default(it)) }.toSet()
+        private fun read(prefs: android.content.SharedPreferences): Set<AgentKind> {
+            restoreAgentsOnce(prefs)
+            return AgentKind.entries.filter { it in AgentKind.AVAILABLE && prefs.getBoolean(key(it), default(it)) }.toSet()
                 .ifEmpty { AgentKind.AVAILABLE }
+        }
 
         /** The first-launch agent choice was made, read synchronously (the server does not start before it). */
         fun hasChosenSync(context: Context): Boolean =
