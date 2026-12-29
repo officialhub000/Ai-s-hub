@@ -114,7 +114,7 @@ private data class ByomSimpleResponse(
 )
 
 /**
- * Talks to the bridge's BYOM gateway endpoints (`/api/byom/*`). The API key is only ever sent when saving or
+ * Talks to the bridge's BYOM gateway endpoints (under `/api/byom/`). The API key is only ever sent when saving or
  * testing; the bridge stores it on the device (0600) and never sends it back — providers come back with a
  * masked hint only.
  */
