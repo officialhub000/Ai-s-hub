@@ -59,6 +59,19 @@ jobs:
             echo "existing=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # One persistent key for every build, kept in the Actions cache (seeded from the default branch by
+      # signing-key-seed.yml, restorable here). A RELEASE_KEYSTORE_BASE64 secret, when the owner sets one,
+      # still takes priority over the cache.
+      - name: Restore signing key from cache
+        if: steps.signing.outputs.existing == 'false'
+        id: signingcache
+        uses: actions/cache@v4
+        with:
+          path: |
+            app/release.jks
+            app/release-signing.env
+          key: aishub-release-signing-v1
+
       - name: Prepare release signing
         env:
           RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
@@ -68,25 +81,9 @@ jobs:
           GENERATE_RELEASE_KEY: 'true'
         run: ./scripts/prepare_release_signing.sh
 
-      # If no key existed, try to make the generated key persistent for later updates.
-      # A runner without Actions-secret permission can still build; the release note says so.
-      - name: Save signing key for future builds
-        id: savesigning
-        if: steps.signing.outputs.existing == 'false'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          echo "saved=false" >> "$GITHUB_OUTPUT"
-          tmp="$(mktemp)"
-          trap 'rm -f "$tmp"' EXIT
-          base64 app/release.jks | tr -d '\n' > "$tmp"
-          gh secret set RELEASE_KEYSTORE_BASE64 < "$tmp"
-          printf '%s' "$RELEASE_KEYSTORE_PASSWORD" | gh secret set RELEASE_KEYSTORE_PASSWORD
-          printf '%s' "$RELEASE_KEY_PASSWORD" | gh secret set RELEASE_KEY_PASSWORD
-          printf '%s' "$RELEASE_KEY_ALIAS" | gh secret set RELEASE_KEY_ALIAS
-          echo "saved=true" >> "$GITHUB_OUTPUT"
+      # No save step: the workflow token cannot write repo secrets (the old attempt here silently failed,
+      # so every build used a fresh temporary key and updates conflicted). Persistence comes from the
+      # Actions cache above; a key generated on a cache miss is saved back by the cache action at job end.
 
       - name: Parse version
         id: version
@@ -212,7 +209,7 @@ jobs:
       - name: Describe signing
         id: signingnote
         run: |
-          if [ "${{ steps.signing.outputs.existing }}" = "true" ] || [ "${{ steps.savesigning.outputs.saved }}" = "true" ]; then
+          if [ "${{ steps.signing.outputs.existing }}" = "true" ] || [ "${{ steps.signingcache.outputs.cache-hit }}" = "true" ]; then
             echo "note=Signed with the repository's persistent release key." >> "$GITHUB_OUTPUT"
           else
             echo "note=WARNING: This build used a temporary signing key. Configure a persistent release key before distributing updates." >> "$GITHUB_OUTPUT"

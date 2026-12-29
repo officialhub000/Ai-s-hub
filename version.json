@@ -20,10 +20,11 @@
   ],
   "is_critical": false,
   "beta": {
-    "version_code": 151,
-    "version_name": "2.0.5-beta.14",
+    "version_code": 152,
+    "version_name": "2.0.5-beta.15",
     "changelog": [
-      "New beta build packaged as 2.0.5-beta.14.",
+      "New beta build packaged as 2.0.5-beta.15.",
+      "Fixed \"App not installed as package conflicts with an existing package\" when updating: every build used to sign with a fresh temporary key. Builds now share one persistent signing key, so updates install normally (one reinstall from beta.13/beta.14 is still needed, as those keys were discarded)",
       "Fixed Offline AI not starting: installing llama.cpp no longer fails when another package install holds apt's lock — package installs now run one at a time and retry while the lock is busy",
       "Antigravity, Claude Code and Codex are back next to OpenCode: choose agents on first launch or in Settings → Agents; installs that were auto-set to OpenCode only get every agent turned back on",
       "OpenCode now installs itself on this phone when it is missing, instead of leaving the new-chat screen on \"OpenCode is not installed\"",
