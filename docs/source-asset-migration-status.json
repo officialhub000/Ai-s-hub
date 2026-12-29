@@ -1,18 +1,18 @@
 {
   "format": "aishub-source-asset-migration-status",
   "format_version": 1,
-  "generated_at": "2026-12-27T11:46:33.736203+00:00",
+  "generated_at": "2026-12-29T11:55:17.227132+00:00",
   "source": "official-hub-000/Ai-s-Hub",
   "destination": "officialhub000/Ai-s-hub",
   "summary": {
     "source_releases": 125,
     "source_assets": 1649,
-    "verified_assets": 272,
-    "verified_bytes": 10385675936,
-    "pending_assets": 1370,
-    "pending_bytes": 2139339725615,
-    "conflicted_assets": 7,
-    "conflicted_bytes": 53148576,
+    "verified_assets": 1641,
+    "verified_bytes": 2149724856448,
+    "pending_assets": 0,
+    "pending_bytes": 0,
+    "conflicted_assets": 8,
+    "conflicted_bytes": 53693679,
     "destination_releases": 126,
     "destination_refs": {
       "match": 124,
@@ -50,12 +50,16 @@
     {
       "tag": "vscode-extension",
       "name": "checksums-sha256.txt"
+    },
+    {
+      "tag": "ai-models",
+      "name": "models.json"
     }
   ],
   "ref_conflicts": [
     {
       "ref": "refs/heads/main",
-      "destination_sha": "2234cdfc20383e2bcb22ae087d78551c1ae2f4d5",
+      "destination_sha": "7951b8cd7ef84b9ec28d0711a2ecfc499e0bccf3",
       "sanitized_sha": "2fe6063a1474a2758738c4b22220c155ca80f03c"
     },
     {
@@ -420,8 +424,8 @@
       "tag": "ai-models-dolphin",
       "destination_release_id": 499391273,
       "source_assets": 11,
-      "verified": 0,
-      "pending": 11,
+      "verified": 11,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -429,8 +433,8 @@
       "tag": "ai-models-abliterated",
       "destination_release_id": 499391297,
       "source_assets": 103,
-      "verified": 0,
-      "pending": 103,
+      "verified": 103,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -609,8 +613,8 @@
       "tag": "crafts",
       "destination_release_id": 499391673,
       "source_assets": 122,
-      "verified": 61,
-      "pending": 61,
+      "verified": 122,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -699,8 +703,8 @@
       "tag": "rootfs-v2",
       "destination_release_id": 499391844,
       "source_assets": 2,
-      "verified": 0,
-      "pending": 2,
+      "verified": 2,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -852,8 +856,8 @@
       "tag": "ai-models-glm",
       "destination_release_id": 499392143,
       "source_assets": 28,
-      "verified": 0,
-      "pending": 28,
+      "verified": 28,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -861,8 +865,8 @@
       "tag": "ai-models-falcon",
       "destination_release_id": 499392158,
       "source_assets": 5,
-      "verified": 0,
-      "pending": 5,
+      "verified": 5,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -870,8 +874,8 @@
       "tag": "ai-models-exaone",
       "destination_release_id": 499392179,
       "source_assets": 2,
-      "verified": 0,
-      "pending": 2,
+      "verified": 2,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -879,8 +883,8 @@
       "tag": "ai-models-ernie",
       "destination_release_id": 499392191,
       "source_assets": 17,
-      "verified": 0,
-      "pending": 17,
+      "verified": 17,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -951,8 +955,8 @@
       "tag": "ai-models-smollm",
       "destination_release_id": 499392315,
       "source_assets": 16,
-      "verified": 0,
-      "pending": 16,
+      "verified": 16,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -960,8 +964,8 @@
       "tag": "ai-models-qwen",
       "destination_release_id": 499392335,
       "source_assets": 333,
-      "verified": 1,
-      "pending": 332,
+      "verified": 333,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -969,8 +973,8 @@
       "tag": "ai-models-phi",
       "destination_release_id": 499392348,
       "source_assets": 36,
-      "verified": 0,
-      "pending": 36,
+      "verified": 36,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -978,8 +982,8 @@
       "tag": "ai-models-other",
       "destination_release_id": 499392366,
       "source_assets": 32,
-      "verified": 0,
-      "pending": 32,
+      "verified": 32,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -987,8 +991,8 @@
       "tag": "ai-models-openai",
       "destination_release_id": 499392384,
       "source_assets": 13,
-      "verified": 0,
-      "pending": 13,
+      "verified": 13,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -996,8 +1000,8 @@
       "tag": "ai-models-nvidia",
       "destination_release_id": 499392407,
       "source_assets": 97,
-      "verified": 0,
-      "pending": 97,
+      "verified": 97,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -1005,8 +1009,8 @@
       "tag": "ai-models-mistral",
       "destination_release_id": 499392427,
       "source_assets": 90,
-      "verified": 0,
-      "pending": 90,
+      "verified": 90,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -1014,8 +1018,8 @@
       "tag": "ai-models-llama",
       "destination_release_id": 499392443,
       "source_assets": 22,
-      "verified": 0,
-      "pending": 22,
+      "verified": 22,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -1023,8 +1027,8 @@
       "tag": "ai-models-liquid",
       "destination_release_id": 499392466,
       "source_assets": 160,
-      "verified": 0,
-      "pending": 160,
+      "verified": 160,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -1032,8 +1036,8 @@
       "tag": "ai-models-granite",
       "destination_release_id": 499392484,
       "source_assets": 81,
-      "verified": 0,
-      "pending": 81,
+      "verified": 81,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -1041,8 +1045,8 @@
       "tag": "ai-models-gemma",
       "destination_release_id": 499392505,
       "source_assets": 178,
-      "verified": 0,
-      "pending": 178,
+      "verified": 178,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -1050,8 +1054,8 @@
       "tag": "ai-models-deepseek",
       "destination_release_id": 499392520,
       "source_assets": 68,
-      "verified": 0,
-      "pending": 68,
+      "verified": 68,
+      "pending": 0,
       "conflict": 0,
       "missing_release": 0
     },
@@ -1059,9 +1063,9 @@
       "tag": "ai-models",
       "destination_release_id": 499392536,
       "source_assets": 17,
-      "verified": 1,
-      "pending": 16,
-      "conflict": 0,
+      "verified": 16,
+      "pending": 0,
+      "conflict": 1,
       "missing_release": 0
     },
     {
@@ -1193,7 +1197,7 @@
   ],
   "notes": [
     "Verified means destination asset name, size, and SHA-256 digest match the live source metadata.",
-    "Conflicted assets were not overwritten; pending assets were not downloaded or uploaded by this reconciliation.",
+    "No assets are pending. Conflicted assets were not overwritten and are not counted as verified.",
     "Pull refs are server-managed and were not pushed. Existing destination branches were not overwritten."
   ]
 }
