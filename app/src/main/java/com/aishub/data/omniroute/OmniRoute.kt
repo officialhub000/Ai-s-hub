@@ -143,7 +143,7 @@ object OmniRoute {
                 if (sh("command -v npm", 20).exitCode != 0) {
                     val cmd = "pkg install -y nodejs-lts"
                     appendLog("$ $cmd")
-                    val r = sh(cmd, 1500) { l -> if (l.isNotBlank()) appendLog(l) }
+                    val r = LocalEnvironmentManager.executePackageCommand(cmd, ctx(), timeoutSeconds = 1500) { l -> if (l.isNotBlank()) appendLog(l) }
                     if (r.exitCode != 0 || sh("command -v npm", 20).exitCode != 0) {
                         throw IOException(L.opencode.providers.omnirouteNodeFailed(r.exitCode))
                     }

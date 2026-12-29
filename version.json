@@ -20,10 +20,15 @@
   ],
   "is_critical": false,
   "beta": {
-    "version_code": 150,
-    "version_name": "2.0.5-beta.13",
+    "version_code": 151,
+    "version_name": "2.0.5-beta.14",
     "changelog": [
-      "New beta build packaged as 2.0.5-beta.13.",
+      "New beta build packaged as 2.0.5-beta.14.",
+      "Fixed Offline AI not starting: installing llama.cpp no longer fails when another package install holds apt's lock — package installs now run one at a time and retry while the lock is busy",
+      "Antigravity, Claude Code and Codex are back next to OpenCode: choose agents on first launch or in Settings → Agents; installs that were auto-set to OpenCode only get every agent turned back on",
+      "OpenCode now installs itself on this phone when it is missing, instead of leaving the new-chat screen on \"OpenCode is not installed\"",
+      "Removed the dead UncensoredLLM free provider (its domain stopped resolving, so its models always showed as down); saved copies are cleaned up automatically",
+      "Fork builds no longer show the \"Unofficial build\" developer toast on launch",
       "Offline AI: with Quick replies on, the model no longer thinks first — the reply starts at once. Toggling Quick replies or Thinking restarts the model so the change takes effect",
       "Rate-limited online models now rest and retry instead of disappearing from the model list, and an uncensored model never silently switches to a guarded one",
       "Chats know how to build on this phone: with the Android Development toolchain installed, agents build through adev (Flutter, Gradle, React Native in the Ubuntu container) instead of claiming Flutter is not installed",

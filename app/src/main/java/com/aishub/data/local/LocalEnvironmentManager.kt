@@ -15,6 +15,8 @@ import com.aishub.R
 import com.aishub.data.preferences.AuthPreferences
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import okhttp3.OkHttpClient
@@ -442,7 +444,7 @@ object LocalEnvironmentManager {
             val keep = "-o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold"
             val command = "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q $keep " +
                 (if (damaged) "--reinstall " else "") + "termux-api"
-            val result = executeCommand(command = command, context = appContext, timeoutSeconds = 600)
+            val result = executePackageCommand(command = command, context = appContext, timeoutSeconds = 600)
             if (result.exitCode == 0 && isTermuxApiPackageInstalled(appContext)) {
                 prefs.edit().putBoolean(PREF_TERMUX_API_PACKAGE_INSTALLED, true).apply()
                 ensureTermuxApiDispatcher(appContext)
@@ -1769,7 +1771,7 @@ object LocalEnvironmentManager {
         )
         updateInstallNotification(context, L.local.environmentManager.completingLinuxEnvironment, L.local.environmentManager.installingNames(names), -1, force = true)
         val keep = "-o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold"
-        val result = executeCommand(
+        val result = executePackageCommand(
             command = "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q $keep --reinstall $names",
             context = context,
             timeoutSeconds = 900,
@@ -2368,6 +2370,45 @@ All files created here persist inside the application.
         }
 
         TermuxRelocation.ensurePackageHooks(context)
+    }
+
+    /** Serializes this app's own apt installs, so two of them never fight over the dpkg lock at once. */
+    private val packageInstallMutex = Mutex()
+
+    /**
+     * An apt/package install: runs one at a time (the mutex above), and when apt still could not get its lock
+     * ("Could not get lock …/dpkg/lock-frontend. It is held by process … (apt)") — another install, ours in the
+     * background or the user's in a terminal — waits and tries the whole command again instead of failing at
+     * once, which is how the Offline AI llama.cpp install died with exit 100 while a background apt ran.
+     */
+    suspend fun executePackageCommand(
+        command: String,
+        context: Context? = null,
+        customEnv: Map<String, String>? = null,
+        timeoutSeconds: Long = 600,
+        onOutputLine: ((String) -> Unit)? = null
+    ): LocalCommandResult {
+        if (packageInstallMutex.isLocked) {
+            onOutputLine?.invoke("Waiting for the current package install to finish…")
+        }
+        return packageInstallMutex.withLock {
+            var result = executeCommand(command, context, customEnv = customEnv, timeoutSeconds = timeoutSeconds, onOutputLine = onOutputLine)
+            var attempt = 1
+            while (result.exitCode != 0 && attempt < 8 && isAptLockContention(result.output)) {
+                val waitSeconds = 5L * attempt
+                onOutputLine?.invoke("Another install is using apt right now; waiting ${waitSeconds}s and trying again (attempt ${attempt + 1}/8)…")
+                delay(waitSeconds * 1000)
+                result = executeCommand(command, context, customEnv = customEnv, timeoutSeconds = timeoutSeconds, onOutputLine = onOutputLine)
+                attempt++
+            }
+            result
+        }
+    }
+
+    private fun isAptLockContention(output: String): Boolean {
+        val t = output.lowercase()
+        return t.contains("could not get lock") || t.contains("waiting for cache lock") ||
+            (t.contains("lock-frontend") && t.contains("held by process"))
     }
 
     suspend fun executeCommand(

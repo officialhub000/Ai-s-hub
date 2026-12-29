@@ -800,7 +800,9 @@ object ImageStudio {
             try {
                 val cmd = "apt-get update -q && pkg install -y curl jq"
                 _toolsLog.update { it + "$ $cmd" }
-                val r = sh(cmd, 900) { line -> if (line.isNotBlank()) _toolsLog.update { (it + line).takeLast(300) } }
+                val r = LocalEnvironmentManager.executePackageCommand(
+                    cmd, ctx(), customEnv = mapOf("DEBIAN_FRONTEND" to "noninteractive"), timeoutSeconds = 900
+                ) { line -> if (line.isNotBlank()) _toolsLog.update { (it + line).takeLast(300) } }
                 writeHelper()
                 refreshTools()
                 _toolsLog.update {

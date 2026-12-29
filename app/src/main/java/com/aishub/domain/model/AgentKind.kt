@@ -9,10 +9,9 @@ enum class AgentKind {
 
     companion object {
         /**
-         * The agents the app offers. Antigravity, Claude Code and Codex were taken out at the user's request: OpenCode
-         * (with its free, keyless and offline models) is the only agent. Their code stays so old chats and settings load,
-         * but they never run, are never listed and can not be turned back on.
+         * The agents the app offers: Antigravity, Claude Code, OpenCode and Codex, as before. The user picks which
+         * run on first launch (and in Settings → Agents); [com.aishub.data.agent.AgentPreferences] remembers it.
          */
-        val AVAILABLE: Set<AgentKind> = setOf(OPENCODE)
+        val AVAILABLE: Set<AgentKind> = setOf(AGY, CLAUDE, OPENCODE, CODEX)
     }
 }

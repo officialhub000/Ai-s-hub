@@ -138,10 +138,10 @@ object FreeNoKeyProviders {
         needsLocalServer = true
     )
 
-    val ALL = listOf(KILO, APISFREELLM, UNCENSOREDLLM, OMNIROUTE)
+    val ALL = listOf(KILO, APISFREELLM, OMNIROUTE)
 
     /** Bumped when [ALL] changes: the app then sets the keyless gateways up again once (adds, refreshes, retires). */
-    const val VERSION = 9
+    const val VERSION = 10
 
     /**
      * Keyless gateways the app added before that do not work in an OpenCode chat: Pollinations' free API takes at most
@@ -149,12 +149,14 @@ object FreeNoKeyProviders {
      * of the time ("Your free token allowance has been reached"); OVHcloud's anonymous sandbox timed out on every model
      * in a real agent chat (2 requests a minute, so a turn with tools never finished). CommandCode now requires an active
      * plan or a credit balance ("API keys need an active Command Code plan or a credit balance"), and Mistral's free API
-     * mode ended 2026-11-05 (free keys answer 402; Codestral itself retires 2026-12-31).
+     * mode ended 2026-11-05 (free keys answer 402; Codestral itself retires 2026-12-31). UncensoredLLM's domain
+     * (uncensored-llm.sbs) stopped resolving entirely, so every model of it showed as down.
      */
     private val RETIRED = listOf(
         "https://text.pollinations.ai/openai", "https://api.llm7.io/v1",
         "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
-        "https://api.commandcode.ai/provider/v1", "https://codestral.mistral.ai/v1"
+        "https://api.commandcode.ai/provider/v1", "https://codestral.mistral.ai/v1",
+        "https://uncensored-llm.sbs/v1"
     )
 
     fun isRetired(p: OpenCodeCustomProvider): Boolean = RETIRED.any { p.base_url.trimEnd('/').equals(it, ignoreCase = true) }
@@ -177,9 +179,6 @@ object FreeNoKeyProviders {
         "liquid/lfm-3-1.7b:free",
         // keyless uncensored (probe run 47688175625: build-agent chat with tools in 3-9 s)
         "free-ai",
-        "uncensored-llm-70b",
-        "uncensored-llm-70b-32b",
-        "uncensored-llm-70b-8b",
         // free with a free key ([WITH_KEY]): tried after the keyless ones, only when the user added that gateway
         "kimi-k3-free",
         "moonshotai/kimi-k3-free",

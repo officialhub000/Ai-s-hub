@@ -601,7 +601,11 @@ object OfflineAi {
                     _server.value = Server.Installing(L.offlineAi.installingRuntime)
                     val cmd = "apt-get update && pkg install -y llama-cpp"
                     appendLog("$ $cmd")
-                    val r = sh(cmd, 1500) { line -> if (line.isNotBlank()) { appendLog(line); _server.value = Server.Installing(line.take(120)) } }
+                    // serialized with the app's other installs and retried while apt's lock is held by another
+                    // install, instead of dying with exit 100 ("Could not get lock …/lock-frontend")
+                    val r = LocalEnvironmentManager.executePackageCommand(
+                        cmd, ctx(), customEnv = mapOf("DEBIAN_FRONTEND" to "noninteractive"), timeoutSeconds = 1500
+                    ) { line -> if (line.isNotBlank()) { appendLog(line); _server.value = Server.Installing(line.take(120)) } }
                     if (!llamaServer().isFile) throw IOException(L.offlineAi.runtimeInstallFailed(r.exitCode))
                 }
                 stopNow()
@@ -744,7 +748,9 @@ object OfflineAi {
             try {
                 val cmd = "apt-get update && pkg install -y ffmpeg imagemagick sox espeak jq curl"
                 _toolsLog.update { it + "$ $cmd" }
-                val r = sh(cmd, 1800) { line -> if (line.isNotBlank()) _toolsLog.update { (it + line).takeLast(300) } }
+                val r = LocalEnvironmentManager.executePackageCommand(
+                    cmd, ctx(), customEnv = mapOf("DEBIAN_FRONTEND" to "noninteractive"), timeoutSeconds = 1800
+                ) { line -> if (line.isNotBlank()) _toolsLog.update { (it + line).takeLast(300) } }
                 writeHelper()
                 refreshTools()
                 _toolsLog.update { it + if (_toolsInstalled.value) "✓ offline-ai, ffmpeg, ImageMagick, SoX, eSpeak" else L.offlineAi.toolsFailed(r.exitCode) }
