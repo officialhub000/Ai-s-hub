@@ -20,9 +20,11 @@
   ],
   "is_critical": false,
   "beta": {
-    "version_code": 153,
-    "version_name": "2.0.5-beta.16",
+    "version_code": 154,
+    "version_name": "2.0.5-beta.17",
     "changelog": [
+      "BYOM models in Antigravity chats are now full agents: they run shell commands and read, write, list and search workspace files with visible tool steps, instead of plain chat replies",
+      "New beta build packaged as 2.0.5-beta.17.",
       "New: Settings → Antigravity → Free Ai models — register any OpenAI-compatible provider (paste its API key once, fetch its chat models, test them, doctor check); its models join the Antigravity chats' model picker through a built-in local gateway, the key stays only on this device, and a home-screen shortcut named after the provider opens the page",
       "New beta build packaged as 2.0.5-beta.16.",
       "New beta build packaged as 2.0.5-beta.15.",

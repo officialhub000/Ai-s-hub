@@ -197,6 +197,71 @@ class TrajectoryEngine {
         _turns.value = getTurns()
     }
 
+    private var completedExchangeSeq = 0
+
+    /**
+     * Appends a finished exchange that never went through the hub (a BYOM agent run in the bridge gateway):
+     * the user turn plus the assistant turn (thinking, tool blocks, final text or an error notice), so the
+     * exchange survives frame syncs and later hub sends in this chat exactly like a hub turn does. Step
+     * indices live far above the hub's own range so they can never collide with daemon steps.
+     */
+    fun appendCompletedExchange(
+        convId: String,
+        userText: String,
+        attachments: List<ChatAttachment> = emptyList(),
+        clientMessageId: String? = null,
+        thought: String = "",
+        toolCalls: List<ToolCall> = emptyList(),
+        assistantText: String = "",
+        modelId: String? = null,
+        errorTitle: String? = null,
+        errorMessage: String? = null
+    ) {
+        if (convId.isNotBlank()) {
+            conversationId = convId
+        }
+        finalizeActiveTurn()
+        val seq = completedExchangeSeq++
+        val base = 1_000_000 + seq * 1_000
+        completedTurns.add(
+            ChatTurn.User(
+                stepIndex = base,
+                text = userText,
+                attachments = attachments,
+                createdAt = System.currentTimeMillis(),
+                clientMessageId = clientMessageId
+            )
+        )
+        val blocks = mutableListOf<TurnBlock>()
+        if (thought.isNotBlank()) {
+            blocks.add(TurnBlock.Thinking(stepIndex = base + 1, thought = thought))
+        }
+        toolCalls.forEachIndexed { i, tc ->
+            blocks.add(TurnBlock.Tool(stepIndex = base + 2 + i, toolCall = tc.copy(stepIndex = base + 2 + i)))
+        }
+        if (errorMessage != null) {
+            blocks.add(
+                TurnBlock.ErrorNotice(
+                    stepIndex = base + 900,
+                    title = errorTitle ?: "Error",
+                    userMessage = errorMessage,
+                    shortError = errorMessage
+                )
+            )
+        } else if (assistantText.isNotBlank()) {
+            blocks.add(TurnBlock.Text(stepIndex = base + 900, markdown = assistantText))
+        }
+        completedTurns.add(
+            ChatTurn.Assistant(
+                turnId = "${conversationId}_byom_$seq",
+                blocks = blocks,
+                isStreaming = false,
+                modelId = modelId
+            )
+        )
+        _turns.value = getTurns()
+    }
+
     fun markStepResponded(stepIndex: Int) {
         userRespondedStepIndices.add(stepIndex)
     }

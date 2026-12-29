@@ -585,6 +585,32 @@ class AgyChatBackend(
     /** The in-flight BYOM gateway call, cancelled by [stopStreaming] (its body is read on an IO thread). */
     @Volatile
     private var byomCall: okhttp3.Call? = null
+
+    /**
+     * BYOM run state: [byomRunConversationId] is the chat whose agent run is live (the hub's persistent
+     * frame sync must not overwrite its messages or clear its streaming state while it runs), and
+     * [byomActive] (guarded by [byomLock]) serializes BYOM runs — a BYOM message sent while one is
+     * running waits in the queue and is drained right after.
+     */
+    @Volatile
+    private var byomRunConversationId: String? = null
+
+    @Volatile
+    private var byomActive = false
+    private val byomLock = Any()
+    private var byomDrainJob: Job? = null
+
+    private fun tryStartByomRun(): Boolean = synchronized(byomLock) {
+        if (byomActive) false else {
+            byomActive = true
+            true
+        }
+    }
+
+    private fun endByomRun() {
+        byomRunConversationId = null
+        synchronized(byomLock) { byomActive = false }
+    }
     private var persistentStreamJob: Job? = null
     @Volatile private var activeStreamConversationId: String? = null
     @Volatile private var currentTurnStartStep: Int = 0
@@ -1283,7 +1309,10 @@ class AgyChatBackend(
 
                                         val isRunning = trajectoryEngine.isRunning
                                         val isWaiting = trajectoryEngine.isWaitingInteraction
-                                        _isStreaming.value = isRunning && !isWaiting
+                                        // while a BYOM agent run owns this chat, the hub frames must not
+                                        // clear its streaming state or replace its messages from the engine
+                                        val byomBusy = byomRunConversationId == conversationId
+                                        _isStreaming.value = byomBusy || (isRunning && !isWaiting)
                                         _streamRun.value = StreamRunState(conversationId, isRunning, trajectoryEngine.fullyIdle)
                                         _optimisticSend.value?.let { o ->
                                             // the sent message started (loop running) or already finished (its step is there)
@@ -1293,8 +1322,10 @@ class AgyChatBackend(
                                         }
                                         refreshQueuedMessages(conversationId)
 
-                                        _messages.value = msgs
-                                        if (historyChunk) adoptChatModelFromHistory(conversationId, msgs)
+                                        if (!byomBusy) {
+                                            _messages.value = msgs
+                                            if (historyChunk) adoptChatModelFromHistory(conversationId, msgs)
+                                        }
                                     }
                                     if (msgs.isNotEmpty() && activeStreamConversationId == conversationId) {
                                         // off the main thread: parse the newest replies before the list draws them
@@ -1453,6 +1484,8 @@ class AgyChatBackend(
     }
 
     private fun markLastAssistantMessageDisconnected() {
+        // a BYOM agent run owns the streaming message right now; a hub-stream hiccup must not cut it
+        if (byomRunConversationId != null) return
         val list = _messages.value.toMutableList()
         var updated = false
         for (i in list.indices.reversed()) {
@@ -1721,9 +1754,17 @@ class AgyChatBackend(
             updatedList = _messages.value
         } else {
             startOptimisticSend(conv.id, clientTag)
-            trajectoryEngine.submitUserPrompt(finalPrompt, currentAtts, conv.id)
-            updatedList = trajectoryEngine.toChatMessages(conv.id)
-            _messages.value = updatedList
+            if (_selectedModelId.value.startsWith(com.aishub.data.agent.byom.BYOM_MODEL_PREFIX)) {
+                // BYOM chats run their agent loop in the bridge, not the hub daemon: append the user
+                // message directly (the finished exchange is fed to the trajectory engine at run end,
+                // so later hub sends and frame syncs keep it like any hub turn)
+                _messages.value = _messages.value + userMsg
+                updatedList = _messages.value
+            } else {
+                trajectoryEngine.submitUserPrompt(finalPrompt, currentAtts, conv.id)
+                updatedList = trajectoryEngine.toChatMessages(conv.id)
+                _messages.value = updatedList
+            }
             com.aishub.ui.chat.ChatFeedCache.prewarm(updatedList)
         }
 
@@ -2424,13 +2465,117 @@ class AgyChatBackend(
     }
 
     /**
-     * Streams one BYOM chat (a `byom:<provider>/<model>` pick) through the bridge gateway's
-     * /chat/completions. The gateway resolves the provider and adds its stored key, so nothing secret
-     * travels from the phone, and the reply lands in the same streaming assistant message the hub flow
-     * would have filled. BYOM models answer as chat models — there are no agent steps or tool calls here;
-     * the full agent tools stay with the hub models and the other agents.
+     * Entry point for a BYOM send (a `byom:<provider>/<model>` pick): runs the bridge gateway's agent
+     * loop (streaming text and tool steps) for this message, then drains any BYOM messages queued
+     * behind it. Only one BYOM run happens at a time; extra sends wait in the queue (see [scheduleByomDrain]).
      */
     private suspend fun executeByomStream(
+        conv: Conversation,
+        currentHistory: List<ChatMessage>,
+        assistantMsgId: String,
+        queued: Boolean,
+        clientTag: String?,
+        mediaItems: List<com.aishub.data.remote.AgyHubClient.AgyMediaItem>,
+        promptText: String?,
+        failQueued: suspend (String) -> Unit
+    ) {
+        // sent while the hub (or a background run) is busy: wait for the drain instead of racing it
+        if (queued && (isCurrentChatActivelyRunning.value || isCurrentChatBackgroundActive.value) && !byomActive) {
+            scheduleByomDrain(conv)
+            return
+        }
+        if (!tryStartByomRun()) {
+            scheduleByomDrain(conv)
+            return
+        }
+        byomRunConversationId = conv.id
+        try {
+            runByomAgent(conv, currentHistory, assistantMsgId, queued, clientTag, mediaItems, promptText, failQueued)
+            drainByomQueue(conv)
+        } finally {
+            endByomRun()
+        }
+    }
+
+    /** Waits until the chat is idle, then drains its BYOM queue (the drain itself holds the BYOM run slot). */
+    private fun scheduleByomDrain(conv: Conversation) {
+        if (byomDrainJob?.isActive == true) return
+        byomDrainJob = backendScope.launch {
+            var waitedSec = 0
+            while (waitedSec < 600) {
+                val busy = byomActive || isCurrentChatActivelyRunning.value || isCurrentChatBackgroundActive.value
+                if (!busy) break
+                delay(1000)
+                waitedSec++
+            }
+            if (waitedSec >= 600) {
+                byomDrainJob = null
+                scheduleByomDrain(conv)
+                return@launch
+            }
+            if (!tryStartByomRun()) return@launch
+            byomRunConversationId = conv.id
+            try {
+                drainByomQueue(conv)
+            } finally {
+                endByomRun()
+            }
+        }
+    }
+
+    /** Runs this chat's queued BYOM messages one by one (the caller holds the BYOM run slot). */
+    private suspend fun drainByomQueue(conv: Conversation) {
+        while (true) {
+            if (_currentConversation.value?.id != conv.id) return
+            val entries = localQueued[conv.id] ?: return
+            val next = synchronized(entries) {
+                val first = entries.values.firstOrNull()
+                if (first != null) entries.remove(first.id)
+                first
+            } ?: return
+            refreshQueuedMessages(conv.id)
+            if (next.text.isBlank()) continue
+            _messages.value = _messages.value + ChatMessage(
+                conversationId = conv.id,
+                role = MessageRole.USER,
+                content = next.text
+            )
+            runByomAgent(
+                conv, _messages.value, UUID.randomUUID().toString(),
+                queued = false, clientTag = next.id,
+                mediaItems = emptyList(), promptText = next.text
+            ) { _ -> }
+        }
+    }
+
+    private fun byomToolType(name: String): com.aishub.domain.model.ToolType = when (name) {
+        "bash" -> com.aishub.domain.model.ToolType.BASH
+        "read_file" -> com.aishub.domain.model.ToolType.VIEW_FILE
+        "write_file" -> com.aishub.domain.model.ToolType.EDIT_FILE
+        "list_dir" -> com.aishub.domain.model.ToolType.LIST_DIR
+        "search_files" -> com.aishub.domain.model.ToolType.GREP_SEARCH
+        else -> com.aishub.domain.model.ToolType.UNKNOWN
+    }
+
+    private fun byomToolCommand(name: String, args: org.json.JSONObject): String = when (name) {
+        "bash" -> args.optString("command")
+        "read_file" -> "read_file " + args.optString("path")
+        "write_file" -> "write_file " + args.optString("path") +
+            " (" + args.optString("content").length + " chars)"
+        "list_dir" -> "list_dir " + args.optString("path").ifBlank { "." }
+        "search_files" -> "search_files " + args.optString("pattern") +
+            args.optString("path").takeIf { it.isNotBlank() }?.let { " in $it" }.orEmpty()
+        else -> name + " " + args.toString().take(160)
+    }
+
+    /**
+     * One BYOM agent run: the bridge gateway loops the model (with tools) and streams step events;
+     * this renders them into the chat's streaming assistant message — text and reasoning live, tool
+     * calls as cards that flip from RUNNING to their result — and feeds the finished exchange to the
+     * trajectory engine afterwards. The gateway resolves the provider and adds its stored key, so
+     * nothing secret travels from the phone.
+     */
+    private suspend fun runByomAgent(
         conv: Conversation,
         currentHistory: List<ChatMessage>,
         assistantMsgId: String,
@@ -2443,6 +2588,9 @@ class AgyChatBackend(
         val msgId = assistantMsgId.ifBlank { UUID.randomUUID().toString() }
         val model = _selectedModelId.value.removePrefix(com.aishub.data.agent.byom.BYOM_MODEL_PREFIX)
         val userPrompt = promptText ?: currentHistory.lastOrNull { it.role == MessageRole.USER }?.content ?: ""
+        val userAttachments = currentHistory.lastOrNull { it.role == MessageRole.USER }?.attachments.orEmpty()
+        _isStreaming.value = true
+        isPromptInFlight = true
 
         // history as OpenAI messages; the streaming placeholder and empty turns are left out
         val messages = org.json.JSONArray()
@@ -2491,43 +2639,40 @@ class AgyChatBackend(
             messages.optJSONObject(lastUserIndex)?.put("content", parts)
         }
 
-        val content = StringBuilder()
+        val live = StringBuilder()     // what the message shows: the model's words with tool markers inline
+        val textOnly = StringBuilder() // just the model's words (for the engine turn at the end)
         val thought = StringBuilder()
+        val toolCalls = mutableListOf<com.aishub.domain.model.ToolCall>()
         var failure: String? = null
         try {
             withContext(Dispatchers.IO) {
                 val requestBody = org.json.JSONObject().apply {
                     put("model", model)
-                    put("stream", true)
+                    put("workspace", conv.workspaceUri.removePrefix("file://"))
                     put("messages", messages)
                 }.toString()
                 val call = AgyBridgeService.instance.client.newCall(
                     Request.Builder()
-                        .url(com.aishub.data.agent.byom.ByomBridgeClient.gatewayBaseUrl() + "/chat/completions")
+                        .url(com.aishub.data.agent.byom.ByomBridgeClient.agentUrl())
+                        .header("Accept", "text/event-stream")
                         .post(requestBody.toRequestBody("application/json".toMediaType()))
                         .build()
                 )
                 byomCall = call
                 try {
                     suspend fun flush() {
-                        val snapshot = synchronized(content) { content.toString() }
+                        val liveSnapshot = synchronized(live) { live.toString() }
                         val thoughtSnapshot = synchronized(thought) { thought.toString() }
+                        val toolsSnapshot = synchronized(toolCalls) { toolCalls.toList() }
                         withContext(Dispatchers.Main) {
                             updateAssistantMessage(
                                 msgId = msgId,
-                                content = snapshot,
+                                content = liveSnapshot,
                                 thought = thoughtSnapshot.ifBlank { null },
+                                toolCalls = toolsSnapshot,
                                 isStreaming = true
                             )
                         }
-                    }
-                    fun ingestDelta(delta: org.json.JSONObject) {
-                        delta.optString("content").takeIf { it.isNotEmpty() }?.let { text ->
-                            synchronized(content) { content.append(text) }
-                        }
-                        val reasoning = delta.optString("reasoning_content")
-                            .ifBlank { delta.optString("reasoning") }
-                        if (reasoning.isNotEmpty()) synchronized(thought) { thought.append(reasoning) }
                     }
                     call.execute().use { resp ->
                         if (!resp.isSuccessful) {
@@ -2542,30 +2687,75 @@ class AgyChatBackend(
                         } else if (resp.header("Content-Type")?.contains("text/event-stream") == true) {
                             val source = resp.body?.source()
                             var lastFlush = 0L
-                            while (source != null && isActive) {
+                            var done = false
+                            while (source != null && isActive && !done) {
                                 val line = source.readUtf8Line() ?: break
                                 if (!line.startsWith("data:")) continue
                                 val data = line.substring(5).trim()
-                                if (data == "[DONE]") break
+                                if (data.isEmpty()) continue
                                 val obj = runCatching { org.json.JSONObject(data) }.getOrNull() ?: continue
-                                obj.optJSONArray("choices")?.optJSONObject(0)
-                                    ?.optJSONObject("delta")?.let { ingestDelta(it) }
+                                var flushNow = false
+                                when (obj.optString("type")) {
+                                    "text" -> {
+                                        val delta = obj.optString("delta")
+                                        if (delta.isNotEmpty()) {
+                                            synchronized(textOnly) { textOnly.append(delta) }
+                                            synchronized(live) { live.append(delta) }
+                                        }
+                                    }
+                                    "reasoning" -> {
+                                        val delta = obj.optString("delta")
+                                        if (delta.isNotEmpty()) synchronized(thought) { thought.append(delta) }
+                                    }
+                                    "tool_call" -> {
+                                        val id = obj.optString("id")
+                                        val toolName = obj.optString("name")
+                                        val args = obj.optJSONObject("args") ?: org.json.JSONObject()
+                                        synchronized(toolCalls) {
+                                            toolCalls.add(
+                                                com.aishub.domain.model.ToolCall(
+                                                    id = id.ifBlank { UUID.randomUUID().toString() },
+                                                    name = toolName.ifBlank { "tool" },
+                                                    toolType = byomToolType(toolName),
+                                                    command = byomToolCommand(toolName, args),
+                                                    status = "RUNNING",
+                                                    stepIndex = toolCalls.size
+                                                )
+                                            )
+                                        }
+                                        synchronized(live) { live.append("\n\n<!-- tool_call:$id -->\n\n") }
+                                        flushNow = true
+                                    }
+                                    "tool_result" -> {
+                                        val id = obj.optString("id")
+                                        synchronized(toolCalls) {
+                                            val idx = toolCalls.indexOfFirst { it.id == id }
+                                            if (idx >= 0) {
+                                                toolCalls[idx] = toolCalls[idx].copy(
+                                                    status = if (obj.optBoolean("ok")) "SUCCESS" else "FAILED",
+                                                    output = obj.optString("output"),
+                                                    exitCode = if (obj.has("exit_code")) obj.optInt("exit_code") else null,
+                                                    durationMs = obj.optLong("ms")
+                                                )
+                                            }
+                                        }
+                                        flushNow = true
+                                    }
+                                    "error" -> failure = obj.optString("message").takeIf { it.isNotBlank() }
+                                    "done" -> done = true
+                                }
                                 val now = System.currentTimeMillis()
-                                if (now - lastFlush > 60) {
+                                if (flushNow || now - lastFlush > 60) {
                                     flush()
                                     lastFlush = now
                                 }
                             }
-                            flush()
                         } else {
-                            // a provider that ignored stream=true and answered in one JSON body
+                            // not an event stream (an older bridge?): treat a 200 body as the plain reply
                             val respBody = resp.body?.string().orEmpty()
-                            val obj = runCatching { org.json.JSONObject(respBody) }.getOrNull()
-                            val message = obj?.optJSONArray("choices")?.optJSONObject(0)?.optJSONObject("message")
-                            if (message != null) {
-                                ingestDelta(message)
-                            } else if (respBody.isNotBlank()) {
-                                synchronized(content) { content.append(respBody) }
+                            if (respBody.isNotBlank()) {
+                                synchronized(textOnly) { textOnly.append(respBody) }
+                                synchronized(live) { live.append(respBody) }
                             }
                             flush()
                         }
@@ -2588,6 +2778,25 @@ class AgyChatBackend(
             trajectoryEngine.cancelRunning()
             if (!queued) currentAssistantMsgId = null
             val err = failure
+            val toolsSnapshot = synchronized(toolCalls) { toolCalls.toList() }
+            // the finished exchange goes to the trajectory engine too, so hub frame syncs and later hub
+            // sends in this chat render the BYOM turns (with their tool cards) like any hub turn
+            trajectoryEngine.appendCompletedExchange(
+                convId = conv.id,
+                userText = userPrompt,
+                attachments = userAttachments,
+                clientMessageId = clientTag,
+                thought = thought.toString(),
+                toolCalls = toolsSnapshot,
+                assistantText = when {
+                    err != null && textOnly.isBlank() -> ""
+                    err != null -> textOnly.toString() + "\n\n⚠️ " + err
+                    else -> textOnly.toString()
+                },
+                modelId = _selectedModelId.value,
+                errorTitle = if (err != null && textOnly.isBlank()) L.agents.byom.byomFailed else null,
+                errorMessage = if (err != null && textOnly.isBlank()) err else null
+            )
             if (queued && err != null) {
                 failQueued(err)
             } else {
@@ -2596,24 +2805,26 @@ class AgyChatBackend(
                     refreshQueuedMessages(conv.id)
                 }
                 val finalContent = when {
-                    err != null && content.isBlank() -> formatStructuredErrorMessage(
+                    err != null && synchronized(live) { live.isBlank() } -> formatStructuredErrorMessage(
                         title = L.agents.byom.byomFailed,
                         userMessage = err,
                         shortError = err
                     )
-                    err != null -> content.toString() + "\n\n⚠️ " + err
-                    else -> content.toString()
+                    err != null -> synchronized(live) { live.toString() } + "\n\n⚠️ " + err
+                    else -> synchronized(live) { live.toString() }
                 }
                 updateAssistantMessage(
                     msgId = msgId,
                     content = finalContent,
                     thought = thought.toString().ifBlank { null },
+                    toolCalls = toolsSnapshot,
                     isStreaming = false,
                     forceImmediate = true
                 )
             }
         }
     }
+
 
     private fun formatStructuredErrorMessage(
         title: String,

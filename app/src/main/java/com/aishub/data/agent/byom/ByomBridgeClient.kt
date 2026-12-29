@@ -130,6 +130,9 @@ object ByomBridgeClient {
     /** The local OpenAI-compatible gateway the registered models are served on. */
     fun gatewayBaseUrl() = url("/gateway/v1")
 
+    /** The agent-loop endpoint: runs the tool-calling loop in the bridge and streams step events (SSE). */
+    fun agentUrl() = url("/agent")
+
     private suspend fun execute(req: Request): String = withContext(Dispatchers.IO) {
         AgyBridgeService.instance.client.newCall(req).execute().use { r ->
             val text = r.body?.string().orEmpty()

@@ -424,7 +424,7 @@ func main() {
 	// BYOM (bring your own model): OpenAI-compatible providers registered in Ai'sHub, re-served through a
 	// local gateway (/api/byom/gateway/v1) whose models join the Antigravity chats' model picker; the API
 	// keys stay in ~/.aishub/byom (0600) and are never returned by any endpoint
-	mux.Handle("/api/byom/", byom.NewManager(cfg.HomeDir))
+	mux.Handle("/api/byom/", byom.NewManager(cfg.HomeDir, cfg.WorkspaceDir))
 
 	// Custom AiShub plugins on disk: list, install (ZIP or GitHub repository), update, remove, export
 	pluginMgr := plugins.NewManager(cfg.HomeDir)
