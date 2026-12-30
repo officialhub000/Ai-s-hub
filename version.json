@@ -20,9 +20,10 @@
   ],
   "is_critical": false,
   "beta": {
-    "version_code": 157,
-    "version_name": "2.0.5-beta.20",
+    "version_code": 158,
+    "version_name": "2.0.5-beta.21",
     "changelog": [
+      "New Settings → Windows desktop page, separate from the Linux X11 desktop: download & install PocketNT (the Windows kernel app) from its GitHub releases with SHA-256 verification, open Windows, and pin it to the X11 desktop. PocketNT downloads Windows 11 itself on first launch (~14 GB, needs a license; ARM64 phones) — ARM64 Windows programs run natively, x64/32-bit through Prism, no virtual machine",
       "12 more connector presets in Settings → MCP: Airtable, Hugging Face, Tavily, Asana, monday.com, Zapier (8,000+ apps), Dropbox and MongoDB Atlas take a pasted token; Exa web search, DeepWiki repo docs and Twilio Docs need no key; ClickUp signs in with OAuth",
       "14 more connector presets in Settings → MCP: Google Slides, Chat, Tasks, People and Universal Search complete the Google Workspace set, plus Stripe, Cloudflare, Vercel, Sentry, Neon, GitLab, Atlassian, Context7 library docs and Microsoft Learn docs — the last two need no key at all",
       "New connector presets in Settings → MCP, like the connectors in ChatGPT and Claude: GitHub, Supabase, Notion, Linear, Figma, Canva, Google Drive, Gmail, Google Calendar, Google Docs, Google Sheets, and a Custom Connector for any MCP server. Paste the service's token (or sign in where the service allows it) and agents can use that service's tools",
