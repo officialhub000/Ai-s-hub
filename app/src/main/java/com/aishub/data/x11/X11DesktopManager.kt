@@ -16,6 +16,7 @@ import com.aishub.data.local.chroot.ChrootInstall
 import com.aishub.data.local.chroot.ChrootManager
 import com.aishub.data.local.chroot.ChrootSetup
 import com.aishub.data.updater.AppUpdateManager
+import com.aishub.data.windows.PocketNt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -115,7 +116,10 @@ object X11DesktopManager {
         // openbox: the fallback window manager when kwin cannot start (its binary fails to load on some installs)
         KDE("KDE Plasma", "plasma-desktop konsole dolphin openbox", "startplasma-x11"),
         // Cinnamon: a full desktop that does not use KDE's stack (kwin/kded/ksycoca) — the alternative when Plasma does not run
-        CINNAMON("Cinnamon", "cinnamon cinnamon-session", "cinnamon-session");
+        CINNAMON("Cinnamon", "cinnamon cinnamon-session", "cinnamon-session"),
+        // Windows through PocketNT (its own Android app, see data.windows.PocketNt): no Linux packages or
+        // session binary; "installed" below means the PocketNT app is present, and open/start launch it.
+        WINDOWS("Windows (PocketNT)", "", "");
 
         val startCommand: String get() = "dbus-launch --exit-with-session $sessionBinary"
     }
@@ -165,8 +169,11 @@ object X11DesktopManager {
         val appOk: Boolean get() = app?.sameProcess == true
         /** The chroot needs no companion: the app starts the X server itself. */
         val companionOk: Boolean get() = chroot || companion == neededCompanion
-        val desktopOk: Boolean get() = desktop in installedDesktops && dbusInstalled
-        val canStart: Boolean get() = appOk && companionOk && desktopOk
+        val desktopOk: Boolean get() =
+            if (desktop == Desktop.WINDOWS) desktop in installedDesktops
+            else desktop in installedDesktops && dbusInstalled
+        val canStart: Boolean get() =
+            if (desktop == Desktop.WINDOWS) desktopOk else appOk && companionOk && desktopOk
     }
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -269,7 +276,7 @@ object X11DesktopManager {
                     app = readAppInfo(ctx),
                     companion = null,
                     dbusInstalled = status["dbus-launch"] == "yes",
-                    installedDesktops = Desktop.entries.filter { d -> status[d.sessionBinary] == "yes" }.toSet(),
+                    installedDesktops = Desktop.entries.filter { d -> d != Desktop.WINDOWS && status[d.sessionBinary] == "yes" }.toSet() + if (PocketNt.isInstalled(ctx)) setOf(Desktop.WINDOWS) else emptySet(),
                     installedBrowsers = Browser.entries.filter { b -> status[b.binaryName] == "yes" }.toSet(),
                     running = running
                 )
@@ -292,7 +299,7 @@ object X11DesktopManager {
                 app = readAppInfo(ctx),
                 companion = companion,
                 dbusInstalled = File(bin, "dbus-launch").exists(),
-                installedDesktops = Desktop.entries.filter { d -> File(bin, d.sessionBinary).exists() }.toSet(),
+                installedDesktops = Desktop.entries.filter { d -> d != Desktop.WINDOWS && File(bin, d.sessionBinary).exists() }.toSet() + if (PocketNt.isInstalled(ctx)) setOf(Desktop.WINDOWS) else emptySet(),
                 installedBrowsers = Browser.entries.filter { b -> File(bin, b.binaryName).exists() }.toSet(),
                 running = running
             )
@@ -444,6 +451,7 @@ object X11DesktopManager {
         Desktop.MATE -> "mate-desktop-environment-core mate-terminal"
         Desktop.KDE -> "kde-plasma-desktop konsole dolphin openbox"
         Desktop.CINNAMON -> "cinnamon cinnamon-session"
+        Desktop.WINDOWS -> ""
     }
 
     private fun ubuntuPackages(desktop: Desktop): String =
@@ -451,6 +459,10 @@ object X11DesktopManager {
 
     fun installDesktop() = runTask(Task.DESKTOP) {
         val desktop = _state.value.desktop
+        if (desktop == Desktop.WINDOWS) {
+            report(L.x11.desktopManager.windowsInstallInWindowsPage)
+            return@runTask
+        }
         chroot?.let { install ->
             // KDE and Cinnamon take their recommended parts too: without them the session starts and paints
             // nothing (a black screen)
@@ -476,6 +488,10 @@ object X11DesktopManager {
      */
     fun deleteDesktop() = runTask(Task.DESKTOP) {
         val desktop = _state.value.desktop
+        if (desktop == Desktop.WINDOWS) {
+            report(L.x11.desktopManager.windowsUninstallInAndroidSettings)
+            return@runTask
+        }
         if (_state.value.running) {
             report(L.x11.desktopManager.turnOffTheDesktopBeforeDeletingIt, isError = true)
             return@runTask
@@ -528,6 +544,12 @@ object X11DesktopManager {
      * that, and when the desktop session fails, termux-x11 stops the server too.) Otherwise the end of its log says why.
      */
     fun start(context: Context) = runTask(Task.START) {
+        if (_state.value.desktop == Desktop.WINDOWS) {
+            withContext(Dispatchers.Main) {
+                if (!PocketNt.open(context)) report(L.x11.desktopManager.windowsInstallInWindowsPage, isError = true)
+            }
+            return@runTask
+        }
         chroot?.let { install ->
             if (startInChroot(install)) withContext(Dispatchers.Main) { open(context) }
             return@runTask
@@ -864,6 +886,10 @@ object X11DesktopManager {
     }
 
     fun open(context: Context) {
+        if (_state.value.desktop == Desktop.WINDOWS) {
+            if (!PocketNt.open(context)) report(L.x11.desktopManager.windowsInstallInWindowsPage, isError = true)
+            return
+        }
         val intent = context.packageManager.getLaunchIntentForPackage(X11_PACKAGE)
         if (intent == null) {
             report(L.x11.desktopManager.termuxX11IsNotInstalled, isError = true)
@@ -875,6 +901,10 @@ object X11DesktopManager {
 
     /** Closes the Termux:X11 window and stops the X server; the desktop's programs exit with it. */
     fun stop(context: Context) = scope.launch {
+        if (_state.value.desktop == Desktop.WINDOWS) {
+            report(L.x11.desktopManager.windowsKeepsRunning)
+            return@launch
+        }
         stopRequested = true
         try {
             runCatching {

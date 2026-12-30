@@ -36,6 +36,7 @@ import com.aishub.data.x11.X11DesktopManager
 import com.aishub.data.x11.X11DesktopManager.Browser
 import com.aishub.data.x11.X11DesktopManager.Desktop
 import com.aishub.data.x11.X11DesktopManager.Task
+import com.aishub.data.windows.PocketNt
 import com.aishub.theme.QuotaGreen
 import com.aishub.ui.components.bouncyVerticalScroll
 import kotlinx.coroutines.delay
@@ -96,7 +97,7 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
             Hint(L.common.checking)
             return@Column
         }
-        if (!state.bootstrapInstalled) {
+        if (!state.bootstrapInstalled && state.desktop != Desktop.WINDOWS) {
             Card(shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = cardBg), border = cardBorder) {
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(L.settings.x11Desktop.installTheLinuxEnvironmentFirst, fontSize = 14.5.sp, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
@@ -106,6 +107,8 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
             return@Column
         }
 
+        // Windows (PocketNT) needs no Termux:X11 parts: only Steps 3-4 (the desktop picker) apply to it
+        if (state.desktop != Desktop.WINDOWS) {
         // Step 1: the Termux:X11 app (shows the desktop)
         val app = state.app
         StepCard(
@@ -188,6 +191,7 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
             }
             TaskOutput(state, Task.COMPANION)
         }
+        }
 
         // Step 3: a desktop
         StepCard(3, L.settings.x11Desktop.desktop, if (state.desktopOk) L.common.installed else null, cardBg, cardBorder) {
@@ -203,16 +207,29 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
                 }
             }
             Hint(
-                when (state.desktop) {
-                    Desktop.XFCE -> L.settings.x11Desktop.xfceIsAFullLightDesktop
-                    Desktop.LXQT -> L.settings.x11Desktop.lxqtIsALightQtDesktop
-                    Desktop.MATE -> "MATE is the classic GNOME 2 style desktop: simple menus, light on memory. "
-                    Desktop.KDE -> "KDE Plasma is the most complete desktop, with many settings and effects. It is the heaviest: best on phones with 8 GB of memory or more. "
-                    Desktop.CINNAMON -> L.settings.x11Desktop.cinnamonIsAFullTraditionalDesktop
-                } + if (state.chroot) L.settings.x11Desktop.itComesFromUbuntuAptAnd else L.settings.x11Desktop.itComesFromX11RepoAnd
+                if (state.desktop == Desktop.WINDOWS) L.settings.x11Desktop.windowsHint else
+                    when (state.desktop) {
+                        Desktop.XFCE -> L.settings.x11Desktop.xfceIsAFullLightDesktop
+                        Desktop.LXQT -> L.settings.x11Desktop.lxqtIsALightQtDesktop
+                        Desktop.MATE -> "MATE is the classic GNOME 2 style desktop: simple menus, light on memory. "
+                        Desktop.KDE -> "KDE Plasma is the most complete desktop, with many settings and effects. It is the heaviest: best on phones with 8 GB of memory or more. "
+                        Desktop.CINNAMON -> L.settings.x11Desktop.cinnamonIsAFullTraditionalDesktop
+                        Desktop.WINDOWS -> ""
+                    } + if (state.chroot) L.settings.x11Desktop.itComesFromUbuntuAptAnd else L.settings.x11Desktop.itComesFromX11RepoAnd
             )
             var deleteConfirm by remember { mutableStateOf(false) }
-            if (state.desktop in state.installedDesktops) {
+            if (state.desktop == Desktop.WINDOWS) {
+                // Windows is PocketNT, its own Android app: no packages here to install or delete
+                if (state.desktop in state.installedDesktops) {
+                    Button(enabled = !busy, onClick = { PocketNt.open(context) }) {
+                        Icon(Icons.Outlined.DesktopWindows, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.windows.openWindows)
+                    }
+                } else {
+                    Button(enabled = !busy, onClick = { onNavigate(SettingsSection.WINDOWS_DESKTOP) }) {
+                        Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.downloadPocketnt)
+                    }
+                }
+            } else if (state.desktop in state.installedDesktops) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(enabled = !busy, onClick = X11DesktopManager::installDesktop) {
                         Icon(Icons.Outlined.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
@@ -246,7 +263,19 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
 
         // Step 4: start / open / stop
         StepCard(4, L.settings.x11Desktop.startTheDesktop, if (state.running) L.common.running else null, cardBg, cardBorder) {
-            if (state.running) {
+            if (state.desktop == Desktop.WINDOWS) {
+                if (state.desktop in state.installedDesktops) {
+                    Button(enabled = !busy, onClick = { PocketNt.open(context) }) {
+                        Icon(Icons.Outlined.DesktopWindows, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.windows.openWindows)
+                    }
+                    Hint(L.settings.x11Desktop.windowsRunningHint)
+                } else {
+                    Button(enabled = !busy, onClick = { onNavigate(SettingsSection.WINDOWS_DESKTOP) }) {
+                        Icon(Icons.Outlined.Download, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.x11Desktop.setUpWindows)
+                    }
+                    Hint(L.settings.x11Desktop.windowsNotInstalledHint)
+                }
+            } else if (state.running) {
                 Hint(if (state.chroot) "The X server is running on display :0, shared with the Ubuntu chroot. Programs started in the chroot's terminal with DISPLAY=:0 show up on the desktop."
                     else "The X server is running on display :0. Programs started from the terminal with DISPLAY=:0 show up on the desktop.")
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
