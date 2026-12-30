@@ -20,9 +20,10 @@
   ],
   "is_critical": false,
   "beta": {
-    "version_code": 159,
-    "version_name": "2.0.5-beta.22",
+    "version_code": 160,
+    "version_name": "2.0.5-beta.23",
     "changelog": [
+      "Windows, everywhere in Ai'sHub: put Windows 11 (PocketNT) on your home screen, find it in the app icon's long-press menu, or open it from the new Windows Quick Settings tile — each opens PocketNT directly, or this app's Windows desktop page while PocketNT is not installed yet",
       "Windows joined the desktop picker: Settings → X11 Desktop now lists Windows next to XFCE, LXQt, MATE, KDE Plasma and Cinnamon. Choosing it opens PocketNT (real Windows 11 programs on your phone, no virtual machine) instead of starting a Linux session; if PocketNT isn't installed yet, Set up Windows takes you to the Windows desktop page to download it (SHA-256 checked)",
       "New Settings → Windows desktop page, separate from the Linux X11 desktop: download & install PocketNT (the Windows kernel app) from its GitHub releases with SHA-256 verification, open Windows, and pin it to the X11 desktop. PocketNT downloads Windows 11 itself on first launch (~14 GB, needs a license; ARM64 phones) — ARM64 Windows programs run natively, x64/32-bit through Prism, no virtual machine",
       "12 more connector presets in Settings → MCP: Airtable, Hugging Face, Tavily, Asana, monday.com, Zapier (8,000+ apps), Dropbox and MongoDB Atlas take a pasted token; Exa web search, DeepWiki repo docs and Twilio Docs need no key; ClickUp signs in with OAuth",

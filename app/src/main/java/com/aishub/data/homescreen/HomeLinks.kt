@@ -66,6 +66,8 @@ object HomeLinks {
         data object Jarvis : Target
         data object FloatingChat : Target
         data object MiniApps : Target
+        /** Windows 11 through PocketNT: opens PocketNT itself, or this app's Windows desktop page while it is not installed yet. */
+        data object Windows : Target
         /** Settings; [section] a SettingsSection name (null: the main page). */
         data class Settings(val section: String? = null) : Target
     }
@@ -87,6 +89,7 @@ object HomeLinks {
             Target.Jarvis -> b.authority("jarvis")
             Target.FloatingChat -> b.authority("float")
             Target.MiniApps -> b.authority("miniapps")
+            Target.Windows -> b.authority("windows")
             is Target.Settings -> {
                 b.authority("settings")
                 target.section?.let { b.appendPath(it.lowercase()) }
@@ -117,6 +120,7 @@ object HomeLinks {
                 "jarvis" -> Target.Jarvis
                 "float" -> Target.FloatingChat
                 "miniapps" -> Target.MiniApps
+                "windows" -> Target.Windows
                 "settings" -> Target.Settings(seg.getOrNull(0)?.uppercase())
                 else -> null
             }

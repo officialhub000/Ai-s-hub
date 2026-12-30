@@ -10,6 +10,7 @@ import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import com.aishub.data.windows.PocketNt
 import com.aishub.domain.model.AgentKind
 import com.aishub.i18n.L
 
@@ -104,6 +105,34 @@ object HomeShortcuts {
                 .setIntent(HomeLinks.intent(context, HomeLinks.Target.Web(url)))
                 .build()
         )
+
+    private const val WINDOWS_ID = "windows:pocketnt"
+
+    /**
+     * The "Windows 11" shortcut: PocketNT itself when it is installed (its own icon), else a Windows glyph that
+     * opens Settings → Windows desktop, where PocketNT is downloaded. One fixed id, so re-adding updates the
+     * existing icon instead of piling up copies.
+     */
+    fun windowsInfo(context: Context, rank: Int? = null): ShortcutInfoCompat {
+        val icon = PocketNt.iconBitmap(context)?.let { IconCompat.createWithBitmap(it) }
+            ?: HomeIcons.glyphIcon(context, 0xFF2563EB.toInt(), com.aishub.R.drawable.ic_home_windows)
+        return ShortcutInfoCompat.Builder(context, WINDOWS_ID)
+            .setShortLabel(L.settings.windows.homeShortcut.take(24))
+            .setLongLabel(L.settings.windows.homeShortcut.take(40))
+            .setIcon(icon)
+            .setIntent(HomeLinks.intent(context, HomeLinks.Target.Windows))
+            .apply { if (rank != null) setRank(rank) }
+            .build()
+    }
+
+    /** Asks the launcher to place the Windows shortcut on the home screen. False when it can't. */
+    fun pinWindows(context: Context): Boolean = pin(context, windowsInfo(context))
+
+    /** "Windows 11" in the launcher's long-press menu of the app icon (it can be dragged to the home screen too). */
+    fun publishWindowsShortcut(context: Context) {
+        runCatching { ShortcutManagerCompat.pushDynamicShortcut(context, windowsInfo(context)) }
+            .onFailure { Log.w(TAG, "windows shortcut: ${it.message}") }
+    }
 
     private fun pin(context: Context, info: ShortcutInfoCompat): Boolean {
         if (!canPin(context)) {

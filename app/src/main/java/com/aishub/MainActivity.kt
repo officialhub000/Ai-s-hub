@@ -115,6 +115,8 @@ class MainActivity : ComponentActivity() {
         })
         com.aishub.data.voice.AgyVoicePreferences.init(this)
         com.aishub.data.voice.VoiceCallLauncher.publishShortcut(this)
+        // Windows 11 (PocketNT) gets its entry in the app icon's long-press menu too (opens PocketNT, or its page)
+        com.aishub.data.homescreen.HomeShortcuts.publishWindowsShortcut(this)
         com.aishub.ui.voice.AgyVoiceBubble.attach(this)
 
         // Back that no screen handles (the chat root) puts the app in the background instead of closing it, on every

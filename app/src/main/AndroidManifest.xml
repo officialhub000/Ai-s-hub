@@ -349,6 +349,18 @@
             </intent-filter>
         </service>
 
+        <!-- Windows (PocketNT) Quick Settings tile: one tap opens Windows 11 from anywhere -->
+        <service
+            android:name="com.aishub.data.windows.WindowsTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_home_windows"
+            android:label="Windows"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <!-- Voice call tile / shortcut: invisible screen that starts the call while it is in front, then closes -->
         <activity
             android:name="com.aishub.data.voice.VoiceCallLaunchActivity"
