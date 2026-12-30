@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.sp
 import com.aishub.data.agent.byom.ByomBridgeClient
 import com.aishub.data.agent.byom.ByomModel
 import com.aishub.data.agent.byom.ByomProviders
+import com.aishub.data.agent.opencode.FreeNoKeyProviders
 import com.aishub.data.agent.opencode.OpenCodeBridgeClient
 import com.aishub.data.agent.opencode.OpenCodeCustomModel
 import com.aishub.data.agent.opencode.OpenCodeCustomProvider
