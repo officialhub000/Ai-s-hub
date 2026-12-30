@@ -172,6 +172,7 @@ enum class SettingsSection(private val titleText: () -> String, private val subt
     ANDROID_ON_DESKTOP({ "Android apps on the desktop" }, { "Your phone's apps in the Linux menu and dock" }),
     DESKTOP_TOOLS({ "Desktop tools" }, { "Touch-friendly layout, clipboard and snapshots" }),
     LINUX_STORAGE({ "Linux storage" }, { "Space used by Linux, and cleaning up" }),
+    WINDOWS_DESKTOP({ L.settings.dialog.windowsDesktop }, { L.settings.dialog.runWindowsProgramsPocketnt }),
     UPDATES({ L.settings.dialog.updates }, { L.settings.dialog.betaUpdatesAndHowOftenAishub }),
     TROUBLESHOOT({ L.settings.dialog.troubleshoot }, { L.settings.dialog.troubleshootSubtitle }),
     CHANGELOG({ L.settings.dialog.whatsNew }, { L.settings.dialog.everyAishubVersionAndWhatChanged }),
@@ -202,7 +203,7 @@ enum class SettingsSection(private val titleText: () -> String, private val subt
         CODEX_PAGE -> CODEX
         TERMUX_API -> TERMUX_SUPPORT
         // with the Ubuntu chroot the X11 row is on the main page (Termux Support is Termux-only there)
-        X11_DESKTOP -> if (chrootRunsPhone()) MAIN else TERMUX_SUPPORT
+        X11_DESKTOP, WINDOWS_DESKTOP -> if (chrootRunsPhone()) MAIN else TERMUX_SUPPORT
         LINUX_APP_STORE, LINUX_DISTROS, ANDROID_ON_DESKTOP, DESKTOP_TOOLS, LINUX_STORAGE -> X11_DESKTOP
         REA_GROUPS -> REA
         UBUNTU_CHROOT -> SERVERS
@@ -897,6 +898,7 @@ fun SettingsDialog(
                         onOpenAdbConnect = { currentSection = SettingsSection.ADB_CONNECT },
                         onNavigate = { currentSection = it }
                     )
+                    SettingsSection.WINDOWS_DESKTOP -> WindowsDesktopScreen(cardBg = cardBg, cardBorder = cardBorder)
                     SettingsSection.LINUX_APP_STORE -> LinuxAppStoreScreen(cardBg = cardBg, cardBorder = cardBorder, onNavigate = { currentSection = it })
                     SettingsSection.LINUX_DISTROS -> LinuxDistrosScreen(cardBg = cardBg, cardBorder = cardBorder)
                     SettingsSection.ANDROID_ON_DESKTOP -> AndroidOnDesktopScreen(cardBg = cardBg, cardBorder = cardBorder)
@@ -955,6 +957,7 @@ private val SETTINGS_SEARCH_HIDDEN = setOf(
 private val SETTINGS_SEARCH_ALIASES: Map<SettingsSection, String> = mapOf(
     SettingsSection.UTILITIES to "cache storage clear free up space gigabytes",
     SettingsSection.X11_DESKTOP to "linux desktop plasma cinnamon xfce mate lxqt display termux x11",
+    SettingsSection.WINDOWS_DESKTOP to "windows pocketnt pc exe microsoft desktop",
     SettingsSection.TERMINAL to "shell keyboard ssh fonts cursor colors",
     SettingsSection.LANGUAGE to "translation bangla bengali hindi urdu",
     SettingsSection.THEMES to "dark mode light night amoled",
@@ -1216,6 +1219,7 @@ private fun MainSettingsMenu(
                 // works (Termux Support is Termux-only there), so its row takes the place of the menu
                 if (chrootRunsPhone()) rememberX11Row(onNavigate)
                 else row(SettingsSection.TERMUX_SUPPORT, Icons.Outlined.Cable, c.accentIndigo),
+                if (chrootRunsPhone()) row(SettingsSection.WINDOWS_DESKTOP, Icons.Outlined.LaptopWindows, c.accentIndigo) else null,
                 // Utilities: the storage & cache tool
                 row(SettingsSection.UTILITIES, Icons.Outlined.Handyman, c.accentTeal),
                 row(SettingsSection.DIAGNOSTICS, Icons.Outlined.Speed, c.success,
@@ -1320,7 +1324,9 @@ private fun TermuxSupportMenu(
                 SettingsRowItem(Icons.Outlined.Api, c.accentTeal, SettingsSection.TERMUX_API.title,
                     apiMode) { onNavigate(SettingsSection.TERMUX_API) },
                 SettingsRowItem(Icons.Outlined.DesktopWindows, c.accentIndigo, SettingsSection.X11_DESKTOP.title,
-                    x11Value, x11Color) { onNavigate(SettingsSection.X11_DESKTOP) }
+                    x11Value, x11Color) { onNavigate(SettingsSection.X11_DESKTOP) },
+                SettingsRowItem(Icons.Outlined.LaptopWindows, c.accentIndigo, SettingsSection.WINDOWS_DESKTOP.title,
+                    null, null) { onNavigate(SettingsSection.WINDOWS_DESKTOP) }
             )
         )
     )
