@@ -1,5 +1,6 @@
 package com.aishub.ui.agents
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -40,6 +41,7 @@ import androidx.compose.ui.unit.sp
 import com.aishub.data.agent.byom.ByomBridgeClient
 import com.aishub.data.agent.byom.ByomModel
 import com.aishub.data.agent.byom.ByomProviders
+import com.aishub.data.agent.opencode.FreeNoKeyProviders
 import com.aishub.data.agent.opencode.OpenCodeBridgeClient
 import com.aishub.data.agent.opencode.OpenCodeCustomModel
 import com.aishub.data.agent.opencode.OpenCodeCustomProvider
@@ -197,6 +199,27 @@ fun ByomSettingsCard(modifier: Modifier = Modifier) {
                 if (busy) CircularProgressIndicator(Modifier.padding(2.dp), strokeWidth = 2.dp)
             }
             Text(L.agents.byom.subtitle, fontSize = 12.sp, color = subtle)
+
+            // one tap fills name + URL of a known free provider; only the key stays to paste (none needed for Kilo / APIsFreeLLM)
+            Text(L.agents.byom.quickProviders, fontSize = 12.sp, color = subtle)
+            Row(Modifier.horizontalScroll(rememberScrollState())) {
+                val quickProviders = listOf(
+                    "Free Ai" to "https://www.freeai.com/api/v1",
+                    "Kilo Free" to FreeNoKeyProviders.KILO.baseUrl,
+                    "APIsFreeLLM" to FreeNoKeyProviders.APISFREELLM.baseUrl,
+                    "OpenRouter" to "https://openrouter.ai/api/v1",
+                    "Groq" to "https://api.groq.com/openai/v1",
+                    "Gemini" to "https://generativelanguage.googleapis.com/v1beta/openai",
+                    "ZenMux" to "https://zenmux.ai/api/v1"
+                )
+                quickProviders.forEach { (n, u) ->
+                    TextButton(onClick = {
+                        name = n; baseUrl = u
+                        fetched = emptyList(); checked = emptySet()
+                        report = emptyList(); error = null
+                    }) { Text(n) }
+                }
+            }
 
             OutlinedTextField(
                 value = name, onValueChange = { name = it },

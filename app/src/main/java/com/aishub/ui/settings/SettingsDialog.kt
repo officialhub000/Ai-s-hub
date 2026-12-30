@@ -3197,6 +3197,9 @@ private fun McpSubScreen(
             val deviceHeaders = if (deviceId.isNotBlank()) mapOf("X-Device-Id" to deviceId) else emptyMap()
             fun localSpec(name: String, path: String) =
                 com.aishub.domain.model.McpServerSpec(serverName = name, serverUrl = "$local$path", headers = deviceHeaders)
+            // hosted connectors: the editor opens with the server URL filled and an Authorization header to paste a token into
+            fun remoteSpec(name: String, url: String) =
+                com.aishub.domain.model.McpServerSpec(serverName = name, serverUrl = url, headers = mapOf("Authorization" to "Bearer "))
             // Already added (the plugin developer also under its old name): edit that one instead of adding a duplicate
             fun existing(spec: com.aishub.domain.model.McpServerSpec) = mcpServers.firstOrNull {
                 it.name == spec.serverName || (bridge.isDeveloperMcpName(spec.serverName) && bridge.isDeveloperMcpName(it.name))
@@ -3218,6 +3221,33 @@ private fun McpSubScreen(
                 McpPreset(L.common.language, L.settings.dialog.translateTheAppAddLanguages, Icons.Outlined.Translate, com.aishub.theme.AppColors.accentTeal, localSpec(bridge.LANGUAGE_MCP_NAME, "/language")),
                 McpPreset(L.common.stitch, L.settings.dialog.googleStitchUiDesignApiKey, Icons.Outlined.Palette, com.aishub.theme.AppColors.accentPink,
                     com.aishub.domain.model.McpServerSpec(serverName = "stitch", serverUrl = "https://stitch.googleapis.com/mcp", headers = mapOf("X-Goog-Api-Key" to ""))),
+                // Hosted connectors (remote MCP, like ChatGPT/Claude connectors): paste the service's token in the editor's
+                // Authorization header. Google Workspace servers take an OAuth access token from the user's own Google Cloud
+                // client; Figma's server only signs in its catalog clients (OAuth), so it opens without a header.
+                McpPreset("GitHub", L.settings.dialog.connectorGithubSubtitle, Icons.Outlined.Code, GeminiPurple,
+                    remoteSpec("github", "https://api.githubcopilot.com/mcp/")),
+                McpPreset("Supabase", L.settings.dialog.connectorSupabaseSubtitle, Icons.Outlined.Storage, QuotaGreen,
+                    remoteSpec("supabase", "https://mcp.supabase.com/mcp")),
+                McpPreset("Notion", L.settings.dialog.connectorNotionSubtitle, Icons.Outlined.Description, com.aishub.theme.AppColors.warning,
+                    remoteSpec("notion", "https://mcp.notion.com/mcp")),
+                McpPreset("Linear", L.settings.dialog.connectorLinearSubtitle, Icons.Outlined.Assignment, com.aishub.theme.AppColors.accentPink,
+                    remoteSpec("linear", "https://mcp.linear.app/mcp")),
+                McpPreset("Figma", L.settings.dialog.connectorFigmaSubtitle, Icons.Outlined.DesignServices, com.aishub.theme.AppColors.accentPink,
+                    com.aishub.domain.model.McpServerSpec(serverName = "figma", serverUrl = "https://mcp.figma.com/mcp")),
+                McpPreset("Canva", L.settings.dialog.connectorCanvaSubtitle, Icons.Outlined.Image, ClaudeTerracotta,
+                    remoteSpec("canva", "https://api.canva.com/connect/v1/mcp")),
+                McpPreset("Google Drive", L.settings.dialog.connectorDriveSubtitle, Icons.Outlined.FolderOpen, GeminiBlue,
+                    remoteSpec("google-drive", "https://drivemcp.googleapis.com/mcp/v1")),
+                McpPreset("Gmail", L.settings.dialog.connectorGmailSubtitle, Icons.Outlined.Email, ClaudeTerracotta,
+                    remoteSpec("gmail", "https://gmailmcp.googleapis.com/mcp/v1")),
+                McpPreset("Google Calendar", L.settings.dialog.connectorCalendarSubtitle, Icons.Outlined.DateRange, com.aishub.theme.AppColors.accentTeal,
+                    remoteSpec("google-calendar", "https://calendarmcp.googleapis.com/mcp/v1")),
+                McpPreset("Google Docs", L.settings.dialog.connectorDocsSubtitle, Icons.Outlined.Article, GeminiBlue,
+                    remoteSpec("google-docs", "https://docsmcp.googleapis.com/mcp/v1")),
+                McpPreset("Google Sheets", L.settings.dialog.connectorSheetsSubtitle, Icons.Outlined.TableChart, QuotaGreen,
+                    remoteSpec("google-sheets", "https://sheetsmcp.googleapis.com/mcp/v1")),
+                McpPreset("Custom Connector", L.settings.dialog.connectorCustomSubtitle, Icons.Outlined.Link, GeminiPurple,
+                    com.aishub.domain.model.McpServerSpec(serverName = "custom-connector", serverUrl = "")),
                 // REA runs in the terminal's proot-distro Ubuntu; the tile picks its tool groups
                 McpPreset("REA", L.settings.dialog.reverseEngineeringApkNative, Icons.Outlined.BugReport, com.aishub.theme.AppColors.accentPink, null,
                     onClick = { showReaDialog = true },
