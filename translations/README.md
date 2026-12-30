@@ -27,7 +27,7 @@ tap the language to show the app in it.
 | Pirate English (TEST) · Test only, not for use | Pirate Speak | 55% | Ai'sHub | [en-pirate-test](languages/en/en-pirate-test.json) |
 | Russian | Русский | 83% | [kuprizzz](https://github.com/Selyrith) | [ru](languages/ru/ru.json) |
 | Turkish | Türkçe | 85% | [muazzezwq](https://github.com/muazzezwq) | [turkish](languages/tr/turkish.json) |
-| Vietnamese | Tiếng Việt | 85% | Ai'sHub AI, [anhthao121](https://github.com/anhthao121) | [vi](languages/vi/vi.json) |
+| Vietnamese | Tiếng Việt | 86% | Ai'sHub AI, [anhthao121](https://github.com/anhthao121) | [vi](languages/vi/vi.json) |
 <!-- languages:end -->
 
 The table and [`index.json`](index.json) are rebuilt automatically after every change.
