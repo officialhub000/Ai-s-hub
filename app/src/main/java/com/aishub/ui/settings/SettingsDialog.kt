@@ -3200,6 +3200,9 @@ private fun McpSubScreen(
             // hosted connectors: the editor opens with the server URL filled and an Authorization header to paste a token into
             fun remoteSpec(name: String, url: String) =
                 com.aishub.domain.model.McpServerSpec(serverName = name, serverUrl = url, headers = mapOf("Authorization" to "Bearer "))
+            // same, with a non-Bearer scheme (Sentry wants "Sentry-Bearer <token>")
+            fun remoteTokenSpec(name: String, url: String, authorization: String) =
+                com.aishub.domain.model.McpServerSpec(serverName = name, serverUrl = url, headers = mapOf("Authorization" to authorization))
             // Already added (the plugin developer also under its old name): edit that one instead of adding a duplicate
             fun existing(spec: com.aishub.domain.model.McpServerSpec) = mcpServers.firstOrNull {
                 it.name == spec.serverName || (bridge.isDeveloperMcpName(spec.serverName) && bridge.isDeveloperMcpName(it.name))
@@ -3248,6 +3251,37 @@ private fun McpSubScreen(
                     remoteSpec("google-sheets", "https://sheetsmcp.googleapis.com/mcp/v1")),
                 McpPreset("Custom Connector", L.settings.dialog.connectorCustomSubtitle, Icons.Outlined.Link, GeminiPurple,
                     com.aishub.domain.model.McpServerSpec(serverName = "custom-connector", serverUrl = "")),
+                // The rest of Google Workspace (same OAuth-token sign-in as Drive/Gmail above)
+                McpPreset("Google Slides", L.settings.dialog.connectorSlidesSubtitle, Icons.Outlined.Slideshow, GeminiBlue,
+                    remoteSpec("google-slides", "https://slidesmcp.googleapis.com/mcp/v1")),
+                McpPreset("Google Chat", L.settings.dialog.connectorChatSubtitle, Icons.Outlined.Forum, com.aishub.theme.AppColors.accentTeal,
+                    remoteSpec("google-chat", "https://chatmcp.googleapis.com/mcp/v1")),
+                McpPreset("Google Tasks", L.settings.dialog.connectorTasksSubtitle, Icons.Outlined.TaskAlt, QuotaGreen,
+                    remoteSpec("google-tasks", "https://tasksmcp.googleapis.com/mcp/v1")),
+                McpPreset("Google People", L.settings.dialog.connectorPeopleSubtitle, Icons.Outlined.People, com.aishub.theme.AppColors.warning,
+                    remoteSpec("google-people", "https://people.googleapis.com/mcp/v1")),
+                McpPreset("Universal Search", L.settings.dialog.connectorUniversalSearchSubtitle, Icons.Outlined.ManageSearch, GeminiPurple,
+                    remoteSpec("workspace-search", "https://workspacemcp.googleapis.com/mcp/v1")),
+                // Developer and business services with official hosted MCP servers
+                McpPreset("Stripe", L.settings.dialog.connectorStripeSubtitle, Icons.Outlined.Payments, GeminiPurple,
+                    remoteSpec("stripe", "https://mcp.stripe.com")),
+                McpPreset("Cloudflare", L.settings.dialog.connectorCloudflareSubtitle, Icons.Outlined.Cloud, com.aishub.theme.AppColors.warning,
+                    remoteSpec("cloudflare", "https://mcp.cloudflare.com/mcp")),
+                McpPreset("Vercel", L.settings.dialog.connectorVercelSubtitle, Icons.Outlined.RocketLaunch, ClaudeTerracotta,
+                    com.aishub.domain.model.McpServerSpec(serverName = "vercel", serverUrl = "https://mcp.vercel.com")),
+                McpPreset("Sentry", L.settings.dialog.connectorSentrySubtitle, Icons.Outlined.BugReport, com.aishub.theme.AppColors.accentPink,
+                    remoteTokenSpec("sentry", "https://mcp.sentry.dev/mcp", "Sentry-Bearer ")),
+                McpPreset("Neon", L.settings.dialog.connectorNeonSubtitle, Icons.Outlined.Storage, QuotaGreen,
+                    remoteSpec("neon", "https://mcp.neon.tech/mcp")),
+                McpPreset("GitLab", L.settings.dialog.connectorGitlabSubtitle, Icons.Outlined.Merge, com.aishub.theme.AppColors.accentAlt,
+                    remoteSpec("gitlab", "https://gitlab.com/api/v4/mcp")),
+                McpPreset("Atlassian", L.settings.dialog.connectorAtlassianSubtitle, Icons.Outlined.Work, GeminiBlue,
+                    remoteSpec("atlassian", "https://mcp.atlassian.com/v2/mcp")),
+                // Documentation servers that need no token to start (Context7 accepts an optional key for higher limits)
+                McpPreset("Context7", L.settings.dialog.connectorContext7Subtitle, Icons.Outlined.MenuBook, com.aishub.theme.AppColors.accentTeal,
+                    com.aishub.domain.model.McpServerSpec(serverName = "context7", serverUrl = "https://mcp.context7.com/mcp")),
+                McpPreset("Microsoft Learn", L.settings.dialog.connectorLearnSubtitle, Icons.Outlined.School, com.aishub.theme.AppColors.accentAlt,
+                    com.aishub.domain.model.McpServerSpec(serverName = "microsoft-learn", serverUrl = "https://learn.microsoft.com/api/mcp")),
                 // REA runs in the terminal's proot-distro Ubuntu; the tile picks its tool groups
                 McpPreset("REA", L.settings.dialog.reverseEngineeringApkNative, Icons.Outlined.BugReport, com.aishub.theme.AppColors.accentPink, null,
                     onClick = { showReaDialog = true },
