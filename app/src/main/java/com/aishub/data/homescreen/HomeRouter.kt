@@ -5,7 +5,6 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.lifecycleScope
 import com.aishub.data.preferences.AuthPreferences
-import com.aishub.data.windows.PocketNt
 import com.aishub.data.run.RunPanel
 import com.aishub.ui.browser.BrowserSessionManager
 import com.aishub.ui.chat.ChatViewModel
@@ -66,13 +65,6 @@ object HomeRouter {
             is HomeLinks.Target.Settings -> {
                 vm.requestViewMode("CHAT")
                 vm.requestSettingsSection(target.section ?: "MAIN")
-            }
-            is HomeLinks.Target.Windows -> {
-                // PocketNT is its own app: open it right away; without it, this app's Windows desktop page (its setup)
-                if (!(trusted && PocketNt.isInstalled(activity) && PocketNt.open(activity))) {
-                    vm.requestViewMode("CHAT")
-                    vm.requestSettingsSection("WINDOWS_DESKTOP")
-                }
             }
             // these open without the app (HomeLaunchActivity); reaching here means the app was asked to show itself
             HomeLinks.Target.FloatingChat -> vm.requestViewMode("CHAT")

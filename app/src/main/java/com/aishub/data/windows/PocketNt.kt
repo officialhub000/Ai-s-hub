@@ -64,17 +64,6 @@ object PocketNt {
         }.getOrDefault(false)
     }
 
-    /** PocketNT's launcher icon as a bitmap (for AiShub's Windows shortcut), or null when it is not installed. */
-    fun iconBitmap(context: Context): android.graphics.Bitmap? = runCatching {
-        val drawable = context.packageManager.getApplicationIcon(PACKAGE)
-        val size = 192
-        val bmp = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888)
-        val canvas = android.graphics.Canvas(bmp)
-        drawable.setBounds(0, 0, size, size)
-        drawable.draw(canvas)
-        bmp
-    }.getOrNull()
-
     /** The newest PocketNT release and its APK, from GitHub's API. */
     suspend fun latestRelease(): Result<Release> = withContext(Dispatchers.IO) {
         runCatching {

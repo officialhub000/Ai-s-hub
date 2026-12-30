@@ -36,7 +36,6 @@ import com.aishub.data.x11.X11DesktopManager
 import com.aishub.data.x11.X11DesktopManager.Browser
 import com.aishub.data.x11.X11DesktopManager.Desktop
 import com.aishub.data.x11.X11DesktopManager.Task
-import com.aishub.data.homescreen.HomeShortcuts
 import com.aishub.data.windows.PocketNt
 import com.aishub.theme.QuotaGreen
 import com.aishub.ui.components.bouncyVerticalScroll
@@ -268,9 +267,6 @@ fun X11DesktopScreen(cardBg: Color, cardBorder: BorderStroke, onOpenAdbConnect: 
                 if (state.desktop in state.installedDesktops) {
                     Button(enabled = !busy, onClick = { PocketNt.open(context) }) {
                         Icon(Icons.Outlined.DesktopWindows, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.windows.openWindows)
-                    }
-                    OutlinedButton(enabled = !busy, onClick = { HomeShortcuts.pinWindows(context) }) {
-                        Icon(Icons.Outlined.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.windows.addHomeShortcut)
                     }
                     Hint(L.settings.x11Desktop.windowsRunningHint)
                 } else {

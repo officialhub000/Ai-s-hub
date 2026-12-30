@@ -28,7 +28,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aishub.data.local.StorageSpace
 import com.aishub.data.updater.AppUpdateManager
-import com.aishub.data.homescreen.HomeShortcuts
 import com.aishub.data.windows.PocketNt
 import com.aishub.data.x11.AndroidAppsBridge
 import com.aishub.theme.QuotaGreen
@@ -145,11 +144,6 @@ fun WindowsDesktopScreen(cardBg: Color, cardBorder: BorderStroke) {
                         Icon(Icons.Outlined.DesktopWindows, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.windows.openWindows)
                     }
                 }
-                // Windows on the home screen / app-icon menu / Quick Settings tile: opens PocketNT itself
-                OutlinedButton(enabled = !busy, onClick = { HomeShortcuts.pinWindows(context) }) {
-                    Icon(Icons.Outlined.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(L.settings.windows.addHomeShortcut)
-                }
-                WinHint(L.settings.windows.homeShortcutHint)
             }
         }
 

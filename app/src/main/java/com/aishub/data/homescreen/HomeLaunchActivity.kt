@@ -9,7 +9,6 @@ import com.aishub.MainActivity
 import com.aishub.TerminalActivity
 import com.aishub.data.jarvis.JarvisLauncher
 import com.aishub.data.security.AppIntentKey
-import com.aishub.data.windows.PocketNt
 import com.aishub.i18n.L
 import com.aishub.data.jarvis.JarvisTalkActivity
 import com.aishub.data.voice.VoiceCallLaunchActivity
@@ -70,9 +69,6 @@ class HomeLaunchActivity : Activity() {
             is HomeLinks.Target.Script ->
                 if (!target.background) openApp(intent)
                 else if (trusted) HomeScripts.runInBackground(this, target)
-            HomeLinks.Target.Windows ->
-                // PocketNT is its own app: open it right away; without it, the app shows its Windows page (the setup)
-                if (trusted && PocketNt.isInstalled(this)) PocketNt.open(this) else openApp(intent)
             else -> openApp(intent)
         }
     }
