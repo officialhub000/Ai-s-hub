@@ -189,7 +189,14 @@ object FreeNoKeyProviders {
         "deepseek-v4-flash:free",
         "@cf/openai/gpt-oss-120b",
             "glm-4-7-flash:free",
-            "nemotron-3-ultra-550b-a55b:free"
+            "nemotron-3-ultra-550b-a55b:free",
+        // OpenRouter, Groq and Gemini free tiers (added gateways only)
+        "meta/muse-ember-1.1:free",
+        "recursive/flint-v1.1:free",
+        "openai/gpt-oss-120b",
+        "z-ai/glm-5.3:free",
+        "gemini-3.8-flash",
+        "openai/gpt-oss-20b"
         )
 
     fun saved(list: List<OpenCodeCustomProvider>, p: Preset): OpenCodeCustomProvider? =
@@ -364,6 +371,41 @@ object FreeNoKeyProviders {
         keyed("bothub", "Bothub Free", "https://openai.bothub.ru/v1", "https://bothub.ru", listOf(
             m("nemotron-3-ultra-550b-a55b:free", "NVIDIA Nemotron 3 Ultra (free)", 1_000_000),
             m("gemma-4-31b-it:free", "Gemma 4 31B (free)")
-        ))
+        )),
+        // OpenRouter (openrouter.ai): free models carry a `:free` id and cost nothing with a free key
+        // (20 requests a minute, 50 a day free; 1,000 a day after buying 10 credits once). The live list is
+        // filtered to `:free` ids, so no paid model ever joins the picker.
+        keyed("openrouter", "OpenRouter Free", "https://openrouter.ai/api/v1", "https://openrouter.ai/settings/keys", listOf(
+            m("meta/muse-ember-1.1:free", "Meta Muse Ember 1.1 (free)", 1_000_000, images = true),
+            m("recursive/flint-v1.1:free", "Recursive Flint 1.1 (free)", 262_144),
+            m("z-ai/glm-5.3:free", "GLM 5.3 (free)", 1_000_000, reasoning = true),
+            m("nvidia/nemotron-3.5-super-vl:free", "NVIDIA Nemotron 3.5 Super VL (free)", 1_000_000, images = true),
+            m("nvidia/nemotron-3-ultra-550b-a55b:free", "NVIDIA Nemotron 3 Ultra (free)", 1_000_000),
+            m("google/gemma-4-31b-it:free", "Google Gemma 4 31B (free)", 262_144, images = true),
+            m("google/gemma-4-26b-a4b-it:free", "Google Gemma 4 26B A4B (free)", 262_144, images = true),
+            m("nvidia/nemotron-3.5-lightning:free", "NVIDIA Nemotron 3.5 Lightning (free)", 1_000_000),
+            m("nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "NVIDIA Nemotron 3 Nano Omni (free)", 256_000, images = true, reasoning = true),
+            m("prime-intellect/intellect-4:free", "Prime Intellect 4 (free)", 1_000_000),
+            m("liquid/lfm-3-1.7b:free", "LiquidAI LFM3 1.7B (free)", 262_144),
+            m("openrouter/free", "OpenRouter free router", 200_000, images = true)
+        )),
+        // Groq (console.groq.com): the free tier serves openai/gpt-oss-120b, openai/gpt-oss-20b and
+        // qwen/qwen3.8-27b very fast, rate-limited per day instead of billed. Listed ids only, so the
+        // safeguard/whisper models of the live list never join.
+        keyed("groq", "Groq Free", "https://api.groq.com/openai/v1", "https://console.groq.com/keys", listOf(
+            m("openai/gpt-oss-120b", "GPT-OSS 120B (Groq free tier)", 131_072, reasoning = true),
+            m("openai/gpt-oss-20b", "GPT-OSS 20B (Groq free tier)", 131_072, reasoning = true),
+            m("qwen/qwen3.8-27b", "Qwen3.8 27B (Groq free tier)", 131_072)
+        ), onlyListed = true),
+        // Google AI Studio (aistudio.google.com): a free key with no card; the free-tier Gemini models below
+        // answer through Google's OpenAI-compatible endpoint. Listed ids only (the paid siblings stay out).
+        keyed("gemini", "Google Gemini Free", "https://generativelanguage.googleapis.com/v1beta/openai", "https://aistudio.google.com/apikey", listOf(
+            m("gemini-4-hydrogen", "Gemini 4 Hydrogen (free tier)", 1_048_576, images = true),
+            m("gemini-3.8-flash", "Gemini 3.8 Flash (free tier)", 1_048_576, images = true),
+            m("gemini-3.6-flash", "Gemini 3.6 Flash (free tier)", 1_048_576, images = true),
+            m("gemini-3-flash-preview", "Gemini 3 Flash Preview (free tier)", 1_048_576, images = true, reasoning = true),
+            m("gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite (free tier)", 1_048_576, images = true),
+            m("gemini-3.1-flash-lite", "Gemini 3.1 Flash-Lite (free tier)", 1_048_576, images = true)
+        ), onlyListed = true)
     )
 }

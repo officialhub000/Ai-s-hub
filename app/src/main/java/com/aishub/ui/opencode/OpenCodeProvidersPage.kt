@@ -774,6 +774,9 @@ private fun freeKeyHint(id: String): String = when (id) {
     "kenari" -> L.opencode.providers.freeKeyKenari
     "tokenharbor" -> L.opencode.providers.freeKeyTokenharbor
     "bothub" -> L.opencode.providers.freeKeyBothub
+    "openrouter" -> L.opencode.providers.freeKeyOpenrouter
+    "groq" -> L.opencode.providers.freeKeyGroq
+    "gemini" -> L.opencode.providers.freeKeyGemini
     else -> L.opencode.providers.freeKeyOther
 }
 
