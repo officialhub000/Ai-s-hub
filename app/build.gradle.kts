@@ -460,7 +460,7 @@ val compressAgyIdeBridge = tasks.register<Exec>("compressAgyIdeBridge") {
 // arm64 one); the runtime picks by the device (LocalServerManager.BRIDGE_ASSET). Only for -Pabi=universal.
 val agyIdeBridgeRawAmd64 = layout.buildDirectory.file("intermediates/agyIdeBridge/agy_ide_bridge_amd64")
 val buildAgyIdeBridgeAmd64 = tasks.register<Exec>("buildAgyIdeBridgeAmd64") {
-  onlyIf { isUniversal }
+  enabled = isUniversal // a plain flag, not a closure: the configuration cache cannot serialize script captures
   dependsOn(syncBridgeVersion)
   val bridgeSourceDir = layout.projectDirectory.dir("../agy_ide_bridge")
   val rawFile = agyIdeBridgeRawAmd64.get().asFile
@@ -485,7 +485,7 @@ val buildAgyIdeBridgeAmd64 = tasks.register<Exec>("buildAgyIdeBridgeAmd64") {
 }
 
 val compressAgyIdeBridgeAmd64 = tasks.register<Exec>("compressAgyIdeBridgeAmd64") {
-  onlyIf { isUniversal }
+  enabled = isUniversal // a plain flag, not a closure: the configuration cache cannot serialize script captures
   dependsOn(buildAgyIdeBridgeAmd64)
   val binDir = layout.projectDirectory.dir("src/main/assets/bin").asFile
   val rawFile = agyIdeBridgeRawAmd64.get().asFile
@@ -501,7 +501,7 @@ val compressAgyIdeBridgeAmd64 = tasks.register<Exec>("compressAgyIdeBridgeAmd64"
 
 // The universal build's second glibc tar (the x86_64 one) rides along from a generated assets folder.
 val copyUniversalAssets = tasks.register<Copy>("copyUniversalAssets") {
-  onlyIf { isUniversal }
+  enabled = isUniversal // a plain flag, not a closure: the configuration cache cannot serialize script captures
   from(layout.projectDirectory.dir("src/abi/x86_64/assets")) {
     include("glibc-min-x86_64.tar.xz")
   }
