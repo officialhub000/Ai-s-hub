@@ -80,3 +80,9 @@ security_assesment.md
 chat_issue.md
 # Separate checkouts that are not part of this repo
 /my_website/
+# PocketNT engine staged by scripts/build_pocketnt.sh (built in CI, never committed)
+pocketnt/build/
+app/src/main/jniLibs/
+app/src/abi/arm64/assets/pnt*.dll
+app/src/abi/arm64/assets/pnt*.exe
+app/src/abi/arm64/assets/pntvk.json

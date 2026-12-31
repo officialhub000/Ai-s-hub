@@ -11,6 +11,8 @@ on:
       - 'termux-am-build/**'
       - 'scripts/**'
       - 'gradle/**'
+      - 'pocketnt/**'
+      - '.github/workflows/own-apk.yml'
       - 'build.gradle.kts'
       - 'settings.gradle.kts'
       - 'version.json'
@@ -108,6 +110,24 @@ jobs:
         run: |
           rm -rf output dist
           : > gradle-build.log
+
+      - name: Set up Zig (PocketNT guest binaries)
+        uses: goto-bus-stop/setup-zig@v2
+        with:
+          version: 0.14.1
+
+      - name: Build PocketNT engine (built-in Windows)
+        run: |
+          echo "::notice title=PocketNT env::NDK_HOME=${ANDROID_NDK_HOME:-unset} NDK_LATEST=${ANDROID_NDK_LATEST_HOME:-unset} ANDROID_HOME=${ANDROID_HOME:-unset} zig=$(zig version 2>/dev/null || echo none) cmake=$(cmake --version 2>/dev/null | head -1)"
+          ls -d "${ANDROID_HOME:-/nonexistent}"/ndk/* 2>/dev/null | sed 's/^/::notice title=PocketNT NDK candidate:: /' || true
+          if ! ./scripts/build_pocketnt.sh > pocketnt-build.log 2>&1; then
+            echo "===== PocketNT build log: error lines ====="
+            grep -nE "error:|fatal error|CMake Error|not found|No such file|undefined reference" pocketnt-build.log | tail -25 | sed 's/^/::error title=PocketNT:: /' || true
+            echo "===== PocketNT build log: last 60 lines ====="
+            tail -n 60 pocketnt-build.log
+            exit 1
+          fi
+          tail -n 15 pocketnt-build.log
 
       - name: Build normal arm64 release APK
         run: |

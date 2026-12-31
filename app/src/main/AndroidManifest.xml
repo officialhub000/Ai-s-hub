@@ -20,6 +20,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Built-in Windows engine (below): keyboard capture for its desktop -->
+    <uses-permission android:name="android.permission.CAPTURE_KEYBOARD" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -48,6 +50,10 @@
 
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
+    <!-- Built-in Windows engine (below): all optional -->
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
 
     <application
         android:name=".AiShubApplication"
@@ -648,6 +654,62 @@
                 <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
             </intent-filter>
         </receiver>
+        <!-- Built-in Windows engine (vendored PocketNT, GPL-3.0; see pocketnt/NOTICE.md): its screens, session
+             service and file providers under Ai'sHub's own identity. Settings → X11 Desktop's Windows entry
+             opens MainActivity here; the engine's first launch is its own Windows download and setup. -->
+        <activity
+            android:name="com.pocketnt.app.MainActivity"
+            android:enabled="@bool/fits"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape"
+            android:resizeableActivity="true"
+            android:theme="@style/App"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|touchscreen|uiMode|smallestScreenSize|density|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.pocketnt.app.AppsActivity"
+            android:enabled="@bool/fits"
+            android:exported="false"
+            android:icon="@drawable/ic_start"
+            android:label="@string/apps_title"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.aishub.windows.apps"
+            android:theme="@style/Apps"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name="com.pocketnt.app.ProgramActivity"
+            android:exported="false"
+            android:documentLaunchMode="intoExisting"
+            android:taskAffinity=""
+            android:resizeableActivity="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|touchscreen|uiMode|smallestScreenSize|density|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <service
+            android:name="com.pocketnt.app.SessionService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Runs the user's Windows programs, which would lose their work if they ended" />
+        </service>
+        <provider
+            android:name="com.pocketnt.app.WindowsFiles"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+        <!-- Drive C: in Android's file manager, for what the user chose in the engine -->
+        <provider
+            android:name="com.pocketnt.app.WindowsDocuments"
+            android:authorities="${applicationId}.documents"
+            android:enabled="@bool/fits"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
     </application>
 
 </manifest>
