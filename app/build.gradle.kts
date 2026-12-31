@@ -231,6 +231,11 @@ android {
     }
 
     packaging {
+      // The Windows engine's executables ship as .so files and are run as processes from the library
+      // folder (like upstream packs them): they must be extracted as real files at install, not paged from the APK.
+      jniLibs {
+        useLegacyPackaging = true
+      }
       resources {
         excludes += "/META-INF/{AL2.0,LGPL2.1}"
         excludes += "*.xsd"

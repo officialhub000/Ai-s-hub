@@ -10,8 +10,8 @@ import java.io.File
  * vendored in `pocketnt/` from github.com/everettjf/PocketNT, GPL-3.0 with its additional terms, see
  * `pocketnt/NOTICE.md`), built into the arm64 APKs by `scripts/build_pocketnt.sh` and run from inside
  * Ai'sHub like the X11 desktops. Its screens are the ported `com.pocketnt.app` activities in this app;
- * its first launch downloads Windows 11 itself (about 14 GB) and sets it up. The x86_64 builds carry no
- * engine (the binaries are ARM64), so [isInstalled] is false there.
+ * its first launch downloads Windows 11 itself (about 14 GB) and sets it up. Both ABI builds carry the
+ * engine (built per-ABI by scripts/build_pocketnt.sh); like upstream it needs Android 10 (API 29)+.
  */
 object PocketNt {
     /** The engine's desktop screen (its ported main activity, launched in-process — no separate app). */
@@ -21,11 +21,9 @@ object PocketNt {
     private fun kernel(context: Context): File =
         File(context.applicationInfo.nativeLibraryDir, "libpocketnt.so")
 
-    /** Whether this build carries the Windows engine (the arm64 APKs do; the others do not). */
-    fun isInstalled(context: Context): Boolean = isArm64() && kernel(context).exists()
-
-    /** PocketNT's engine runs on ARM64 phones and tablets only. */
-    fun isArm64(): Boolean = Build.SUPPORTED_ABIS.any { it.contains("arm64", ignoreCase = true) }
+    /** Whether this build carries the Windows engine and this Android can run it (API 29+, as upstream). */
+    fun isInstalled(context: Context): Boolean =
+        Build.VERSION.SDK_INT >= 29 && kernel(context).exists()
 
     /** Opens the built-in Windows: its setup screen the first time, then the desktop. False when this build has no engine. */
     fun open(context: Context): Boolean {

@@ -53,7 +53,7 @@ final class Updates {
     }
 
     private static SharedPreferences prefs(Context ctx) {
-        return ctx.getSharedPreferences("app", Context.MODE_PRIVATE);
+        return ctx.getSharedPreferences("windows_engine", Context.MODE_PRIVATE);
     }
 
     private static boolean on(Context ctx) {
