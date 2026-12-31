@@ -45,8 +45,6 @@ fun WindowsDesktopScreen(cardBg: Color, cardBorder: BorderStroke) {
     var message by remember { mutableStateOf<String?>(null) }
     var messageError by remember { mutableStateOf(false) }
 
-    val arm64 = remember { PocketNt.isArm64() }
-
     LaunchedEffect(Unit) {
         // Windows may finish setting itself up (or be removed) while this page is open in the background
         while (true) {
@@ -127,9 +125,6 @@ fun WindowsDesktopScreen(cardBg: Color, cardBorder: BorderStroke) {
             WinHint(L.settings.windows.step2Body)
             if (ready) {
                 Text(L.settings.windows.windowsReady, fontSize = 12.5.sp, color = QuotaGreen)
-            }
-            if (!arm64) {
-                Text(L.settings.windows.armWarning, fontSize = 12.5.sp, color = MaterialTheme.colorScheme.error)
             }
             if (freeBytes in 1 until 14_000_000_000L) {
                 Text(
