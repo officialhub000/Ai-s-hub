@@ -193,7 +193,7 @@ fun AgyCliCard(modifier: Modifier = Modifier) {
             Spacer(Modifier.height(6.dp))
             Text(
                 // x86_64 build on this device: the bridge installs agy's Linux build behind a launcher (hub/agy_linux_build.go)
-                if (!remote && com.aishub.BuildConfig.TARGET_ABI == "x86_64")
+                if (!remote && com.aishub.data.local.LocalEnvironmentManager.IS_X86_64_DEVICE)
                     L.agents.bridgeUi.googleHasNoAndroidBuildOf
                 else
                     L.agents.bridgeUi.installedWithGooglesOfficialInstaller((if (remote) L.agents.bridgeUi.theServer else L.agents.bridgeUi.thisDevice)),

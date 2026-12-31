@@ -19,6 +19,7 @@ for arg in "$@"; do
     case "$arg" in
         --release|-r) MODE="release" ;;
         --x86_64) ABI="x86_64" ;;
+        --universal) ABI="universal" ;;
         --chroot) CHROOT="true" ;;
     esac
 done
@@ -27,7 +28,11 @@ SUFFIX=""
 ARCHIVE="aishub"
 BRIDGE_ARCH="arm64"
 GRADLE_ARGS=(-Pabi="${ABI}")
-if [[ "${ABI}" == "x86_64" ]]; then
+if [[ "${ABI}" == "universal" ]]; then
+    SUFFIX="-universal"
+    ARCHIVE="aishub-universal"
+    BRIDGE_ARCH="universal"
+elif [[ "${ABI}" == "x86_64" ]]; then
     SUFFIX="-x86_64"
     ARCHIVE="aishub-x86_64"
     BRIDGE_ARCH="amd64"
@@ -64,6 +69,9 @@ else
     # the APK ships the bridge xz-compressed; the uncompressed build is kept under app/build
     if [[ -f "${ROOT_DIR}/app/build/intermediates/agyIdeBridge/agy_ide_bridge" ]]; then
         cp "${ROOT_DIR}/app/build/intermediates/agyIdeBridge/agy_ide_bridge" "${OUTPUT_DIR}/agy_ide_bridge-v${VERSION_NAME}-android-${BRIDGE_ARCH}"
+    fi
+    if [[ -f "${ROOT_DIR}/app/build/intermediates/agyIdeBridge/agy_ide_bridge_amd64" ]]; then
+        cp "${ROOT_DIR}/app/build/intermediates/agyIdeBridge/agy_ide_bridge_amd64" "${OUTPUT_DIR}/agy_ide_bridge-v${VERSION_NAME}-android-amd64"
     fi
 fi
 

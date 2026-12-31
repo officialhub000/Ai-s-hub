@@ -171,6 +171,12 @@ jobs:
           ./scripts/build_all_apks.sh --x86_64 2>&1 | tee -a gradle-build.log
           echo "::notice title=APK::Built x86_64 debug"
 
+      - name: Build universal release APK
+        run: bash scripts/build_all_apks.sh --release --universal
+
+      - name: Build universal debug APK
+        run: bash scripts/build_all_apks.sh --debug --universal
+
       - name: Run unit tests
         run: |
           set -o pipefail
@@ -183,13 +189,16 @@ jobs:
           mkdir -p dist
           find output -maxdepth 1 -type f -name '*.apk' -exec cp -t dist {} +
           count=$(find dist -maxdepth 1 -type f -name '*.apk' | wc -l)
-          if [ "$count" -ne 6 ]; then
-            echo "::error title=APK::Expected 6 APKs, found $count"
+          if [ "$count" -ne 8 ]; then
+            echo "::error title=APK::Expected 8 APKs, found $count"
             ls -lh dist
             exit 1
           fi
           echo "::notice title=APK::Collected $count APKs"
           ls -lh dist
+
+      - name: Verify Windows engine in the APKs
+        run: python3 scripts/verify_windows_engine.py dist
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
