@@ -168,7 +168,7 @@ android {
     // (its second tar from the generated folder copyUniversalAssets gathers, so no guest file is duplicated)
     if (isUniversal) {
         sourceSets.getByName("main").assets.srcDir("src/abi/arm64/assets")
-        sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/universalAssets"))
+        sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/universalAssets").get().asFile) // a File, not a Provider: AGP rejects Providers here
     } else {
         sourceSets.getByName("main").assets.srcDir("src/abi/$targetAbi/assets")
     }
