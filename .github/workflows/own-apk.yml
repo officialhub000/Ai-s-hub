@@ -172,10 +172,28 @@ jobs:
           echo "::notice title=APK::Built x86_64 debug"
 
       - name: Build universal release APK
-        run: bash scripts/build_all_apks.sh --release --universal
+        run: |
+          set +e
+          bash scripts/build_all_apks.sh --release --universal 2>&1 | tee /tmp/universal-release.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            grep -iE "error:|FAILED|What went wrong|e: file" /tmp/universal-release.log | tail -30 | while IFS= read -r line; do echo "::error title=Universal release::$line"; done
+            echo "--- tail of universal release build ---"
+            tail -40 /tmp/universal-release.log
+          fi
+          exit $code
 
       - name: Build universal debug APK
-        run: bash scripts/build_all_apks.sh --debug --universal
+        run: |
+          set +e
+          bash scripts/build_all_apks.sh --debug --universal 2>&1 | tee /tmp/universal-debug.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            grep -iE "error:|FAILED|What went wrong|e: file" /tmp/universal-debug.log | tail -30 | while IFS= read -r line; do echo "::error title=Universal debug::$line"; done
+            echo "--- tail of universal debug build ---"
+            tail -40 /tmp/universal-debug.log
+          fi
+          exit $code
 
       - name: Run unit tests
         run: |
