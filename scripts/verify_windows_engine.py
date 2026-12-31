@@ -85,6 +85,8 @@ def check_apk(apk: Path) -> None:
     guest = [n for n in names if n.startswith("assets/pnt")]
     note(f"{apk.name}: engine {sorted(exp)} OK, {len(guest)} guest files, {apk.stat().st_size // 1024 // 1024} MB")
     aapt2 = tool_path("aapt2")
+    if not aapt2:
+        note(f"{apk.name}: aapt2 not found, extractNativeLibs not read from the manifest")
     if aapt2:
         out = subprocess.run([aapt2, "dump", "xmltree", str(apk), "AndroidManifest.xml"],
                              capture_output=True, text=True).stdout
@@ -119,18 +121,23 @@ def check_engine_api(dex_files: list[Path]) -> None:
         parents = [p.get("name") for p in c if p.tag in ("extends", "implements")]
         classes[c.get("name")] = (since, members, parents)
 
-    def since(cls: str, member: str):
-        if cls not in classes:
+    def since(cls: str, member: str, seen=frozenset()):
+        if cls not in classes or cls in seen:
             return None
         own, members, parents = classes[cls]
         found = [max(own, members[member])] if member in members else []
-        found += [max(own, s) for s in (since(p, member) for p in parents) if s]
+        found += [max(own, s) for s in (since(p, member, seen | {cls}) for p in parents) if s]
         return min(found, default=None)
 
     bad = []
     used = 0
+    note(f"engine dex API check: running on {len(dex_files)} dex file(s) with {dexdump}")
     for dex in dex_files:
-        text = subprocess.run([dexdump, "-d", str(dex)], capture_output=True, text=True).stdout
+        try:
+            text = subprocess.run([dexdump, "-d", str(dex)], capture_output=True, text=True, timeout=600).stdout
+        except Exception as e:
+            err(f"engine dex API check: dexdump failed on {dex.name}: {type(e).__name__}: {e}")
+            continue
         current = None
         for line in text.splitlines():
             m = re.search(r"Class descriptor\s+:\s+'L([\w/$]+);'", line)
@@ -172,7 +179,10 @@ def main() -> int:
                 if re.match(r"classes\d*\.dex$", n):
                     (tmp / n).write_bytes(z.read(n))
                     dex_files.append(tmp / n)
-        check_engine_api(sorted(dex_files))
+        try:
+            check_engine_api(sorted(dex_files))
+        except Exception as e:
+            err(f"engine dex API check crashed: {type(e).__name__}: {e}")
     else:
         note("no universal APK: engine dex API check skipped")
     print(f"engine verification: {'ERRORS' if errors else 'all OK'} ({len(apks)} APKs)")
