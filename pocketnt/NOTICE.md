@@ -1,6 +1,6 @@
 # Vendored PocketNT source
 
-The source in this directory (`kernel/`, `driver/`, `setup/`, `shell/`, `app/`, `scripts/`) is vendored
+The source in this directory (`kernel/`, `driver/`, `setup/`, `shell/`, `macos/` headers, `app/`, `scripts/`) is vendored
 from PocketNT — https://github.com/everettjf/PocketNT — at commit
 `944bd502a75a348347c70660b0262ba6c1fb329d`, licensed under the GNU General Public License v3 (`LICENSE`)
 with additional terms (`ADDITIONAL-TERMS.md`).
