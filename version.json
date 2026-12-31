@@ -23,6 +23,7 @@
     "version_code": 161,
     "version_name": "2.0.5-beta.24",
     "changelog": [
+      "One universal APK now carries both CPUs (arm64 + x86_64) with the Windows engine for each, and the runtime picks by the phone. CI now opens every APK and verifies the engine is really inside (native libraries per ABI, guest files, install extraction, API-29-only engine code) before anything is published.",
       "Windows fixes: the built-in engine now ships in the x86_64 builds too (it was arm64-only), its executables are now extracted at install so Windows actually starts on the phone, and it requires Android 10 or newer like upstream (older phones get a clear message in the Windows page instead of a dead button)",
       "Windows now runs from inside Ai'sHub, like the X11 desktops: choose Windows in Settings → X11 Desktop (or open Settings → Windows desktop) and the built-in engine takes over — real Windows 11 programs on ARM64 phones (x64/32-bit through Prism), no virtual machine and no separate app to download. The engine is based on PocketNT (GPL-3.0) and ships in the arm64 APKs; its first launch downloads Windows itself (about 14 GB, needs a license)",
       "Windows joined the desktop picker: Settings → X11 Desktop now lists Windows next to XFCE, LXQt, MATE, KDE Plasma and Cinnamon. Choosing it opens PocketNT (real Windows 11 programs on your phone, no virtual machine) instead of starting a Linux session; if PocketNT isn't installed yet, Set up Windows takes you to the Windows desktop page to download it (SHA-256 checked)",
@@ -58,43 +59,5 @@
     ],
     "versionName": "2.0.5-beta.25",
     "versionCode": 162
-  },
-  "betaChangelog": [
-    {
-      "version": "2.0.5-beta.25",
-      "changelog": "One universal APK now carries both CPUs (arm64 + x86_64) with the Windows engine for each, and the runtime picks by the phone. CI now opens every APK and verifies the engine is really inside (native libraries per ABI, guest files, install extraction, API-29-only engine code) before anything is published."
-    },
-    "Windows fixes: the built-in engine now ships in the x86_64 builds too (it was arm64-only), its executables are now extracted at install so Windows actually starts on the phone, and it requires Android 10 or newer like upstream (older phones get a clear message in the Windows page instead of a dead button)",
-    "Windows now runs from inside Ai'sHub, like the X11 desktops: choose Windows in Settings → X11 Desktop (or open Settings → Windows desktop) and the built-in engine takes over — real Windows 11 programs on ARM64 phones (x64/32-bit through Prism), no virtual machine and no separate app to download. The engine is based on PocketNT (GPL-3.0) and ships in the arm64 APKs; its first launch downloads Windows itself (about 14 GB, needs a license)",
-    "Windows joined the desktop picker: Settings → X11 Desktop now lists Windows next to XFCE, LXQt, MATE, KDE Plasma and Cinnamon. Choosing it opens PocketNT (real Windows 11 programs on your phone, no virtual machine) instead of starting a Linux session; if PocketNT isn't installed yet, Set up Windows takes you to the Windows desktop page to download it (SHA-256 checked)",
-    "New Settings → Windows desktop page, separate from the Linux X11 desktop: download & install PocketNT (the Windows kernel app) from its GitHub releases with SHA-256 verification, open Windows, and pin it to the X11 desktop. PocketNT downloads Windows 11 itself on first launch (~14 GB, needs a license; ARM64 phones) — ARM64 Windows programs run natively, x64/32-bit through Prism, no virtual machine",
-    "12 more connector presets in Settings → MCP: Airtable, Hugging Face, Tavily, Asana, monday.com, Zapier (8,000+ apps), Dropbox and MongoDB Atlas take a pasted token; Exa web search, DeepWiki repo docs and Twilio Docs need no key; ClickUp signs in with OAuth",
-    "14 more connector presets in Settings → MCP: Google Slides, Chat, Tasks, People and Universal Search complete the Google Workspace set, plus Stripe, Cloudflare, Vercel, Sentry, Neon, GitLab, Atlassian, Context7 library docs and Microsoft Learn docs — the last two need no key at all",
-    "New connector presets in Settings → MCP, like the connectors in ChatGPT and Claude: GitHub, Supabase, Notion, Linear, Figma, Canva, Google Drive, Gmail, Google Calendar, Google Docs, Google Sheets, and a Custom Connector for any MCP server. Paste the service's token (or sign in where the service allows it) and agents can use that service's tools",
-    "More free AI models: OpenRouter, Groq and Google Gemini free tiers joined Settings → OpenCode → Providers as free-key gateways (only their free models are added), and Settings → Antigravity → Free Ai models gained quick-fill chips for Kilo, APIsFreeLLM, OpenRouter, Groq, Gemini and ZenMux",
-    "Offline AI: five new uncensored models to download on the phone — Gemma 4 E4B Abliterated, Gemma 4 12B Heretic, Qwen3 VL 4B and 8B Abliterated, and Phi-4 mini Abliterated (Settings → Offline AI)",
-    "BYOM models in Antigravity chats are now full agents: they run shell commands and read, write, list and search workspace files with visible tool steps, instead of plain chat replies",
-    "New beta build packaged as 2.0.5-beta.17.",
-    "New: Settings → Antigravity → Free Ai models — register any OpenAI-compatible provider (paste its API key once, fetch its chat models, test them, doctor check); its models join the Antigravity chats' model picker through a built-in local gateway, the key stays only on this device, and a home-screen shortcut named after the provider opens the page",
-    "New beta build packaged as 2.0.5-beta.16.",
-    "New beta build packaged as 2.0.5-beta.15.",
-    "Fixed \"App not installed as package conflicts with an existing package\" when updating: every build used to sign with a fresh temporary key. Builds now share one persistent signing key, so updates install normally (one reinstall from beta.13/beta.14 is still needed, as those keys were discarded)",
-    "Fixed Offline AI not starting: installing llama.cpp no longer fails when another package install holds apt's lock — package installs now run one at a time and retry while the lock is busy",
-    "Antigravity, Claude Code and Codex are back next to OpenCode: choose agents on first launch or in Settings → Agents; installs that were auto-set to OpenCode only get every agent turned back on",
-    "OpenCode now installs itself on this phone when it is missing, instead of leaving the new-chat screen on \"OpenCode is not installed\"",
-    "Removed the dead UncensoredLLM free provider (its domain stopped resolving, so its models always showed as down); saved copies are cleaned up automatically",
-    "Fork builds no longer show the \"Unofficial build\" developer toast on launch",
-    "Offline AI: with Quick replies on, the model no longer thinks first — the reply starts at once. Toggling Quick replies or Thinking restarts the model so the change takes effect",
-    "Rate-limited online models now rest and retry instead of disappearing from the model list, and an uncensored model never silently switches to a guarded one",
-    "Chats know how to build on this phone: with the Android Development toolchain installed, agents build through adev (Flutter, Gradle, React Native in the Ubuntu container) instead of claiming Flutter is not installed",
-    "REA: Ghidra installs from the official NSA release, with a pinned fallback download when GitHub's API rate-limits the phone (setup files v1.1.1)",
-    "Home-screen scripts, like Termux:Widget: run your ~/.shortcuts scripts from the Scripts widget, a home-screen icon or \"Ai'sHub script\" in your launcher's widget list (Settings → Home screen). Scripts can stay in ~/scripts through a link, get their own icons from ~/.shortcuts/icons, and work in the Ubuntu chroot too",
-    "Scripts can also go in the Ai'sHub icon's long-press menu, and on Android 11+ be Device controls buttons that show when a background script is done",
-    "Terminal: change the extra keys above the keyboard (more rows, any keys, a ☰ key for the sessions menu, swipe-up keys, macros) and the CTRL shortcuts for sessions in Settings → Terminal → Extra keys and shortcuts. Your Termux settings can be imported",
-    "Beta updates now turn off by themselves once the next stable version is installed; turn them on again in Settings → Updates",
-    "Fixed the home-screen widgets all turning into the Chats widget after a while",
-    "The Scripts widget shows long script names in full when it's narrow",
-    "Antigravity cloud agents: fixed attachments (files up to 20 MB) and the chat list",
-    "Fixed a crash on long press in Private Space, and a crash when dragging something onto a page in the browser"
-  ]
+  }
 }
