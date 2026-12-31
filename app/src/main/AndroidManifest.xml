@@ -659,6 +659,7 @@
              opens MainActivity here; the engine's first launch is its own Windows download and setup. -->
         <activity
             android:name="com.pocketnt.app.MainActivity"
+            android:enabled="@bool/fits"
             android:exported="false"
             android:launchMode="singleTask"
             android:screenOrientation="sensorLandscape"
@@ -668,6 +669,7 @@
             android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity
             android:name="com.pocketnt.app.AppsActivity"
+            android:enabled="@bool/fits"
             android:exported="false"
             android:icon="@drawable/ic_start"
             android:label="@string/apps_title"
