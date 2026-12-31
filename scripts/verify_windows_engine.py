@@ -134,7 +134,8 @@ def check_engine_api(dex_files: list[Path]) -> None:
     note(f"engine dex API check: running on {len(dex_files)} dex file(s) with {dexdump}")
     for dex in dex_files:
         try:
-            text = subprocess.run([dexdump, "-d", str(dex)], capture_output=True, text=True, timeout=600).stdout
+            raw = subprocess.run([dexdump, "-d", str(dex)], capture_output=True, timeout=600).stdout
+            text = raw.decode("utf-8", "replace")  # dex string constants hold arbitrary bytes; the API names are ASCII
         except Exception as e:
             err(f"engine dex API check: dexdump failed on {dex.name}: {type(e).__name__}: {e}")
             continue
