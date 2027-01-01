@@ -35,6 +35,16 @@ val Process.isAliveCompat: Boolean
         }
     }
 
+/** Kills this process and everything it spawned. apt's dpkg/http children inherit the output pipe and
+ *  hold the dpkg lock; killing only the shell leaves them running, the pipe never closes, and the next
+ *  command waits on them forever. Below API 26 (no ProcessHandle) only the process itself can be reached. */
+fun Process.destroyTreeCompat() {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        runCatching { toHandle().descendants().forEach { runCatching { it.destroyForcibly() } } }
+    }
+    destroyForciblyCompat()
+}
+
 /** Same as [Process.destroyForcibly]; below API 26 it falls back to [Process.destroy]. */
 fun Process.destroyForciblyCompat() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) destroyForcibly() else destroy()
