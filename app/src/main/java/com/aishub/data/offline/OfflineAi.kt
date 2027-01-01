@@ -3,6 +3,8 @@ package com.aishub.data.offline
 import android.app.ActivityManager
 import android.content.Context
 import android.content.SharedPreferences
+import android.system.Os
+import android.system.OsConstants
 import android.util.Log
 import com.aishub.data.agent.opencode.OpenCodeBridgeClient
 import com.aishub.data.agent.opencode.OpenCodeCustomModel
@@ -169,6 +171,11 @@ object OfflineAi {
     private var downloadJob: Job? = null
     private var serverJob: Job? = null
     private var toolsJob: Job? = null
+
+    /** Makes the "already starting?" check-and-launch atomic: the UI button and the chat backend can
+     *  both call start() at once, and two launches slipping past the check used to run two installs —
+     *  the second queueing silently behind the first for its whole duration. */
+    private val launchLock = Any()
 
     private val _catalog = MutableStateFlow<List<Model>>(emptyList())
     /** The models on Ai'sHub's GitHub (the last list fetched is kept, so it shows offline too). */
@@ -565,6 +572,36 @@ object OfflineAi {
         LocalEnvironmentManager.executeCommand(command, ctx(), timeoutSeconds = timeout, customEnv = mapOf("DEBIAN_FRONTEND" to "noninteractive"), onOutputLine = onLine)
 
     /**
+     * Kills package processes orphaned by an earlier app session (their parent is gone, so they are
+     * reparented to init): a hung apt/dpkg left over from an install that was interrupted before the
+     * runner could time out keeps holding the dpkg lock, and every later install queues behind it
+     * forever. Only orphans are touched — an install running in the user's terminal has that shell as
+     * its parent and is left alone. Returns how many were cleared.
+     */
+    private fun reapStalePackageProcesses(): Int {
+        val me = android.os.Process.myPid()
+        var killed = 0
+        File("/proc").listFiles()?.forEach { dir ->
+            val pid = dir.name.toIntOrNull() ?: return@forEach
+            if (pid == me) return@forEach
+            val orphaned = runCatching {
+                val stat = File(dir, "stat").readText()
+                val fields = stat.substringAfterLast(')').trim().split(Regex("\\s+"))
+                fields.getOrNull(1)?.toIntOrNull() == 1
+            }.getOrDefault(false)
+            if (!orphaned) return@forEach
+            val cmdline = runCatching {
+                File(dir, "cmdline").readBytes().toString(Charsets.UTF_8).replace('\u0000', ' ')
+            }.getOrDefault("")
+            val looksLikePackageTool = cmdline.contains("apt-get") || cmdline.contains("apt/methods") ||
+                cmdline.contains("dpkg") || cmdline.contains("pkg install") ||
+                cmdline.contains("/apt ") || cmdline.startsWith("apt ")
+            if (looksLikePackageTool && runCatching { Os.kill(pid, OsConstants.SIGKILL); true }.getOrDefault(false)) killed++
+        }
+        return killed
+    }
+
+    /**
      * Installs packages the self-healing way, returning apt's exit code and its last `E:` line.
      * One interrupted install leaves dpkg half-configured, and from then on every apt run dies with
      * exit 100 ("dpkg was interrupted, you must manually run 'dpkg --configure -a'") no matter what it
@@ -573,6 +610,8 @@ object OfflineAi {
      * [check] decides when the result is actually usable, not just when apt felt done.
      */
     private suspend fun installHealing(packages: String, timeoutSeconds: Long = 600, check: () -> Boolean, onLine: (String) -> Unit): Pair<Int, String> {
+        val reaped = reapStalePackageProcesses()
+        if (reaped > 0) onLine("Cleared $reaped stale package process(es) left over from an interrupted install")
         // The bundled environment's apt sources can point at mirrors that have since moved or died
         // (Termux's old hosts are gone); then update fails forever and no retry helps. So: if the
         // update fails, rewrite the standard Termux sources and update again — and either way go on
@@ -633,9 +672,14 @@ object OfflineAi {
     }
 
     fun start(m: Model) {
-        if (serverJob?.isActive == true) return
-        serverJob = scope.launch {
-            _log.value = emptyList()
+        synchronized(launchLock) {
+            if (serverJob?.isActive == true) return
+            serverJob = scope.launch { startBody(m) }
+        }
+    }
+
+    private suspend fun startBody(m: Model) {
+        _log.value = emptyList()
             try {
                 if (!LocalEnvironmentManager.isTermuxInstalled(ctx())) throw IOException(L.offlineAi.environmentMissing)
                 if (!llamaServer().isFile) {
@@ -715,7 +759,6 @@ object OfflineAi {
             } catch (e: Exception) {
                 _server.value = Server.Failed(e.message ?: e.javaClass.simpleName)
             }
-        }
     }
 
     fun stop() {
@@ -783,9 +826,14 @@ object OfflineAi {
     }
 
     fun installTools() {
-        if (toolsJob?.isActive == true) return
-        toolsJob = scope.launch {
-            _toolsBusy.value = true
+        synchronized(launchLock) {
+            if (toolsJob?.isActive == true) return
+            toolsJob = scope.launch { installToolsBody() }
+        }
+    }
+
+    private suspend fun installToolsBody() {
+        _toolsBusy.value = true
             _toolsLog.value = emptyList()
             try {
                 _toolsLog.update { it + "$ apt-get update (sources repaired if dead) && pkg install -y ffmpeg imagemagick sox espeak jq curl" }
@@ -803,7 +851,6 @@ object OfflineAi {
             } finally {
                 _toolsBusy.value = false
             }
-        }
     }
 
     private fun writeHelper() {
