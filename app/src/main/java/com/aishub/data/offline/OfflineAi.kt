@@ -573,7 +573,15 @@ object OfflineAi {
      * [check] decides when the result is actually usable, not just when apt felt done.
      */
     private suspend fun installHealing(packages: String, timeoutSeconds: Long = 1500, check: () -> Boolean, onLine: (String) -> Unit): Pair<Int, String> {
-        val cmd = "dpkg --configure -a; apt-get update && pkg install -y $packages"
+        // The bundled environment's apt sources can point at mirrors that have since moved or died
+        // (Termux's old hosts are gone); then update fails forever and no retry helps. So: if the
+        // update fails, rewrite the standard Termux sources and update again — and either way go on
+        // to install with whatever index exists instead of letting a failed update veto everything.
+        val cmd = "dpkg --configure -a; apt-get update || { " +
+            "printf '%s\\n' 'deb https://packages.termux.dev/apt/termux-main/ stable main' " +
+            "'deb https://packages.termux.dev/apt/termux-root/ root stable' " +
+            "'deb https://packages.termux.dev/apt/termux-x11/ x11 main' > \"\$PREFIX/etc/apt/sources.list\"; apt-get update; }; " +
+            "pkg install -y $packages"
         var code = -1
         var reason = ""
         for (attempt in 1..3) {
@@ -585,7 +593,10 @@ object OfflineAi {
             code = r.exitCode
             if (check()) return 0 to ""
             reason = (lines.lastOrNull { it.startsWith("E:") }
-                ?: r.output.lineSequence().lastOrNull { it.startsWith("E:") }).orEmpty()
+                ?: lines.lastOrNull { it.contains("error", ignoreCase = true) }
+                ?: r.output.lineSequence().lastOrNull { it.startsWith("E:") }
+                ?: r.output.lineSequence().lastOrNull { it.contains("error", ignoreCase = true) }
+                ?: lines.lastOrNull()).orEmpty()
             if (attempt < 3) delay(3000L * attempt)
         }
         return code to reason
@@ -626,7 +637,7 @@ object OfflineAi {
                 if (!LocalEnvironmentManager.isTermuxInstalled(ctx())) throw IOException(L.offlineAi.environmentMissing)
                 if (!llamaServer().isFile) {
                     _server.value = Server.Installing(L.offlineAi.installingRuntime)
-                    appendLog("$ dpkg --configure -a; apt-get update && pkg install -y llama-cpp")
+                    appendLog("$ apt-get update (sources repaired if dead) && pkg install -y llama-cpp")
                     // serialized with the app's other installs, healed and retried: a bare "exit 100" here is
                     // usually a dpkg poisoned by an interrupted install, or a transient repo/network failure
                     val (code, reason) = installHealing("llama-cpp", check = { llamaServer().isFile }) { line ->
@@ -774,7 +785,7 @@ object OfflineAi {
             _toolsBusy.value = true
             _toolsLog.value = emptyList()
             try {
-                _toolsLog.update { it + "$ dpkg --configure -a; apt-get update && pkg install -y ffmpeg imagemagick sox espeak jq curl" }
+                _toolsLog.update { it + "$ apt-get update (sources repaired if dead) && pkg install -y ffmpeg imagemagick sox espeak jq curl" }
                 // same self-healing install as the llama.cpp runtime: heal a poisoned dpkg, retry transients
                 val (code, reason) = installHealing("ffmpeg imagemagick sox espeak jq curl", timeoutSeconds = 1800,
                     check = { writeHelper(); refreshTools(); _toolsInstalled.value }) { line ->
