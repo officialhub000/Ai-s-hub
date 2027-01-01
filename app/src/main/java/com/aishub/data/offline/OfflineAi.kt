@@ -572,15 +572,18 @@ object OfflineAi {
      * hiccups and hash mismatches are transient; a poisoned dpkg is cured by the heal step), and
      * [check] decides when the result is actually usable, not just when apt felt done.
      */
-    private suspend fun installHealing(packages: String, timeoutSeconds: Long = 1500, check: () -> Boolean, onLine: (String) -> Unit): Pair<Int, String> {
+    private suspend fun installHealing(packages: String, timeoutSeconds: Long = 600, check: () -> Boolean, onLine: (String) -> Unit): Pair<Int, String> {
         // The bundled environment's apt sources can point at mirrors that have since moved or died
         // (Termux's old hosts are gone); then update fails forever and no retry helps. So: if the
         // update fails, rewrite the standard Termux sources and update again — and either way go on
         // to install with whatever index exists instead of letting a failed update veto everything.
-        val cmd = "dpkg --configure -a; apt-get update || { " +
+        // Short apt timeouts: a dead mirror then fails in seconds (and gets repaired below) instead of
+        // hanging on connection timeouts for many minutes.
+        val aptUpdate = "apt-get update -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=2"
+        val cmd = "dpkg --configure -a; $aptUpdate || { " +
             "printf '%s\\n' 'deb https://packages.termux.dev/apt/termux-main/ stable main' " +
             "'deb https://packages.termux.dev/apt/termux-root/ root stable' " +
-            "'deb https://packages.termux.dev/apt/termux-x11/ x11 main' > \"\$PREFIX/etc/apt/sources.list\"; apt-get update; }; " +
+            "'deb https://packages.termux.dev/apt/termux-x11/ x11 main' > \"\$PREFIX/etc/apt/sources.list\"; $aptUpdate; }; " +
             "pkg install -y $packages"
         var code = -1
         var reason = ""
@@ -787,7 +790,7 @@ object OfflineAi {
             try {
                 _toolsLog.update { it + "$ apt-get update (sources repaired if dead) && pkg install -y ffmpeg imagemagick sox espeak jq curl" }
                 // same self-healing install as the llama.cpp runtime: heal a poisoned dpkg, retry transients
-                val (code, reason) = installHealing("ffmpeg imagemagick sox espeak jq curl", timeoutSeconds = 1800,
+                val (code, reason) = installHealing("ffmpeg imagemagick sox espeak jq curl", timeoutSeconds = 900,
                     check = { writeHelper(); refreshTools(); _toolsInstalled.value }) { line ->
                     if (line.isNotBlank()) _toolsLog.update { (it + line).takeLast(300) }
                 }

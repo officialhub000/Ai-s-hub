@@ -2378,6 +2378,10 @@ All files created here persist inside the application.
     /** Serializes this app's own apt installs, so two of them never fight over the dpkg lock at once. */
     private val packageInstallMutex = Mutex()
 
+    /** What the running install is, so a queued one can say what it is waiting for. */
+    @Volatile
+    private var currentPackageInstallLabel: String? = null
+
     /**
      * An apt/package install: runs one at a time (the mutex above), and when apt still could not get its lock
      * ("Could not get lock …/dpkg/lock-frontend. It is held by process … (apt)") — another install, ours in the
@@ -2391,10 +2395,22 @@ All files created here persist inside the application.
         timeoutSeconds: Long = 600,
         onOutputLine: ((String) -> Unit)? = null
     ): LocalCommandResult {
-        if (packageInstallMutex.isLocked) {
-            onOutputLine?.invoke("Waiting for the current package install to finish…")
+        // Queue politely and say what we are waiting for: an install can legitimately take minutes
+        // (downloads), and a bare "waiting" with no name and no progress reads exactly like a hang.
+        var waitedSeconds = 0L
+        while (!packageInstallMutex.tryLock()) {
+            if (waitedSeconds == 0L || waitedSeconds % 20L == 0L) {
+                val label = currentPackageInstallLabel
+                onOutputLine?.invoke(
+                    if (waitedSeconds == 0L) "Waiting for the current package install to finish…"
+                    else "Still waiting for the current package install (${label ?: "…"}) to finish… (${waitedSeconds}s so far)"
+                )
+            }
+            delay(5000)
+            waitedSeconds += 5
         }
-        return packageInstallMutex.withLock {
+        currentPackageInstallLabel = command.trim().replace('\n', ' ').take(80)
+        try {
             var result = executeCommand(command, context, customEnv = customEnv, timeoutSeconds = timeoutSeconds, onOutputLine = onOutputLine)
             var attempt = 1
             while (result.exitCode != 0 && attempt < 8 && isAptLockContention(result.output)) {
@@ -2404,7 +2420,10 @@ All files created here persist inside the application.
                 result = executeCommand(command, context, customEnv = customEnv, timeoutSeconds = timeoutSeconds, onOutputLine = onOutputLine)
                 attempt++
             }
-            result
+            return result
+        } finally {
+            currentPackageInstallLabel = null
+            packageInstallMutex.unlock()
         }
     }
 
@@ -2474,7 +2493,16 @@ All files created here persist inside the application.
             "/system/bin/sh"
         }
 
-        val processBuilder = ProcessBuilder(shellBinary, "-c", command)
+        // Android's Process exposes no pid, so a timeout cannot reach the process's children through the
+        // Process object. Instead the launched shell first records its own pid (exec then keeps that pid
+        // for the real command), and the tree kill uses it. Without a context there is nowhere to write
+        // the file, and the Tree by reflection/shallow kill remains the fallback.
+        val pidFile: File? = context?.let { File(it.cacheDir, "cmdpid-${System.nanoTime()}") }
+        val processBuilder = if (pidFile != null) {
+            ProcessBuilder(shellBinary, "-c", "echo \$\$ > \"${pidFile.absolutePath}\"; exec \"$shellBinary\" -c \"\$1\"", "sh", command)
+        } else {
+            ProcessBuilder(shellBinary, "-c", command)
+        }
         if (resolvedWorkingDir != null && File(resolvedWorkingDir).exists()) {
             processBuilder.directory(File(resolvedWorkingDir))
         }
@@ -2483,27 +2511,48 @@ All files created here persist inside the application.
         procEnv.putAll(env)
         processBuilder.redirectErrorStream(true)
 
+        var startedProcess: Process? = null
+        var treeRootPid = -1
         return@withContext try {
             val process = processBuilder.start()
+            startedProcess = process
+            if (pidFile != null) {
+                val deadline = System.currentTimeMillis() + 3000
+                while (treeRootPid < 0 && System.currentTimeMillis() < deadline) {
+                    treeRootPid = runCatching { pidFile.readText().trim().toIntOrNull() ?: -1 }.getOrDefault(-1)
+                    if (treeRootPid < 0) Thread.sleep(20)
+                }
+                runCatching { pidFile.delete() }
+            }
             val outputBuilder = StringBuilder()
 
-            val reader = BufferedReader(InputStreamReader(process.inputStream, Charsets.UTF_8))
-            var line: String?
-            while (reader.readLine().also { line = it } != null) {
-                outputBuilder.append(line).append("\n")
-                onOutputLine?.invoke(line!!)
-            }
+            // The output is read on its own thread: reading it inline first would wait for end-of-file
+            // before the timeout below ever applies — and a hung apt/dpkg child keeps the pipe open, so
+            // the timeout would never start and the command would hang forever (observed on device:
+            // Offline AI Start queued behind such a zombie install indefinitely).
+            val readerThread = Thread({
+                try {
+                    val reader = BufferedReader(InputStreamReader(process.inputStream, Charsets.UTF_8))
+                    var line: String?
+                    while (reader.readLine().also { line = it } != null) {
+                        synchronized(outputBuilder) { outputBuilder.append(line).append("\n") }
+                        onOutputLine?.invoke(line!!)
+                    }
+                } catch (_: Exception) { /* the pipe closed when the process tree was killed */ }
+            }, "command-output").apply { isDaemon = true; start() }
+            fun outputSnapshot(): String = synchronized(outputBuilder) { outputBuilder.toString() }
 
             val exited = process.waitForCompat(timeoutSeconds, TimeUnit.SECONDS)
             val durationMs = System.currentTimeMillis() - startTime
 
             if (!exited) {
-                process.destroyForciblyCompat()
-                outputBuilder.append("\n[Process timed out after ${timeoutSeconds}s]")
-                LocalCommandResult(exitCode = 124, output = outputBuilder.toString().trim(), durationMs = durationMs)
+                process.destroyTreeCompat(treeRootPid)
+                readerThread.join(3000)
+                LocalCommandResult(exitCode = 124, output = (outputSnapshot() + "\n[Process timed out after ${timeoutSeconds}s]").trim(), durationMs = durationMs)
             } else {
+                readerThread.join(3000)
                 val exitCode = process.exitValue()
-                LocalCommandResult(exitCode = exitCode, output = outputBuilder.toString().trim(), durationMs = durationMs)
+                LocalCommandResult(exitCode = exitCode, output = outputSnapshot().trim(), durationMs = durationMs)
             }
         } catch (e: Exception) {
             val durationMs = System.currentTimeMillis() - startTime
@@ -2513,6 +2562,9 @@ All files created here persist inside the application.
                 output = "Execution failed: ${e.localizedMessage ?: e.message}",
                 durationMs = durationMs
             )
+        } finally {
+            val p = startedProcess
+            if (p != null && p.isAliveCompat) p.destroyTreeCompat(treeRootPid)
         }
     }
 
