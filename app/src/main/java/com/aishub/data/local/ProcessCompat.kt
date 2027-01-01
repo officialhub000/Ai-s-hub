@@ -38,15 +38,20 @@ val Process.isAliveCompat: Boolean
         }
     }
 
-/** This process's pid: [Process.pid] from API 26, reflective below (the field is hidden-API blocked on
- *  newer Android, where pid() exists anyway). */
+/** This process's pid by reflection (Android's Process has no pid()): best-effort fallback that the
+ *  hidden-API rules may refuse on newer Android (-1 then) — callers that know the pid (executeCommand
+ *  has the shell record it) pass it to [destroyTreeCompat] instead. */
 private fun Process.pidCompat(): Int {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) return pid()
-    return runCatching {
-        val f = Process::class.java.getDeclaredField("pid")
-        f.isAccessible = true
-        f.getInt(this)
-    }.getOrDefault(-1)
+    var cls: Class<*>? = javaClass
+    while (cls != null) {
+        val f = runCatching { cls.getDeclaredField("pid") }.getOrNull()
+        if (f != null) {
+            f.isAccessible = true
+            return runCatching { f.getInt(this) }.getOrDefault(-1)
+        }
+        cls = cls.superclass
+    }
+    return -1
 }
 
 /** Every descendant of [rootPid] (deepest first), by walking /proc parentage: Android's Process has no
@@ -80,8 +85,8 @@ private fun descendantPids(rootPid: Int): List<Int> {
 /** Kills this process and everything it spawned. apt's dpkg/http children inherit the output pipe and
  *  hold the dpkg lock; killing only the shell leaves them running, the pipe never closes, and the next
  *  command waits on them forever. */
-fun Process.destroyTreeCompat() {
-    descendantPids(pidCompat()).forEach { pid -> runCatching { Os.kill(pid, OsConstants.SIGKILL) } }
+fun Process.destroyTreeCompat(rootPid: Int = -1) {
+    descendantPids(if (rootPid > 0) rootPid else pidCompat()).forEach { pid -> runCatching { Os.kill(pid, OsConstants.SIGKILL) } }
     destroyForciblyCompat()
 }
 

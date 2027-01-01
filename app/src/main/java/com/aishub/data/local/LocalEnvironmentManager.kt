@@ -2493,7 +2493,16 @@ All files created here persist inside the application.
             "/system/bin/sh"
         }
 
-        val processBuilder = ProcessBuilder(shellBinary, "-c", command)
+        // Android's Process exposes no pid, so a timeout cannot reach the process's children through the
+        // Process object. Instead the launched shell first records its own pid (exec then keeps that pid
+        // for the real command), and the tree kill uses it. Without a context there is nowhere to write
+        // the file, and the Tree by reflection/shallow kill remains the fallback.
+        val pidFile: File? = context?.let { File(it.cacheDir, "cmdpid-${System.nanoTime()}") }
+        val processBuilder = if (pidFile != null) {
+            ProcessBuilder(shellBinary, "-c", "echo \$\$ > \"${pidFile.absolutePath}\"; exec \"$shellBinary\" -c \"\$1\"", "sh", command)
+        } else {
+            ProcessBuilder(shellBinary, "-c", command)
+        }
         if (resolvedWorkingDir != null && File(resolvedWorkingDir).exists()) {
             processBuilder.directory(File(resolvedWorkingDir))
         }
@@ -2503,9 +2512,18 @@ All files created here persist inside the application.
         processBuilder.redirectErrorStream(true)
 
         var startedProcess: Process? = null
+        var treeRootPid = -1
         return@withContext try {
             val process = processBuilder.start()
             startedProcess = process
+            if (pidFile != null) {
+                val deadline = System.currentTimeMillis() + 3000
+                while (treeRootPid < 0 && System.currentTimeMillis() < deadline) {
+                    treeRootPid = runCatching { pidFile.readText().trim().toIntOrNull() ?: -1 }.getOrDefault(-1)
+                    if (treeRootPid < 0) Thread.sleep(20)
+                }
+                runCatching { pidFile.delete() }
+            }
             val outputBuilder = StringBuilder()
 
             // The output is read on its own thread: reading it inline first would wait for end-of-file
@@ -2528,7 +2546,7 @@ All files created here persist inside the application.
             val durationMs = System.currentTimeMillis() - startTime
 
             if (!exited) {
-                process.destroyTreeCompat()
+                process.destroyTreeCompat(treeRootPid)
                 readerThread.join(3000)
                 LocalCommandResult(exitCode = 124, output = (outputSnapshot() + "\n[Process timed out after ${timeoutSeconds}s]").trim(), durationMs = durationMs)
             } else {
@@ -2546,7 +2564,7 @@ All files created here persist inside the application.
             )
         } finally {
             val p = startedProcess
-            if (p != null && p.isAliveCompat) p.destroyTreeCompat()
+            if (p != null && p.isAliveCompat) p.destroyTreeCompat(treeRootPid)
         }
     }
 
