@@ -1480,7 +1480,7 @@ private fun rememberReaRow(onNavigate: (SettingsSection) -> Unit): SettingsRowIt
 @Composable
 private fun rememberAndroidDevRow(onNavigate: (SettingsSection) -> Unit): SettingsRowItem? {
     // its setup (arm64 aapt2, rebuilt NDK, qemu for x86-only tools) is for arm64 phones only: hidden in the x86_64 build
-    if (com.aishub.BuildConfig.TARGET_ABI == "x86_64") return null
+    if (com.aishub.data.local.LocalEnvironmentManager.IS_X86_64_DEVICE) return null
     val context = LocalContext.current
     LaunchedEffect(Unit) {
         com.aishub.data.androiddev.AndroidDevManager.init(context)

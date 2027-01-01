@@ -234,7 +234,7 @@ object ChrootManager {
             path.startsWith("/data/data/$pkg/") || Regex("^/data/user/\\d+/${Regex.escape(pkg)}/").containsMatchIn(path)
     }
 
-    fun defaultArch(): String = if (com.aishub.BuildConfig.TARGET_ABI == "x86_64") "x86_64" else "aarch64"
+    fun defaultArch(): String = if (com.aishub.data.local.LocalEnvironmentManager.IS_X86_64_DEVICE) "x86_64" else "aarch64"
 
     // ------------------------------------------------------------------ root
 

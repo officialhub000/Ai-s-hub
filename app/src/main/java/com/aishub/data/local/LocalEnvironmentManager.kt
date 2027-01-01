@@ -79,8 +79,11 @@ object LocalEnvironmentManager {
     private const val UNPACK_RATIO = 3.2
     private val ENV_LABEL get() = L.local.environmentManager.theLinuxEnvironment
 
+    /** The CPU this process runs on (a universal APK runs on either; single-ABI builds match their build target). */
+    val IS_X86_64_DEVICE: Boolean = Build.SUPPORTED_ABIS?.firstOrNull()?.startsWith("x86_64") == true
+
     /** The full rootfs is per CPU (arm64 and x86_64), both in the rootfs-v2 release of AiShub's own repository. */
-    private val IS_X86_64: Boolean = com.aishub.BuildConfig.TARGET_ABI == "x86_64"
+    private val IS_X86_64: Boolean = IS_X86_64_DEVICE
     private const val ROOTFS_REPO = "officialhub000/Ai-s-hub"
     const val HARDCODED_ROOTFS_TAG = "rootfs-v2"
     val HARDCODED_ROOTFS_ASSET: String = if (IS_X86_64) "aishub-rootfs-x86_64-v2.zip" else "aishub-rootfs-arm64-v2.zip"
@@ -543,14 +546,14 @@ object LocalEnvironmentManager {
 
     /** The bundled glibc's loader, for the CPU this APK was built for (Gradle `-Pabi`, see app/build.gradle.kts). */
     val GLIBC_LOADER: String =
-        if (com.aishub.BuildConfig.TARGET_ABI == "x86_64") "ld-linux-x86-64.so.2" else "ld-linux-aarch64.so.1"
+        if (IS_X86_64_DEVICE) "ld-linux-x86-64.so.2" else "ld-linux-aarch64.so.1"
 
     /**
      * x86_64 only, in the same bundle: Android's x86_64 seccomp filter blocks syscalls glibc programs use there (access,
      * mkdir, rename…; arm64 has none of them), and this library, loaded with LD_AUDIT, rewrites them
      * (scripts/x86_64-glibc). The bridge loads it into OpenCode and agy the same way.
      */
-    val GLIBC_SIGSYS_SHIM: String? = if (com.aishub.BuildConfig.TARGET_ABI == "x86_64") "libaishub_sigsys.so" else null
+    val GLIBC_SIGSYS_SHIM: String? = if (IS_X86_64_DEVICE) "libaishub_sigsys.so" else null
 
     fun getBootstrapArch(): String {
         val abis = Build.SUPPORTED_ABIS ?: emptyArray()
@@ -1852,7 +1855,7 @@ object LocalEnvironmentManager {
     private fun extractGlibcMinAsset(context: Context, prefixDir: File): Boolean {
         log("Checking for bundled minimal Glibc runtime...")
         // shipped xz-compressed: 4.3 MB -> 1.2 MB in the APK; one per CPU (app/src/abi/<abi>/assets)
-        val assetName = "glibc-min-${com.aishub.BuildConfig.TARGET_ABI}.tar.xz"
+        val assetName = "glibc-min-${if (IS_X86_64_DEVICE) "x86_64" else "arm64"}.tar.xz"
         val inStream = try {
             context.assets.open(assetName)
         } catch (e: Exception) {

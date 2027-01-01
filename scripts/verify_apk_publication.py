@@ -103,7 +103,7 @@ def main() -> int:
             elif release is not None and identical == len(local):
                 action = "skip_existing"
                 emit("action", action)
-                print("All six built APKs already match the release; no publication needed.")
+                print("All built APKs already match the release; no publication needed.")
             else:
                 action = "publish"
                 emit("action", action)

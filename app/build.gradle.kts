@@ -109,8 +109,10 @@ plugins {
 // Intel/AMD Chromebooks). The local environment has to match it: the bridge (GOARCH), the bundled glibc
 // (src/abi/<abi>/assets) and the native libraries packaged.
 val targetAbi = (findProperty("abi") as String?)?.trim()?.ifEmpty { null } ?: "arm64"
-require(targetAbi == "arm64" || targetAbi == "x86_64") { "-Pabi must be arm64 or x86_64, not $targetAbi" }
+require(targetAbi == "arm64" || targetAbi == "x86_64" || targetAbi == "universal") { "-Pabi must be arm64, x86_64 or universal, not $targetAbi" }
 val isX86 = targetAbi == "x86_64"
+/** One APK for every phone: both ABIs' libraries, bridge and glibc (the runtime picks by the device). */
+val isUniversal = targetAbi == "universal"
 
 // The rooted Ubuntu chroot runs a Linux build of the bridge (~4 MB), so the normal arm64 release leaves it out and the
 // chroot one carries it: `-Pchroot=true` (Ai-s-Hub-v<version>-chroot.apk). The x86_64 APK always has it (there is one
@@ -125,6 +127,7 @@ fun hasChroot(buildType: String): Boolean = isX86 || when (chrootProp) {
 }
 // the APK's name suffix in a release: the in-app updater downloads the file of its own kind
 val apkSuffix = when {
+    isUniversal -> "-universal"
     isX86 -> "-x86_64"
     chrootProp == "true" -> "-chroot"
     else -> ""
@@ -152,7 +155,7 @@ android {
         // The arm64 build's local environment (glibc, proot, IDE bridge, bootstrap) is arm64 only, but armeabi-v7a is
         // kept so 32-bit ARM phones can install the app and use server mode (bridge on a PC); x86/x86_64 copies of
         // dependency libraries stay out of it. The x86_64 build has only x86_64 ones.
-        ndk { abiFilters += if (isX86) listOf("x86_64") else listOf("arm64-v8a", "armeabi-v7a") }
+        ndk { abiFilters += when { isUniversal -> listOf("arm64-v8a", "x86_64"); isX86 -> listOf("x86_64"); else -> listOf("arm64-v8a", "armeabi-v7a") } }
         // "arm64" or "x86_64": picks the glibc loader and the bundled glibc at run time
         buildConfigField("String", "TARGET_ABI", "\"$targetAbi\"")
         // "", "-chroot" or "-x86_64": the release file the in-app updater downloads (Ai-s-Hub-v<version><suffix>.apk)
@@ -161,8 +164,14 @@ android {
         buildConfigField("boolean", "IS_BETA", "$isBetaBuild")
     }
 
-    // the glibc runtime of this build's CPU (assets/glibc-min-<abi>.tar.xz)
-    sourceSets.getByName("main").assets.srcDir("src/abi/$targetAbi/assets")
+    // the glibc runtime of this build's CPU (assets/glibc-min-<abi>.tar.xz); universal carries both
+    // (its second tar from the generated folder copyUniversalAssets gathers, so no guest file is duplicated)
+    if (isUniversal) {
+        sourceSets.getByName("main").assets.srcDir("src/abi/arm64/assets")
+        sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/universalAssets").get().asFile) // a File, not a Provider: AGP rejects Providers here
+    } else {
+        sourceSets.getByName("main").assets.srcDir("src/abi/$targetAbi/assets")
+    }
     // every build, beta or debug, is named just "Ai'sHub" (the owner's rule: never "Ai'sHub Beta" or "Ai'sHub Dev")
 
     signingConfigs {
@@ -447,6 +456,58 @@ val compressAgyIdeBridge = tasks.register<Exec>("compressAgyIdeBridge") {
   commandLine("sh", "-c", "xz -6 -T1 -c \"$1\" > \"$2\"", "sh", rawFile.absolutePath, File(binDir, "agy_ide_bridge.xz").absolutePath)
 }
 
+// The universal build carries the bridge for both CPUs (assets/bin/agy_ide_bridge_amd64.xz beside the
+// arm64 one); the runtime picks by the device (LocalServerManager.BRIDGE_ASSET). Only for -Pabi=universal.
+val agyIdeBridgeRawAmd64 = layout.buildDirectory.file("intermediates/agyIdeBridge/agy_ide_bridge_amd64")
+val buildAgyIdeBridgeAmd64 = tasks.register<Exec>("buildAgyIdeBridgeAmd64") {
+  enabled = isUniversal // a plain flag, not a closure: the configuration cache cannot serialize script captures
+  dependsOn(syncBridgeVersion)
+  val bridgeSourceDir = layout.projectDirectory.dir("../agy_ide_bridge")
+  val rawFile = agyIdeBridgeRawAmd64.get().asFile
+  doFirst {
+    rawFile.parentFile.mkdirs()
+  }
+  workingDir = bridgeSourceDir.asFile
+  environment("GOOS", "android")
+  environment("GOARCH", "amd64")
+  if (isUniversal) {
+    // android/amd64 links only through cgo with the NDK clang (the same lookup as buildAgyIdeBridge's x86_64 path)
+    val host = if (System.getProperty("os.name").startsWith("Mac")) "darwin-x86_64" else "linux-x86_64"
+    val sdkDir = androidComponents.sdkComponents.sdkDirectory.get().asFile
+    val ndkRoots = listOfNotNull(System.getenv("ANDROID_NDK_HOME"), System.getenv("ANDROID_NDK_LATEST_HOME")).map(::File) +
+      (sdkDir.resolve("ndk").listFiles()?.sortedByDescending { it.name } ?: emptyList())
+    val clang = ndkRoots.map { File(it, "toolchains/llvm/prebuilt/$host/bin/x86_64-linux-android24-clang") }.firstOrNull { it.exists() }
+      ?: throw GradleException("The universal build needs the Android NDK (Go links the bridge with its clang): install one in $sdkDir/ndk or set ANDROID_NDK_HOME")
+    environment("CGO_ENABLED", "1")
+    environment("CC", clang.absolutePath)
+  }
+  commandLine("go", "build", "-ldflags=-s -w", "-o", rawFile.absolutePath, "main.go")
+}
+
+val compressAgyIdeBridgeAmd64 = tasks.register<Exec>("compressAgyIdeBridgeAmd64") {
+  enabled = isUniversal // a plain flag, not a closure: the configuration cache cannot serialize script captures
+  dependsOn(buildAgyIdeBridgeAmd64)
+  val binDir = layout.projectDirectory.dir("src/main/assets/bin").asFile
+  val rawFile = agyIdeBridgeRawAmd64.get().asFile
+  // declared, so Gradle knows the asset changed (as in compressAgyIdeBridge)
+  inputs.file(rawFile)
+  outputs.file(File(binDir, "agy_ide_bridge_amd64.xz"))
+  doFirst {
+    binDir.mkdirs()
+    File(binDir, "agy_ide_bridge_amd64").delete()
+  }
+  commandLine("sh", "-c", "xz -6 -T1 -c \"$1\" > \"$2\"", "sh", rawFile.absolutePath, File(binDir, "agy_ide_bridge_amd64.xz").absolutePath)
+}
+
+// The universal build's second glibc tar (the x86_64 one) rides along from a generated assets folder.
+val copyUniversalAssets = tasks.register<Copy>("copyUniversalAssets") {
+  enabled = isUniversal // a plain flag, not a closure: the configuration cache cannot serialize script captures
+  from(layout.projectDirectory.dir("src/abi/x86_64/assets")) {
+    include("glibc-min-x86_64.tar.xz")
+  }
+  into(layout.buildDirectory.dir("generated/universalAssets"))
+}
+
 val copyScriptsToAssets = tasks.register<Copy>("copyScriptsToAssets") {
   from(layout.projectDirectory.file("../scripts/backup_bootstrap.sh")) {
     rename { "backup_bootstrap" }
@@ -470,7 +531,7 @@ val copyScriptsToAssets = tasks.register<Copy>("copyScriptsToAssets") {
 }
 
 tasks.named("preBuild") {
-  dependsOn(compressAgyIdeBridge, deleteLegacyLinuxBridgeAsset, copyScriptsToAssets)
+  dependsOn(compressAgyIdeBridge, compressAgyIdeBridgeAmd64, copyUniversalAssets, deleteLegacyLinuxBridgeAsset, copyScriptsToAssets)
 }
 
 
