@@ -28,7 +28,7 @@ import java.util.List;
  * abstract socket that {@link Link} connects to and starts programs through.
  */
 final class Kernel {
-    static final String TAG = "PocketNT";
+    static final String TAG = "WindowsEngine";
 
     private final Context ctx;
     private Process proc;

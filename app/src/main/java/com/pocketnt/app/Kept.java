@@ -21,7 +21,7 @@ import java.util.List;
  * this opens the right page and says what to look for there.
  */
 final class Kept {
-    private static final String MORE = "https://pocketnt.com/docs/use#when-android-ends-windows";
+    private static final String MORE = "https://github.com/officialhub000/Ai-s-hub";  // was upstream's docs page; this build's home is Ai'sHub's repository
 
     private Kept() { }
 

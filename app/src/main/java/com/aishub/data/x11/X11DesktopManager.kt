@@ -117,9 +117,9 @@ object X11DesktopManager {
         KDE("KDE Plasma", "plasma-desktop konsole dolphin openbox", "startplasma-x11"),
         // Cinnamon: a full desktop that does not use KDE's stack (kwin/kded/ksycoca) — the alternative when Plasma does not run
         CINNAMON("Cinnamon", "cinnamon cinnamon-session", "cinnamon-session"),
-        // Windows through PocketNT (its own Android app, see data.windows.PocketNt): no Linux packages or
-        // session binary; "installed" below means the PocketNT app is present, and open/start launch it.
-        WINDOWS("Windows (PocketNT)", "", "");
+        // Windows with Ai'sHub's built-in engine (see data.windows.PocketNt): no Linux packages or
+        // session binary; "installed" below means the built-in engine is in this build, and open/start launch it.
+        WINDOWS("Windows", "", "");
 
         val startCommand: String get() = "dbus-launch --exit-with-session $sessionBinary"
     }
