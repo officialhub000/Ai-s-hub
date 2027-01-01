@@ -20,9 +20,10 @@
   ],
   "is_critical": false,
   "beta": {
-    "version_code": 163,
-    "version_name": "2.0.5-beta.26",
+    "version_code": 164,
+    "version_name": "2.0.5-beta.27",
     "changelog": [
+      "Offline AI fixed: installing llama.cpp now repairs an interrupted package database first (one killed install used to poison every later attempt with 'exit 100'), retries transient failures, and shows apt's actual error reason instead of just the exit code.",
       "Windows is now presented purely as Ai'sHub's own feature: the X11 desktop picker just says Windows, and no PocketNT name appears anywhere in the app — its screens, links and reports are Ai'sHub's (the engine's GPL license notices stay in the source code, as the license requires).",
       "One universal APK now carries both CPUs (arm64 + x86_64) with the Windows engine for each, and the runtime picks by the phone. CI now opens every APK and verifies the engine is really inside (native libraries per ABI, guest files, install extraction, API-29-only engine code) before anything is published.",
       "Windows fixes: the built-in engine now ships in the x86_64 builds too (it was arm64-only), its executables are now extracted at install so Windows actually starts on the phone, and it requires Android 10 or newer like upstream (older phones get a clear message in the Windows page instead of a dead button)",
