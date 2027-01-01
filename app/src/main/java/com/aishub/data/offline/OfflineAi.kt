@@ -564,6 +564,33 @@ object OfflineAi {
     private suspend fun sh(command: String, timeout: Long = 60, onLine: ((String) -> Unit)? = null) =
         LocalEnvironmentManager.executeCommand(command, ctx(), timeoutSeconds = timeout, customEnv = mapOf("DEBIAN_FRONTEND" to "noninteractive"), onOutputLine = onLine)
 
+    /**
+     * Installs packages the self-healing way, returning apt's exit code and its last `E:` line.
+     * One interrupted install leaves dpkg half-configured, and from then on every apt run dies with
+     * exit 100 ("dpkg was interrupted, you must manually run 'dpkg --configure -a'") no matter what it
+     * installs — so heal first, refresh the index, then install. The whole sequence retries (network
+     * hiccups and hash mismatches are transient; a poisoned dpkg is cured by the heal step), and
+     * [check] decides when the result is actually usable, not just when apt felt done.
+     */
+    private suspend fun installHealing(packages: String, timeoutSeconds: Long = 1500, check: () -> Boolean, onLine: (String) -> Unit): Pair<Int, String> {
+        val cmd = "dpkg --configure -a; apt-get update && pkg install -y $packages"
+        var code = -1
+        var reason = ""
+        for (attempt in 1..3) {
+            if (attempt > 1) onLine("Retrying the install (attempt $attempt/3)…")
+            val lines = mutableListOf<String>()
+            val r = LocalEnvironmentManager.executePackageCommand(
+                cmd, ctx(), customEnv = mapOf("DEBIAN_FRONTEND" to "noninteractive"), timeoutSeconds = timeoutSeconds
+            ) { line -> if (line.isNotBlank()) { lines += line; onLine(line) } }
+            code = r.exitCode
+            if (check()) return 0 to ""
+            reason = (lines.lastOrNull { it.startsWith("E:") }
+                ?: r.output.lineSequence().lastOrNull { it.startsWith("E:") }).orEmpty()
+            if (attempt < 3) delay(3000L * attempt)
+        }
+        return code to reason
+    }
+
     private fun q(s: String) = "'" + s.replace("'", "'\\''") + "'"
 
     private fun pidAlive(): Int? {
@@ -599,14 +626,15 @@ object OfflineAi {
                 if (!LocalEnvironmentManager.isTermuxInstalled(ctx())) throw IOException(L.offlineAi.environmentMissing)
                 if (!llamaServer().isFile) {
                     _server.value = Server.Installing(L.offlineAi.installingRuntime)
-                    val cmd = "apt-get update && pkg install -y llama-cpp"
-                    appendLog("$ $cmd")
-                    // serialized with the app's other installs and retried while apt's lock is held by another
-                    // install, instead of dying with exit 100 ("Could not get lock …/lock-frontend")
-                    val r = LocalEnvironmentManager.executePackageCommand(
-                        cmd, ctx(), customEnv = mapOf("DEBIAN_FRONTEND" to "noninteractive"), timeoutSeconds = 1500
-                    ) { line -> if (line.isNotBlank()) { appendLog(line); _server.value = Server.Installing(line.take(120)) } }
-                    if (!llamaServer().isFile) throw IOException(L.offlineAi.runtimeInstallFailed(r.exitCode))
+                    appendLog("$ dpkg --configure -a; apt-get update && pkg install -y llama-cpp")
+                    // serialized with the app's other installs, healed and retried: a bare "exit 100" here is
+                    // usually a dpkg poisoned by an interrupted install, or a transient repo/network failure
+                    val (code, reason) = installHealing("llama-cpp", check = { llamaServer().isFile }) { line ->
+                        appendLog(line); _server.value = Server.Installing(line.take(120))
+                    }
+                    if (!llamaServer().isFile) throw IOException(
+                        L.offlineAi.runtimeInstallFailed(code) + if (reason.isNotBlank()) " — $reason" else ""
+                    )
                 }
                 stopNow()
                 val dir = modelDir(m.id)
@@ -746,14 +774,16 @@ object OfflineAi {
             _toolsBusy.value = true
             _toolsLog.value = emptyList()
             try {
-                val cmd = "apt-get update && pkg install -y ffmpeg imagemagick sox espeak jq curl"
-                _toolsLog.update { it + "$ $cmd" }
-                val r = LocalEnvironmentManager.executePackageCommand(
-                    cmd, ctx(), customEnv = mapOf("DEBIAN_FRONTEND" to "noninteractive"), timeoutSeconds = 1800
-                ) { line -> if (line.isNotBlank()) _toolsLog.update { (it + line).takeLast(300) } }
-                writeHelper()
-                refreshTools()
-                _toolsLog.update { it + if (_toolsInstalled.value) "✓ offline-ai, ffmpeg, ImageMagick, SoX, eSpeak" else L.offlineAi.toolsFailed(r.exitCode) }
+                _toolsLog.update { it + "$ dpkg --configure -a; apt-get update && pkg install -y ffmpeg imagemagick sox espeak jq curl" }
+                // same self-healing install as the llama.cpp runtime: heal a poisoned dpkg, retry transients
+                val (code, reason) = installHealing("ffmpeg imagemagick sox espeak jq curl", timeoutSeconds = 1800,
+                    check = { writeHelper(); refreshTools(); _toolsInstalled.value }) { line ->
+                    if (line.isNotBlank()) _toolsLog.update { (it + line).takeLast(300) }
+                }
+                _toolsLog.update {
+                    it + if (_toolsInstalled.value) "✓ offline-ai, ffmpeg, ImageMagick, SoX, eSpeak"
+                    else L.offlineAi.toolsFailed(code) + if (reason.isNotBlank()) " — $reason" else ""
+                }
             } catch (e: Exception) {
                 _toolsLog.update { it + (e.message ?: e.javaClass.simpleName) }
             } finally {
