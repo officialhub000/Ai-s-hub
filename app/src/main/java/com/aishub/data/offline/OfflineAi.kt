@@ -578,27 +578,35 @@ object OfflineAi {
      * forever. Only orphans are touched — an install running in the user's terminal has that shell as
      * its parent and is left alone. Returns how many were cleared.
      */
-    private fun reapStalePackageProcesses(): Int {
+    private suspend fun reapStalePackageProcesses(): Int {
         val me = android.os.Process.myPid()
-        var killed = 0
-        File("/proc").listFiles()?.forEach { dir ->
-            val pid = dir.name.toIntOrNull() ?: return@forEach
-            if (pid == me) return@forEach
-            val orphaned = runCatching {
-                val stat = File(dir, "stat").readText()
-                val fields = stat.substringAfterLast(')').trim().split(Regex("\\s+"))
-                fields.getOrNull(1)?.toIntOrNull() == 1
-            }.getOrDefault(false)
-            if (!orphaned) return@forEach
-            val cmdline = runCatching {
-                File(dir, "cmdline").readBytes().toString(Charsets.UTF_8).replace('\u0000', ' ')
-            }.getOrDefault("")
-            val looksLikePackageTool = cmdline.contains("apt-get") || cmdline.contains("apt/methods") ||
-                cmdline.contains("dpkg") || cmdline.contains("pkg install") ||
-                cmdline.contains("/apt ") || cmdline.startsWith("apt ")
-            if (looksLikePackageTool && runCatching { Os.kill(pid, OsConstants.SIGKILL); true }.getOrDefault(false)) killed++
+        var total = 0
+        // Sweep until a pass finds nothing: killing an orphaned shell reparents its apt/dpkg child to
+        // init, so the child only becomes visible as an orphan on the next pass.
+        repeat(3) {
+            var killed = 0
+            File("/proc").listFiles()?.forEach { dir ->
+                val pid = dir.name.toIntOrNull() ?: return@forEach
+                if (pid == me) return@forEach
+                val orphaned = runCatching {
+                    val stat = File(dir, "stat").readText()
+                    val fields = stat.substringAfterLast(')').trim().split(Regex("\\s+"))
+                    fields.getOrNull(1)?.toIntOrNull() == 1
+                }.getOrDefault(false)
+                if (!orphaned) return@forEach
+                val cmdline = runCatching {
+                    File(dir, "cmdline").readBytes().toString(Charsets.UTF_8).replace('\u0000', ' ')
+                }.getOrDefault("")
+                val looksLikePackageTool = cmdline.contains("apt-get") || cmdline.contains("apt/methods") ||
+                    cmdline.contains("dpkg") || cmdline.contains("pkg install") ||
+                    cmdline.contains("/apt ") || cmdline.startsWith("apt ")
+                if (looksLikePackageTool && runCatching { Os.kill(pid, OsConstants.SIGKILL); true }.getOrDefault(false)) killed++
+            }
+            total += killed
+            if (killed == 0) return total
+            delay(120)
         }
-        return killed
+        return total
     }
 
     /**
@@ -609,7 +617,7 @@ object OfflineAi {
      * hiccups and hash mismatches are transient; a poisoned dpkg is cured by the heal step), and
      * [check] decides when the result is actually usable, not just when apt felt done.
      */
-    private suspend fun installHealing(packages: String, timeoutSeconds: Long = 600, check: () -> Boolean, onLine: (String) -> Unit): Pair<Int, String> {
+    private suspend fun installHealing(packages: String, timeoutSeconds: Long = 300, check: () -> Boolean, onLine: (String) -> Unit): Pair<Int, String> {
         val reaped = reapStalePackageProcesses()
         if (reaped > 0) onLine("Cleared $reaped stale package process(es) left over from an interrupted install")
         // The bundled environment's apt sources can point at mirrors that have since moved or died
@@ -838,7 +846,7 @@ object OfflineAi {
             try {
                 _toolsLog.update { it + "$ apt-get update (sources repaired if dead) && pkg install -y ffmpeg imagemagick sox espeak jq curl" }
                 // same self-healing install as the llama.cpp runtime: heal a poisoned dpkg, retry transients
-                val (code, reason) = installHealing("ffmpeg imagemagick sox espeak jq curl", timeoutSeconds = 900,
+                val (code, reason) = installHealing("ffmpeg imagemagick sox espeak jq curl", timeoutSeconds = 300,
                     check = { writeHelper(); refreshTools(); _toolsInstalled.value }) { line ->
                     if (line.isNotBlank()) _toolsLog.update { (it + line).takeLast(300) }
                 }
