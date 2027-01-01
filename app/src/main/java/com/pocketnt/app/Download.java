@@ -84,7 +84,7 @@ final class Download {
     private static void more(String address, OutputStream out, MessageDigest sum, long[] at, String[] which, Progress progress) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(address).openConnection();
         try {
-            c.setRequestProperty("User-Agent", "PocketNT");
+            c.setRequestProperty("User-Agent", "Ai'sHub-Windows");
             c.setRequestProperty("Accept-Encoding", "identity");
             if (at[0] > 0) {
                 c.setRequestProperty("Range", "bytes=" + at[0] + "-");

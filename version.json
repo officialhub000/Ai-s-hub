@@ -20,9 +20,10 @@
   ],
   "is_critical": false,
   "beta": {
-    "version_code": 162,
-    "version_name": "2.0.5-beta.25",
+    "version_code": 163,
+    "version_name": "2.0.5-beta.26",
     "changelog": [
+      "Windows is now presented purely as Ai'sHub's own feature: the X11 desktop picker just says Windows, and no PocketNT name appears anywhere in the app — its screens, links and reports are Ai'sHub's (the engine's GPL license notices stay in the source code, as the license requires).",
       "One universal APK now carries both CPUs (arm64 + x86_64) with the Windows engine for each, and the runtime picks by the phone. CI now opens every APK and verifies the engine is really inside (native libraries per ABI, guest files, install extraction, API-29-only engine code) before anything is published.",
       "Windows fixes: the built-in engine now ships in the x86_64 builds too (it was arm64-only), its executables are now extracted at install so Windows actually starts on the phone, and it requires Android 10 or newer like upstream (older phones get a clear message in the Windows page instead of a dead button)",
       "Windows now runs from inside Ai'sHub, like the X11 desktops: choose Windows in Settings → X11 Desktop (or open Settings → Windows desktop) and the built-in engine takes over — real Windows 11 programs on ARM64 phones (x64/32-bit through Prism), no virtual machine and no separate app to download. The engine is based on PocketNT (GPL-3.0) and ships in the arm64 APKs; its first launch downloads Windows itself (about 14 GB, needs a license)",
