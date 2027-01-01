@@ -2516,6 +2516,10 @@ All files created here persist inside the application.
         return@withContext try {
             val process = processBuilder.start()
             startedProcess = process
+            // Batch commands get EOF on stdin at once: a package script (dpkg postinst, debconf) that
+            // reads stdin otherwise blocks forever on the open pipe — silently, holding the install
+            // queue with it (the Offline AI hang). Nothing here is interactive.
+            runCatching { process.outputStream.close() }
             if (pidFile != null) {
                 val deadline = System.currentTimeMillis() + 3000
                 while (treeRootPid < 0 && System.currentTimeMillis() < deadline) {

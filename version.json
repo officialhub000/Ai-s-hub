@@ -20,9 +20,10 @@
   ],
   "is_critical": false,
   "beta": {
-    "version_code": 167,
-    "version_name": "2.0.5-beta.30",
+    "version_code": 168,
+    "version_name": "2.0.5-beta.31",
     "changelog": [
+      "Offline AI installs: commands' stdin is now closed, so a package script that reads stdin (a dpkg postinst is the classic) gets EOF instead of hanging silently forever while holding the install queue; the stale-process cleanup now sweeps repeatedly so children orphaned mid-cleanup are caught too; each install attempt is bounded to 5 minutes (apt resumes from its download cache on retry).",
       "Offline AI: a second Start used to slip past the already-running check and queue silently behind the first install for its whole run (the check-and-launch is now atomic); installs also clear apt/dpkg processes orphaned by earlier interrupted sessions, which otherwise hold the package lock indefinitely.",
       "Package installs can no longer hang forever (Offline AI Start was queueing behind a zombie install): commands now time out for real — the output reader used to wait for end-of-file before the timeout ever applied — and a timed-out install kills its whole process tree instead of leaving apt/dpkg orphans holding the lock. Waiting installs now name what they wait for, and apt's mirror timeouts are shortened so dead mirrors fail in seconds and get repaired.",
       "Offline AI again: if the package mirror baked into the bundled environment has moved or died, the installer now rewrites the standard Termux sources and updates again instead of failing forever; installs also proceed on the existing package index when an update fails, and the failure message shows dpkg's error too, not only apt's.",
