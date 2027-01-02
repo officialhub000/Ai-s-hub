@@ -20,9 +20,10 @@
   ],
   "is_critical": false,
   "beta": {
-    "version_code": 168,
-    "version_name": "2.0.5-beta.31",
+    "version_code": 169,
+    "version_name": "2.0.5-beta.32",
     "changelog": [
+      "Offline AI: Start now preempts a still-running tools install instead of queueing behind it silently; waiting lines show what the running install is doing (its last output); commands honour cancellation within a second (killing their whole tree) instead of blocking to their timeout; dpkg --configure is capped at 90s per attempt so one hung package script cannot eat the whole install.",
       "Offline AI installs: commands' stdin is now closed, so a package script that reads stdin (a dpkg postinst is the classic) gets EOF instead of hanging silently forever while holding the install queue; the stale-process cleanup now sweeps repeatedly so children orphaned mid-cleanup are caught too; each install attempt is bounded to 5 minutes (apt resumes from its download cache on retry).",
       "Offline AI: a second Start used to slip past the already-running check and queue silently behind the first install for its whole run (the check-and-launch is now atomic); installs also clear apt/dpkg processes orphaned by earlier interrupted sessions, which otherwise hold the package lock indefinitely.",
       "Package installs can no longer hang forever (Offline AI Start was queueing behind a zombie install): commands now time out for real — the output reader used to wait for end-of-file before the timeout ever applied — and a timed-out install kills its whole process tree instead of leaving apt/dpkg orphans holding the lock. Waiting installs now name what they wait for, and apt's mirror timeouts are shortened so dead mirrors fail in seconds and get repaired.",

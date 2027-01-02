@@ -627,7 +627,9 @@ object OfflineAi {
         // Short apt timeouts: a dead mirror then fails in seconds (and gets repaired below) instead of
         // hanging on connection timeouts for many minutes.
         val aptUpdate = "apt-get update -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o Acquire::Retries=2"
-        val cmd = "dpkg --configure -a; $aptUpdate || { " +
+        // dpkg --configure gets its own cap: one hung maintainer script must not eat the whole attempt
+        // before the update/install even starts (missing `timeout` binary just skips this segment).
+        val cmd = "timeout -k 10 90 dpkg --configure -a; $aptUpdate || { " +
             "printf '%s\\n' 'deb https://packages.termux.dev/apt/termux-main/ stable main' " +
             "'deb https://packages.termux.dev/apt/termux-root/ root stable' " +
             "'deb https://packages.termux.dev/apt/termux-x11/ x11 main' > \"\$PREFIX/etc/apt/sources.list\"; $aptUpdate; }; " +
@@ -690,6 +692,9 @@ object OfflineAi {
         _log.value = emptyList()
             try {
                 if (!LocalEnvironmentManager.isTermuxInstalled(ctx())) throw IOException(L.offlineAi.environmentMissing)
+                // The runtime install takes priority: a tools install still running must not leave
+                // Start queueing behind it (its cancellation now stops its command promptly).
+                toolsJob?.cancel()
                 if (!llamaServer().isFile) {
                     _server.value = Server.Installing(L.offlineAi.installingRuntime)
                     appendLog("$ apt-get update (sources repaired if dead) && pkg install -y llama-cpp")
@@ -854,6 +859,8 @@ object OfflineAi {
                     it + if (_toolsInstalled.value) "✓ offline-ai, ffmpeg, ImageMagick, SoX, eSpeak"
                     else L.offlineAi.toolsFailed(code) + if (reason.isNotBlank()) " — $reason" else ""
                 }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _toolsLog.update { it + (e.message ?: e.javaClass.simpleName) }
             } finally {
