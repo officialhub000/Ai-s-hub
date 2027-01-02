@@ -2382,6 +2382,10 @@ All files created here persist inside the application.
     @Volatile
     private var currentPackageInstallLabel: String? = null
 
+    /** The running install's most recent output line, shown to whoever queues behind it. */
+    @Volatile
+    private var currentInstallLastLine: String? = null
+
     /**
      * An apt/package install: runs one at a time (the mutex above), and when apt still could not get its lock
      * ("Could not get lock …/dpkg/lock-frontend. It is held by process … (apt)") — another install, ours in the
@@ -2401,28 +2405,34 @@ All files created here persist inside the application.
         while (!packageInstallMutex.tryLock()) {
             if (waitedSeconds == 0L || waitedSeconds % 20L == 0L) {
                 val label = currentPackageInstallLabel
+                val last = currentInstallLastLine?.takeIf { it.isNotBlank() }
                 onOutputLine?.invoke(
                     if (waitedSeconds == 0L) "Waiting for the current package install to finish…"
-                    else "Still waiting for the current package install (${label ?: "…"}) to finish… (${waitedSeconds}s so far)"
+                    else "Still waiting for the current package install (${label ?: "…"}) to finish… (${waitedSeconds}s so far)" +
+                        (last?.let { " — last output: ${it.take(90)}" } ?: "")
                 )
             }
             delay(5000)
             waitedSeconds += 5
         }
-        currentPackageInstallLabel = command.trim().replace('\n', ' ').take(80)
+        // The tail of the command names the packages (the head is the same heal/update prefix for all)
+        currentPackageInstallLabel = command.trim().replace('\n', ' ').takeLast(90)
+        currentInstallLastLine = null
+        val tracking: (String) -> Unit = { line -> currentInstallLastLine = line; onOutputLine?.invoke(line) }
         try {
-            var result = executeCommand(command, context, customEnv = customEnv, timeoutSeconds = timeoutSeconds, onOutputLine = onOutputLine)
+            var result = executeCommand(command, context, customEnv = customEnv, timeoutSeconds = timeoutSeconds, onOutputLine = tracking)
             var attempt = 1
             while (result.exitCode != 0 && attempt < 8 && isAptLockContention(result.output)) {
                 val waitSeconds = 5L * attempt
                 onOutputLine?.invoke("Another install is using apt right now; waiting ${waitSeconds}s and trying again (attempt ${attempt + 1}/8)…")
                 delay(waitSeconds * 1000)
-                result = executeCommand(command, context, customEnv = customEnv, timeoutSeconds = timeoutSeconds, onOutputLine = onOutputLine)
+                result = executeCommand(command, context, customEnv = customEnv, timeoutSeconds = timeoutSeconds, onOutputLine = tracking)
                 attempt++
             }
             return result
         } finally {
             currentPackageInstallLabel = null
+            currentInstallLastLine = null
             packageInstallMutex.unlock()
         }
     }
@@ -2546,7 +2556,16 @@ All files created here persist inside the application.
             }, "command-output").apply { isDaemon = true; start() }
             fun outputSnapshot(): String = synchronized(outputBuilder) { outputBuilder.toString() }
 
-            val exited = process.waitForCompat(timeoutSeconds, TimeUnit.SECONDS)
+            // Wait in slices so cancellation is noticed promptly (the finally below then kills the
+            // tree): one waitFor(timeout) would block the thread for the whole timeout even after the
+            // caller was cancelled — e.g. Start preempting a long tools install.
+            val deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(timeoutSeconds)
+            var exited = false
+            while (!exited && System.nanoTime() < deadlineNanos) {
+                val sliceMs = minOf(1000L, TimeUnit.NANOSECONDS.toMillis(deadlineNanos - System.nanoTime()).coerceAtLeast(1L))
+                exited = process.waitForCompat(sliceMs, TimeUnit.MILLISECONDS)
+                if (!exited) ensureActive()
+            }
             val durationMs = System.currentTimeMillis() - startTime
 
             if (!exited) {
